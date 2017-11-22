@@ -1,0 +1,6 @@
+## 目錄
+
+1. [簡介](./(zh-tw)Intro)
+1. [檢視封存檔](./(zh-tw)View)
+1. [匯入 ScrapBook X 資料](./(zh-tw)Import)
+1. [注意事項](./(zh-tw)Caveats)
