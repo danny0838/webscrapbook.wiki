@@ -1,12 +1,22 @@
 :: Drop a file to this cmd to open with Firefox via jar: protocol
 @echo off
 chcp 65001
-set EXE="firefox"
+set BROWSER="firefox"
 set ARGS=%*
 setlocal EnableDelayedExpansion
 for %%F in (!ARGS!) do (
-    endlocal
-    start "" "%EXE%" jar:file:///%%F!/index.html
-    setlocal
+    :: DisableDelayedExpansion temporarily to avoid missing of "!" in %%F  
+    setlocal DisableDelayedExpansion
+    set S=%%F
+    setlocal EnableDelayedExpansion
+    :: replace "\" with "/"
+    set S=!S:\=/!
+    :: replace "#" with "%23" ("%%" escapes "%")
+    set S=!S:#=%%23!
+    :: remove double quotes
+    set S=!S:"=!
+    :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
+    set S="jar:file:///!S!^!/index.html"
+    start "" %BROWSER% !S!
 )
 endlocal
