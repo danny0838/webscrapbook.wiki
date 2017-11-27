@@ -5,7 +5,6 @@
 * When using the archive page viewer, a vary large zip archive file (around 2 GiB) cannot be read by the browser, and a large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
 
 * For Firefox:
-  * Capturing a web page that requires login or other authenication in a private window may get an incorrect result.
   * The GUI may not work well when viewing multiple archive pages at once in a private window.
 
 * For Chrome:
