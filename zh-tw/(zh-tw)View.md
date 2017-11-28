@@ -18,19 +18,23 @@ HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁�
 
 #### Windows:
 
-1. 從以下選擇需要的指令檔，右鍵點擊連結下載：
+1. 右擊以下連結下載想用的指令檔：
    * [用 Firefox 開啟 HTZ](./files/OpenHtzInFirefox.cmd)
    * [用 Firefox 隱私視窗開啟 HTZ](./files/OpenHtzInFirefoxPrivate.cmd)
    * [用 Firefox 開啟 MAFF](./files/OpenMaffInFirefox.cmd)
    * [用 Firefox 隱私視窗開啟 MAFF](./files/OpenMaffInFirefoxPrivate.cmd)
-1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為上述指令檔。
-1. 以後就會自動以 Firefox 開啟此類檔案。（拖放檔案至該指令檔亦有同樣效果）
+1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為下載的指令檔。
+* 注意：對於 MAFF，本做法目前只支援開啟內部主目錄。
+
+#### Linux 桌面:
+
+待開發。
 
 #### Mac:
 
 待開發。
 
-#### Linux:
+#### Android:
 
 待開發。
 
@@ -38,8 +42,3 @@ HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁�
 
 1. 在擴充功能頁面找到網頁剪貼簿，勾選「**允許存取檔案網址**」。
 1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為 Google Chrome。
-1. 以後就會自動以 Chrome 開啟此類檔案。
-
-### Firefox Android:
-
-待開發。

@@ -16,21 +16,25 @@ Open HTZ or MAFF directly with the browser is supported on several platforms.
 
 ### Firefox:
 
-#### On Windows:
+#### Windows:
 
-1. Right-click on below links to download the desired command files:
-   * [Open HTZ with Firefox](./files/OpenHtzInFirefox.cmd)
-   * [Open HTZ with Firefox Private Window](./files/OpenHtzInFirefoxPrivate.cmd)
-   * [Open MAFF with Firefox](./files/OpenMaffInFirefox.cmd)
-   * [Open MAFF with Firefox Private Window](./files/OpenMaffInFirefoxPrivate.cmd)
-1. Right-click on a HTZ or MAFF file, and select a command file above as the default program.
-1. Now the file will be opened by Google Chrome by default.
+1. Right-click to download a desired command file from below links:
+   * [Open HTZ in Firefox](./files/OpenHtzInFirefox.cmd)
+   * [Open HTZ in Firefox Private Window](./files/OpenHtzInFirefoxPrivate.cmd)
+   * [Open MAFF in Firefox](./files/OpenMaffInFirefox.cmd)
+   * [Open MAFF in Firefox Private Window](./files/OpenMaffInFirefoxPrivate.cmd)
+1. Right-click on a HTZ or MAFF file, and select the downloaded command file as the default program.
+* NOTE: For MAFF, currently this only supports opening the main inner directory.
 
-#### On Mac:
+#### Linux Desktop:
 
 Pending.
 
-#### On Linux:
+#### Mac:
+
+Pending.
+
+#### Android:
 
 Pending.
 
@@ -38,8 +42,3 @@ Pending.
 
 1. Go to the Extensions page. Find Web ScrapBook, and check "**Allow access to file URLs**".
 1. Right-click on a HTZ or MAFF file, and select Google Chrome as the default program.
-1. Now the file will be opened by Google Chrome by default.
-
-### Firefox for Android:
-
-Pending.
