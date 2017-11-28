@@ -1,7 +1,7 @@
 ::
 :: Drop files to this cmd to open with Firefox via jar: protocol
 ::
-:: Version: 1.0.1
+:: Version: 1.0.2
 :: Author: Danny Lin
 :: License: MIT
 ::
@@ -11,8 +11,8 @@ set CMD="" "firefox"
 set ARGS=%*
 setlocal EnableDelayedExpansion
 for %%F in (!ARGS!) do (
-    :: DisableDelayedExpansion temporarily to avoid missing of "!" in %%F  
-    setlocal DisableDelayedExpansion
+    :: endlocal temporarily to avoid missing of "!" in %%F  
+    endlocal
     set S=%%F
     setlocal EnableDelayedExpansion
     :: replace "\" with "/"

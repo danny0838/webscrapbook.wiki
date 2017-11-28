@@ -23,8 +23,8 @@ Open HTZ or MAFF directly with the browser is supported on several platforms.
    * [Open HTZ in Firefox Private Window](./files/OpenHtzInFirefoxPrivate.cmd)
    * [Open MAFF in Firefox](./files/OpenMaffInFirefox.cmd)
    * [Open MAFF in Firefox Private Window](./files/OpenMaffInFirefoxPrivate.cmd)
+1. Install [7zip](http://www.developershome.com/7-zip/) and add its main directory to environment variable PATH for better support of MAFF. (This opens internal pages which starts with `index.html` if 7zip is installed; and opens the main internal directory only if not installed.) (You can also edit the command file and replace `set ZIP="7z"` with the full path of 7zip executable so that PATH need not be set.)
 1. Right-click on a HTZ or MAFF file, and select the downloaded command file as the default program.
-* NOTE: For MAFF, currently this only supports opening the main inner directory.
 
 #### Linux Desktop:
 
@@ -33,7 +33,7 @@ Open HTZ or MAFF directly with the browser is supported on several platforms.
    * [Open MAFF in Firefox](./files/firefox-maff.desktop)
 1. Add executable permission and move the downloaded file to `~/.local/share/applications/` or `/usr/share/applications/` directory.
 1. Set the default application of HTZ or MAFF file to "Firefox HTZ" or "Firefox MAFF".
-* NOTE: For MAFF, currently this only supports opening inner pages who starts with `index.html`.
+* NOTE: For MAFF, currently this only supports opening internal pages which starts with `index.html`.
 
 #### Mac:
 
