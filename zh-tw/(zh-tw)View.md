@@ -28,7 +28,12 @@ HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁�
 
 #### Linux 桌面:
 
-待開發。
+1. 右擊以下連結下載想用的啟動檔：
+   * [用 Firefox 開啟 HTZ](./files/firefox-htz.desktop)
+   * [用 Firefox 開啟 MAFF](./files/firefox-maff.desktop)
+1. 將下載的檔案加上執行權限並移到 `~/.local/share/applications/` 或 `/usr/share/applications/` 目錄下。
+1. 把 HTZ 或 MAFF 檔案的預設開啟程式指定為 "Firefox HTZ" 或 "Firefox MAFF"。
+* 注意：對於 MAFF，本做法目前只支援開啟主頁為 `index.html` 的頁面。
 
 #### Mac:
 

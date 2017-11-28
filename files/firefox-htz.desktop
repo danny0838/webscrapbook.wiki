@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Firefox HTZ
+Comment=Open HTZ in Firefox
+Version=1.0.1
+Exec=sh -c "for i in %U; do firefox \"jar:file://${i}!/index.html\"; done;"
+Terminal=false
+Type=Application
+
