@@ -1,7 +1,13 @@
-:: Drop a file to this cmd to open with Firefox via jar: protocol
+::
+:: Drop files to this cmd to open with Firefox via jar: protocol
+::
+:: Version: 1.0.1
+:: Author: Danny Lin
+:: License: MIT
+::
 @echo off
 chcp 65001
-set BROWSER="firefox"
+set CMD="" "firefox"
 set ARGS=%*
 setlocal EnableDelayedExpansion
 for %%F in (!ARGS!) do (
@@ -17,6 +23,5 @@ for %%F in (!ARGS!) do (
     set S=!S:"=!
     :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
     set S="jar:file:///!S!^!/"
-    start "" %BROWSER% !S!
+    start !CMD! !S!
 )
-endlocal
