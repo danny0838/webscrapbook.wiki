@@ -1,6 +1,6 @@
 # Import ScrapBook X Data
 
-The site indexer of Web ScrapBook supports reading metadata from ScrapBook X. You can simply enter the site indexer and pick a ScrapBook X folder to build a site index. After that the original ScrapBook X data tree will be available using the generated `tree/map.html` or `tree/frame.html`.
+The [site indexer](Indexer) of Web ScrapBook supports reading metadata from ScrapBook X. You can simply enter the site indexer and pick a ScrapBook X folder to build a site index. After that the original ScrapBook X data tree will be available using the generated `tree/map.html` or `tree/frame.html`.
 
 After the site index is built, ScrapBook X config files can, and would better, be deleted, especially the `scrapbook.rdf` file in the main directory, to avoid a potential confusion when you build site index repeatedly in the future.
 
