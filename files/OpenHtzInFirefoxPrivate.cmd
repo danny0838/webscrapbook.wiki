@@ -1,7 +1,7 @@
 ::
 :: Drop files to this cmd to open with Firefox via jar: protocol
 ::
-:: Version: 1.0.2
+:: Version: 1.0.3
 :: Author: Danny Lin
 :: License: MIT
 ::
@@ -11,17 +11,16 @@ set CMD="" "firefox"
 set ARGS=%*
 setlocal EnableDelayedExpansion
 for %%F in (!ARGS!) do (
-    :: endlocal temporarily to avoid missing of "!" in %%F  
-    endlocal
-    set S=%%F
-    setlocal EnableDelayedExpansion
-    :: replace "\" with "/"
-    set S=!S:\=/!
-    :: replace "#" with "%23" ("%%" escapes "%")
-    set S=!S:#=%%23!
-    :: remove double quotes
-    set S=!S:"=!
-    :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
-    set S="jar:file:///!S!^!/index.html"
-    start !CMD! -private-window !S!
+  :: endlocal temporarily to avoid missing of "!" in %%F
+  endlocal
+  set F=%%~F
+  setlocal EnableDelayedExpansion
+  :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
+  set "S=jar:file:///!F!^!/index.html"
+  :: replace "%" with "%25" ("%%" escapes "%")
+  set "S=!S:%%=%%25!"
+  :: replace "#" with "%23" ("%%" escapes "%")
+  set "S=!S:#=%%23!"
+  start !CMD! -private-window "!S!"
 )
+endlocal

@@ -19,11 +19,11 @@ HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁�
 #### Windows:
 
 1. 右擊以下連結下載想用的指令檔：
-   * [用 Firefox 開啟 HTZ](./files/OpenHtzInFirefox.cmd)
-   * [用 Firefox 隱私視窗開啟 HTZ](./files/OpenHtzInFirefoxPrivate.cmd)
-   * [用 Firefox 開啟 MAFF](./files/OpenMaffInFirefox.cmd)
-   * [用 Firefox 隱私視窗開啟 MAFF](./files/OpenMaffInFirefoxPrivate.cmd)
-1. 可安裝 [7zip](http://www.developershome.com/7-zip/) 並將其主目錄加到 PATH 環境變數，以強化對 MAFF 的支援。（安裝後可開啟主頁為 `index.html` 的內部頁面；未安裝只能開啟內部主目錄，須手動進入子目錄瀏覽。）（若不設定環境變數，也可以編輯指令檔把 `set ZIP="7z"` 這行改為完整的 7zip 執行檔路徑）
+   * HTZ: [用 Firefox 開啟 HTZ](./files/OpenHtzInFirefox.cmd)、[用 Firefox 隱私視窗開啟 HTZ](./files/OpenHtzInFirefoxPrivate.cmd)
+   * MAFF: [用 Firefox 開啟 MAFF](./files/OpenMaffInFirefox.cmd)、[用 Firefox 隱私視窗開啟 MAFF](./files/OpenMaffInFirefoxPrivate.cmd)
+1. 可安裝 [7-Zip](http://www.developershome.com/7-zip/) 以強化對 MAFF 的支援。
+   * 安裝後可開啟主頁為 `index.html` 的內部頁面；未安裝則只能開啟內部主目錄，須手動進入子目錄瀏覽。
+   * 程式會自動尋找預設安裝路徑下的 7-Zip 執行檔，如果不是安裝在預設路徑則須將其主目錄加到 PATH 環境變數，才能正常運作。
 1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為下載的指令檔。
 
 #### Linux 桌面:
