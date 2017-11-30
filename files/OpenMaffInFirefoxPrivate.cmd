@@ -1,13 +1,13 @@
 ::
 :: Drop files to this cmd to open with Firefox via jar: protocol
 ::
-:: Version: 1.0.3
+:: Version: 1.0.4
 :: Author: Danny Lin
 :: License: MIT
 ::
 @echo off
 chcp 65001
-set CMD="" "firefox"
+set CMD="" "firefox" -private-window
 
 :: define ZIPCMD if 7z is available
 if not defined ZIPCMD call :check_app "7z"
@@ -37,7 +37,7 @@ for %%F in (!ARGS!) do (
         set "S=!S:%%=%%25!"
         :: replace "#" with "%23" ("%%" escapes "%")
         set "S=!S:#=%%23!"
-        start !CMD! -private-window "!S!"
+        start !CMD! "!S!"
       )
     )
   ) else (
@@ -47,7 +47,7 @@ for %%F in (!ARGS!) do (
     set "S=!S:%%=%%25!"
     :: replace "#" with "%23" ("%%" escapes "%")
     set "S=!S:#=%%23!"
-    start !CMD! -private-window "!S!"
+    start !CMD! "!S!"
   )
 )
 endlocal
