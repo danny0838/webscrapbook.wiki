@@ -28,11 +28,12 @@ Open HTZ or MAFF directly with the browser is supported on several platforms.
 
 #### Linux Desktop:
 
-1. Right-click to download a desired desktop launcher from links below:
-   * [Open HTZ in Firefox](./files/firefox-htz.desktop)
-   * [Open MAFF in Firefox](./files/firefox-maff.desktop)
-1. Add executable permission and move the downloaded file to `~/.local/share/applications/` or `/usr/share/applications/` directory.
-1. Set the default application of HTZ or MAFF file to "Firefox HTZ" or "Firefox MAFF".
+1. Right-click to download the script and launcher files from links below:
+   * HTZ: [script](./files/firefox-htz.sh)、[launcher](./files/firefox-htz.desktop)
+   * MAFF: [script](./files/firefox-maff.sh)、[launcher](./files/firefox-maff.desktop)
+1. Move the script file to `~/.local/bin/` or `/usr/local/bin/`, and add executable permission.
+1. Move the launcher file to `~/.local/share/applications/` or `/usr/share/applications/`, and add executable permission.
+1. Set the launcher of HTZ or MAFF file to "Firefox HTZ" or "Firefox MAFF".
 * NOTE: For MAFF, currently this only supports opening internal pages which starts with `index.html`.
 
 #### Mac:

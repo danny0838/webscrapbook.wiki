@@ -1,8 +1,8 @@
 [Desktop Entry]
 Name=Firefox MAFF
 Comment=Open MAFF in Firefox
-Version=1.0.1
-Exec=sh -c "for i in %U; do unzip -Z -1 \"$i\" '*/' | while read j; do firefox \"jar:file://${i}!/${j}index.html\"; done; done;"
+Version=1.0.2
+Exec=firefox-maff.sh %U
 Terminal=false
 Type=Application
 
