@@ -1,7 +1,7 @@
 ::
 :: Drop files to this cmd to open with Firefox via jar: protocol
 ::
-:: Version: 1.0.3
+:: Version: 1.0.5
 :: Author: Danny Lin
 :: License: MIT
 ::
@@ -14,43 +14,38 @@ if not defined ZIPCMD call :check_app "7z"
 if not defined ZIPCMD call :check_app "%ProgramFiles%\7-Zip\7z.exe"
 if not defined ZIPCMD call :check_app "%ProgramFiles%(x86)\7-Zip\7z.exe"
 
-:: We'd have an issue for special chars like "(" ")" "^" "&"
-:: if we simply pass %* to for...in()
-set ARGS=%*
+:loop
+set "F=%~1"
+set F1=%1
 setlocal EnableDelayedExpansion
-for %%F in (!ARGS!) do (
-  :: endlocal temporarily to avoid missing of "!" in %%F
-  endlocal
-  set F=%%~F
-  set F1=%%F
-  setlocal EnableDelayedExpansion
-  if defined ZIPCMD (
-    for /F "delims=" %%S in ('"!ZIPCMD! !F1!"') do (
-      endlocal
-      set S=%%S
-      setlocal EnableDelayedExpansion
-      :: check whether this is a valid line for directory
-      if "!S:~13,1!" == ":" if "!S:~20,1!" == "D" (
-        :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
-        set "S=jar:file:///!F!^!/!S:~53!/index.html"
-        :: replace "%" with "%25" ("%%" escapes "%")
-        set "S=!S:%%=%%25!"
-        :: replace "#" with "%23" ("%%" escapes "%")
-        set "S=!S:#=%%23!"
-        start !CMD! "!S!"
-      )
+if defined ZIPCMD (
+  for /F "delims=" %%S in ('"!ZIPCMD! !F1!"') do (
+    endlocal
+    set "S=%%S"
+    setlocal EnableDelayedExpansion
+    :: check whether this is a valid line for directory
+    if "!S:~13,1!" == ":" if "!S:~20,1!" == "D" (
+      :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
+      set "U=jar:file:///!F!^!/!S:~53!/index.html"
+      :: replace "%" with "%25" ("%%" escapes "%")
+      set "U=!U:%%=%%25!"
+      :: replace "#" with "%23" ("%%" escapes "%")
+      set "U=!U:#=%%23!"
+      start !CMD! "!U!"
     )
-  ) else (
-    :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
-    set "S=jar:file:///!F!^!/"
-    :: replace "%" with "%25" ("%%" escapes "%")
-    set "S=!S:%%=%%25!"
-    :: replace "#" with "%23" ("%%" escapes "%")
-    set "S=!S:#=%%23!"
-    start !CMD! "!S!"
   )
+) else (
+  :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
+  set "U=jar:file:///!F!^!/"
+  :: replace "%" with "%25" ("%%" escapes "%")
+  set "U=!U:%%=%%25!"
+  :: replace "#" with "%23" ("%%" escapes "%")
+  set "U=!U:#=%%23!"
+  start !CMD! "!U!"
 )
 endlocal
+shift
+if not "%~1" == "" goto loop
 exit /b
 
 :check_app
