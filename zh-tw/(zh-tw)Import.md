@@ -11,4 +11,4 @@ Web ScrapBook 內建的[站台索引器]((zh-tw)Indexer)支援讀取 ScrapBook X
 1. 把複製的  ScrapBook X 資料夾拖放入站台索引器的分頁，等待索引完成。
 1. 把產生的 ZIP 檔中的檔案解壓縮放回複製的 ScrapBook X 資料夾。
 1. 進入複製的 ScrapBook X 資料夾，開啟 `tree/map.html` 或 `tree/frame.html` 檢查能否看到原來的 ScrapBook X 資料樹。如果可以即大工告成。
-1. 可刪除 `scrapbook.rdf`，也可以把 `map.html` 或 `frame.html` 加到瀏覽器書籤以便日後使用。
+1. 刪除 `scrapbook.rdf`。

@@ -11,4 +11,4 @@ A demo procedure for reference:
 1. Drag the copied ScrapBook X folder into the tab of the site indexer, and wait for the indexing to complete.
 1. Download the generated ZIP pack and extract the contents to the copied ScrapBook X folder.
 1. Enter the copied ScrapBook X folder. Open `tree/map.html` or `tree/frame.html` to check if you can see the original ScrapBook X data tree. If yes, you are done.
-1. You can optionally delete `scrapbook.rdf`, and add the `map.html` or `frame.html` to browser bookmark for later usage.
+1. Delete `scrapbook.rdf`.
