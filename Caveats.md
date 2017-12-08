@@ -4,8 +4,11 @@
 
 * When using the archive page viewer, a vary large zip archive file (around 2 GiB) cannot be read by the browser, and a large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
 
+* A large resource file (around 196 MiB) cannot be embedded in a (sripted) single HTML file.
+
 * For Firefox:
   * The GUI may not work well when viewing multiple archive pages at once in a private window.
+  * Local links to an HTZ or MAFF file cannot be opened normally since "Allow access to file URLs" is not supported by the browser.
 
 * For Chrome:
   * An archive page in a frame cannot be viewed via the archive page viewer directly due to an unfixed bug.
