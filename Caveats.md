@@ -1,6 +1,6 @@
 # Caveats for Web ScrapBook
 
-* JavaScript and embedded objects (such as JAVA applets or Flash) in a captured web page may not work correctly and might cause a security risk in some cases. This risk is even higher if the page is viewed using the archive page viewer, as they are run in a privileged environment.
+* Scripts (primilarily JavaScript) and embedded objects (such as JAVA applets or Flash) in a captured web page may not work correctly and might cause a security risk in some cases.
 
 * When using the archive page viewer, a vary large zip archive file (around 2 GiB) cannot be read by the browser, and a large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
 
