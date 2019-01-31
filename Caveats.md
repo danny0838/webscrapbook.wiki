@@ -1,10 +1,10 @@
 # Caveats for Web ScrapBook
 
-* Scripts (primilarily JavaScript) and embedded objects (such as JAVA applets or Flash) in a captured web page may not work correctly and might cause a security risk in some cases.
+* Scripts (primarily JavaScript) and embedded objects (such as JAVA applets or Flash) in a captured web page may not work correctly and might cause a security risk in some cases.
 
-* When using the archive page viewer, a vary large zip archive file (around 2 GiB) cannot be read by the browser, and a large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
+* When using the archive page viewer, a very large zip archive file (around 2 GiB) cannot be read by the browser, and a large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
 
-* A large resource file (around 196 MiB) cannot be embedded in a (sripted) single HTML file.
+* A large resource file (around 196 MiB) cannot be embedded in a (scripted) single HTML file.
 
 * For Firefox:
   * The GUI may not work well when viewing multiple archive pages at once in a private window.
@@ -12,6 +12,6 @@
 
 * For Chrome:
   * An archive page in a frame cannot be viewed via the archive page viewer directly due to an [unfixed bug](https://bugs.chromium.org/p/chromium/issues/detail?id=761341).
-  * Prompts for file saving cannot be supressed if "Ask where to save each file before downloading" is checked.
+  * Prompts for file saving cannot be suppressed if "Ask where to save each file before downloading" is checked.
   * Security warning for specific file types downloaded (such as .js) cannot be suppressed.
   * Some sites show WebP images for Chrome and fallback to JPEG or so for unsupported browsers. This could cause a page captured by Chrome fail to show images on other browsers.
