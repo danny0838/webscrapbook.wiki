@@ -1,4 +1,4 @@
-# Caveats for Web ScrapBook
+# Caveats for WebScrapBook
 
 * Scripts (primarily JavaScript) and embedded objects (such as JAVA applets or Flash) in a captured web page may not work correctly and might cause a security risk in some cases.
 
