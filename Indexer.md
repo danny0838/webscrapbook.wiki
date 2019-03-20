@@ -5,9 +5,11 @@ A site indexer is built in and can be used to generate a list of the captured we
 
 ## Usage
 
-* The site indexer scans the data of a ScrapBook folder to generate index. The actual storage location is `<download folder>/<Scrapbook Folder>/data/` directory. You'd have to move the web page archive files that you want to be listed into it, if you didn't check "Save captured data in ScrapBook" when you captured pages.
-
 * Enter the site indexer (toolbar button > Generate site index), drag and drop the ScrapBook folder into its tab (or pick it using the "pick a folder" or "pick ZIP files"), and wait for the indexing to complete.
+
+  > Example: If `<default download folder>` is `C:\User\Test\Downloads`, and `<scrapbook Folder>` is set to `WebScrapBook`, drag `C:\User\Test\Downloads\WebScrapBook` into the indexer.
+
+  > If the backend server is hosted, click `Load from server` to index all scrapbooks on the server.
 
 * When the indexing process completes, a ZIP file is generated and downloadable. Extract its contents into the original ScrapBook folder and open the generated `tree/map.html` or `tree/frame.html` to view the list of captured pages.
 
@@ -19,8 +21,6 @@ A site indexer is built in and can be used to generate a list of the captured we
 
 
 ## Tips
-
-* You can check the "Auto download updated files" in the options page so that the updated files are downloaded and the old ones are overwritten automatically.
 
 * You can add the generated `tree/map.html` or `tree/frame.html` to browser bookmarks for later use.
 
