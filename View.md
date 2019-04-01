@@ -39,11 +39,11 @@ Open HTZ or MAFF directly with the browser is supported on several platforms.
 **You can perform steps 1-3 by one command**
 ```bash
 # For maff file type:
-sudo wget https://github.com/danny0838/webscrapbook/wiki/View/files/firefox-maff.sh -O /usr/local/bin/firefox-maff.sh && sudo chmod a+rx /usr/local/bin/firefox-maff.sh && sudo wget https://github.com/danny0838/webscrapbook/wiki/View/files/firefox-maff.desktop -O /usr/share/applications/firefox-maff.desktop && sudo chmod a+rx /usr/share/applications/firefox-maff.desktop
+sudo wget https://raw.githubusercontent.com/wiki/danny0838/webscrapbook/files/firefox-maff.sh -O /usr/local/bin/firefox-maff.sh && sudo chmod a+rx /usr/local/bin/firefox-maff.sh && sudo wget https://raw.githubusercontent.com/wiki/danny0838/webscrapbook/files/firefox-maff.desktop -O /usr/share/applications/firefox-maff.desktop && sudo chmod a+rx /usr/share/applications/firefox-maff.desktop
 ```
 ```bash
 # For htz file type:
-sudo wget https://github.com/danny0838/webscrapbook/wiki/View/files/firefox-htz.sh -O /usr/local/bin/firefox-htz.sh && sudo chmod a+rx /usr/local/bin/firefox-htz.sh && sudo wget https://github.com/danny0838/webscrapbook/wiki/View/files/firefox-htz.desktop -O /usr/share/applications/firefox-htz.desktop && sudo chmod a+rx /usr/share/applications/firefox-htz.desktop
+sudo wget https://raw.githubusercontent.com/wiki/danny0838/webscrapbook/files/firefox-htz.sh -O /usr/local/bin/firefox-htz.sh && sudo chmod a+rx /usr/local/bin/firefox-htz.sh && sudo wget https://raw.githubusercontent.com/wiki/danny0838/webscrapbook/files/firefox-htz.desktop -O /usr/share/applications/firefox-htz.desktop && sudo chmod a+rx /usr/share/applications/firefox-htz.desktop
 ```
 After that you **should reboot your system**. After rebooting you can configure your operation system to use Firefox to open `.maff` (or `*.htz`). There are **two ways** to configure file associations in Linux systems. You can configure **MIME type** (e.g. `application/zip`) or you can configure **file type extension** (e.g. `*.zip`). To open `.maff` (or `*.htz`) files in Firefox you need to configure **file type extension** and connect `*.maff` (or `*.htz`) pattern with the `launcher` (`firefox-maff.desktop` for `maff` and `firefox-htz.desktop` for `htz`). You can do that in System Setting of your Linux system.
 
