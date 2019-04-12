@@ -1,6 +1,6 @@
 # 網頁剪貼簿簡介
 
-網頁剪貼簿 (WebScrapBook) 可以忠實地擷取網頁內容，並支援多種儲存格式與客製化設定。本套件繼承自 Firefox 傳統附加元件 [ScrapBook X](https://addons.mozilla.org/firefox/addon/scrapbook-x/)。
+網頁剪貼簿 (WebScrapBook) 可以忠實地擷取網頁內容，並支援多種儲存格式與客製化設定。本擴充套件繼承自 Firefox 傳統附加元件 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook)。
 
 網頁可儲存為資料夾、ZIP 壓縮的封存檔案（HTZ 或 MAFF），或單一 HTML 檔案（有或無腳本化）。封存檔案解壓縮後即可用瀏覽器開啟，也可以使用內建的「檢視封存網頁」開啟，或在系統上安裝[輔助工具](https://github.com/danny0838/webscrapbook/wiki/(zh-tw)View)開啟。
 

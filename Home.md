@@ -1,4 +1,4 @@
-*WebScrapBook* is a browser addon that captures the web page faithfully with various archive formats and customizable configurations. This project inherits from legacy Firefox addon [ScrapBook X](https://addons.mozilla.org/firefox/addon/scrapbook-x/).
+*WebScrapBook* is a browser extension that captures the web page faithfully with various archive formats and customizable configurations. This project inherits from legacy Firefox addon [ScrapBook X](https://github.com/danny0838/firefox-scrapbook).
 
 See the sidebar at right for the topic of interest.
 
