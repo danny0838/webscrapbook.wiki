@@ -6,8 +6,9 @@ WebScrapBook 內建的[站台索引器]((zh-tw)Indexer)支援讀取 ScrapBook X 
 
 ## 參考操作流程
 1. 將 ScrapBook X 資料夾複製到想要的新位置。（WebScrapBook 不須依賴原路徑；同時也是做備份以防萬一）
+1. 複製的 ScrapBook X 資料夾中，`data/`、`icon/`、`scrapbook.rdf` 及其他自建檔案以外的檔案和資料夾皆對 WebScrapBook 沒有作用（未來也沒有計畫支援），可以刪除或保留供日後參考。
 1. 進入站台索引器（工具列按鈕 > [建立站台索引]）。
 1. 把複製的  ScrapBook X 資料夾拖放入站台索引器的分頁，等待索引完成。
 1. 把產生的 ZIP 檔中的檔案解壓縮放回複製的 ScrapBook X 資料夾。
 1. 進入複製的 ScrapBook X 資料夾，開啟 `tree/map.html` 或 `tree/frame.html` 檢查能否看到原來的 ScrapBook X 資料樹。如果可以即大工告成。
-1. 刪除 `scrapbook.rdf` 以避免下次建立索引時發生衝突。`data/`、`icon/`、`tree/` 及其他自建檔案以外的檔案和資料夾皆對 WebScrapBook 沒有作用（未來也沒有計畫支援），可以刪除或保留供日後參考。
+1. 刪除 `scrapbook.rdf` 以避免下次建立索引時發生衝突。
