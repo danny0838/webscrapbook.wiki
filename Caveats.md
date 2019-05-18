@@ -10,7 +10,7 @@
   * The GUI may not work well when viewing multiple archive pages at once in a private window.
   * Local links to an HTZ or MAFF file cannot be opened normally since "Allow access to file URLs" is not supported by the browser.
 
-* For Chrome:
+* For Chromium:
   * An archive page in a frame cannot be viewed via the archive page viewer directly due to an [unfixed bug](https://bugs.chromium.org/p/chromium/issues/detail?id=761341).
   * Prompts for file saving cannot be suppressed if "Ask where to save each file before downloading" is checked.
   * Security warning for specific file types downloaded (such as .js) cannot be suppressed.
