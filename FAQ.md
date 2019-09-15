@@ -51,26 +51,26 @@ Note that every way has a limitation respectively, for example, for the built-in
 
 It depends, as every save format has advantages and weak points, and that's why they all exist. You can see tooltips for related capture options for the characteristics of every save format, and here's a quick summary about them:
 
-| Feature | Folder | HTZ | MAFF | Single HTML | Scripted single HTML |
-| --- | --- | --- | --- | --- | --- |
-| feasibility for capturing<sup>[1]</sup> | **high** | moderate | moderate | low | low |
-| performance and convenience for capturing<sup>[2]</sup> | low | **highest** | high | moderate | moderate |
-| size<sup>[3]</sup> | moderate | **smallest** | small | largest | large |
-| loading speed | **quick** | moderate | moderate | slowest | slow |
-| convenience for viewing<sup>[4]</sup> | moderate | low | lowest | **highest** | high |
-| cross-platform compatibility | **highest** | high | high | moderate | low |
-| convenience for editing | **high** | moderate | moderate | low | lowest |
-| convenience for format conversion | **high** | moderate | moderate | low | lowest |
-| dispatchability as a static site<sup>[5]</sup> | **yes** | no | no | **yes** | **yes** |
-| compatibility with VCS | **high** | low | low | moderate | moderate |
+| Feature | Folder | HTZ | MAFF | Single HTML |
+| --- | --- | --- | --- | --- |
+| feasibility for capturing<sup>[1]</sup> | **high** | moderate | moderate | low |
+| performance and convenience for capturing<sup>[2]</sup> | low | **highest** | high | moderate |
+| size<sup>[3]</sup> | moderate | **smallest** | small | largest |
+| loading speed | **quick** | moderate | moderate | slowest |
+| convenience for viewing<sup>[4]</sup> | moderate | low | lowest | **highest** |
+| cross-platform compatibility | **highest** | high | high | moderate |
+| convenience for editing | **high** | moderate | moderate | low |
+| convenience for format conversion | **high** | moderate | moderate | low |
+| dispatchability as a static site<sup>[5]</sup> | **yes** | no | no | **yes** |
+| compatibility with VCS | **high** | low | low | moderate |
 
-[1]\: Folder mimics the original web site structure and is most reliable; while other formats are single-file, and won't work if total size is too large; and due to the data URI technique used, (scripted) single HTML has a stricter size limitation for every embeded file (and even stricter to be loadable by older browsers). Additionally, the data URI technique for single HTML cannot express certain complicated circular-refrecening structure, and scripted single HTML doesn't work for frameset and certain meta refresh cases, and may have a conflict if scripts are saved.
+[1]\: Folder mimics the original web site structure and is most reliable; while other formats are single-file, and won't work if total size is too large; and due to the data URI technique used, single HTML has a stricter size limitation for every embeded file (and even stricter to be loadable by older browsers). Additionally, the data URI technique for single HTML cannot express certain complicated circular-refrecening structure.
 
 [2]\: "Folder" format is slow for capture due to large file amount. When saving captured data to scrapbook folder in a Chromium-based browser, checking "Ask where to save each file before downloading" causes massive prompts when saving each file; and several file formats (such as .js or .exe) are blocked by the browser, and the user has to select "Keep" for each of them to download them.
 
-[3]\: File size is reduced in HTZ and MAFF as they both use compression. Size of every embedded file is increased to a 4/3 fold due to date URI technique used by (scripted) single HTML. Size of a single HTML file can bloat if the source page refers to the same large resource repeatedly, as no deduplication technique is used.
+[3]\: File size is reduced in HTZ and MAFF as they both use compression. Size of every embedded file is increased to a 4/3 fold due to date URI technique used by single HTML. Size of a single HTML file can bloat if the source page refers to the same large resource repeatedly, as no good deduplication technique is available.
 
-[4]\: Single HTML file can be easily viewed with a supported browser; scripted single HTML file additionally requires JavaScript be enabled by the browser, and is thus suboptimial. Folder requires the user to seek for the index page in the folder in prior and is less convenient. HTZ and MAFF requires an assistant tool, which is not available for all platforms, and is thus worse; MAFF is even worse as its schema is more complicated than HTZ and an assistant tool to support it is harder to write.
+[4]\: Single HTML file can be easily viewed with a supported browser. Folder requires the user to seek for the index page in the folder in prior and is less convenient. HTZ and MAFF requires an assistant tool, which is not available for all platforms, and is thus worse; MAFF is even worse as its schema is more complicated than HTZ and an assistant tool to support it is harder to write.
 
 [5]\: For HTZ or MAFF, a server must run PyWebScrapBook or another specially designed program, or the user has to install WebScrapBook in the browser to view the captured page directly.
 
