@@ -2,7 +2,7 @@
 
 網頁剪貼簿儲存的 HTZ 或 MAFF 封存檔本質上是 ZIP 壓縮檔，因此只要用支援 ZIP 的軟體解壓縮即可開啟。
 
-HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁面都會有個子資料夾，入口頁面則由其中的 **index.rdf** 指定（詳見[規格說明](http://maf.mozdev.org/maff-specification.html)）。
+HTZ 封存網頁的入口一律為 `index.html`。MAFF 則是每個封存頁面都會有個子資料夾，入口頁面是由其中 `index.rdf` 指定的 `index.*` 檔案（詳見[規格說明](http://maf.mozdev.org/maff-specification.html)）。
 
 
 ## 使用封存網頁檢視器
@@ -36,11 +36,11 @@ HTZ 封存網頁的入口一律為 **index.html**。MAFF 則是每個封存頁�
    * HTZ: [用 Firefox 開啟 HTZ](./files/OpenHtzInFirefox.cmd)、[用 Firefox 隱私視窗開啟 HTZ](./files/OpenHtzInFirefoxPrivate.cmd)
    * MAFF: [用 Firefox 開啟 MAFF](./files/OpenMaffInFirefox.cmd)、[用 Firefox 隱私視窗開啟 MAFF](./files/OpenMaffInFirefoxPrivate.cmd)
 1. 可安裝 [7-Zip](http://www.developershome.com/7-zip/) 以強化對 MAFF 的支援。
-   * 安裝後可開啟主頁為 `index.html` 的內部頁面；未安裝則只能開啟內部主目錄，須手動進入子目錄瀏覽。
-   * 程式會自動尋找預設安裝路徑下的 7-Zip 執行檔，如果不是安裝在預設路徑則須將其主目錄加到 PATH 環境變數，才能正常運作。
+   * 安裝 7-Zip 後可開啟主頁為 `index.html` 的內部頁面；未安裝則只能開啟內部主目錄，須手動進入子目錄瀏覽。
+   * 程式會自動尋找預設安裝路徑下的 7-Zip 執行檔，如果不是安裝在預設路徑則須將其主目錄加到 PATH 環境變數才正常調用。
 1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為下載的指令檔。
 
-#### Firefox 於 Linux 桌面:
+#### Firefox 於 Linux 桌面版:
 
 1. 右擊以下連結下載腳本檔及啟動檔：
    * HTZ: [腳本檔](./files/firefox-htz.sh)、[啟動檔](./files/firefox-htz.desktop)

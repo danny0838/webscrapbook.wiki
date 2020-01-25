@@ -1,13 +1,13 @@
 # View Archive Files
 
-Every HTZ or MAFF archive file saved by WebScrapBook is essentially a ZIP-compressed file, and therefore you can always view the web page(s) by extracting them using a ZIP software and viewing the containing files.
+Every HTZ or MAFF archive file saved by WebScrapBook is essentially a ZIP-compressed file, and therefore can always be viewed by extracting using a ZIP software and viewing the containing files.
 
-The entry page of a HTZ file is always **index.html**. A MAFF file has each page inside a subfolder with an entry specified by **index.rdf** (see [specification](http://maf.mozdev.org/maff-specification.html)).
+The entry page of a HTZ file is always `index.html`. A MAFF file has each page inside a subfolder with an entry `index.*` specified by `index.rdf` (see [specification](http://maf.mozdev.org/maff-specification.html)).
 
 
 ## View with the archive page viewer
 
-WebScrapBook has a built-in archive page viewer accessible from the dropdown list of the toolbar button. After opening the viewer, select archive files via dragging and dropping or the "Pick ZIP files" button to view them.
+WebScrapBook has a built-in archive page viewer accessible from the dropdown list of the toolbar button. After opening the viewer, select archive files to view them (via dragging and dropping or the "Pick ZIP files" button).
 
 
 ## Open directly with the browser
@@ -19,7 +19,7 @@ Due to the limitation of browser extensions, an assistant tool is required to op
 **PyWebScrapBook**, available on Windows, Mac OS, Linux, etc., supports viewing an archive file with the provided `wsbview` application.
 
 1. Install [Python](https://www.python.org/) and [PyWebScrapBook](https://pypi.org/project/webscrapbook/) on the platform.
-1. Run `which wsbview` (or `where wsbview` in Windows) from the command line interface to find the path of `wsbview`.
+1. Run `which wsbview` (or `where wsbview` on Windows) from the command line interface to find the path of `wsbview`.
 1. Set default application of MAFF/HTZ file to the application at that path.
 
 ### Alternative ways and tools
@@ -37,7 +37,7 @@ Due to the limitation of browser extensions, an assistant tool is required to op
    * MAFF: [Open MAFF in Firefox](./files/OpenMaffInFirefox.cmd), [Open MAFF in Firefox Private Window](./files/OpenMaffInFirefoxPrivate.cmd)
 1. You can optionally install [7-Zip](http://www.developershome.com/7-zip/) for better support of MAFF.
    * This script opens internal pages which starts with `index.html` if 7-Zip is installed; and opens only the main internal directory if not installed.
-   * This script will search 7-Zip installation at default path. If it's not installed there, its main directory must be added to PATH environment variable to work correctly.
+   * This script searches 7-Zip installation at the default path. If it's not installed there, its main directory must be added to PATH environment variable to be invoked correctly.
 1. Right-click on a HTZ or MAFF file, and select the downloaded command file as the default program.
 
 #### Firefox on Linux Desktop:
