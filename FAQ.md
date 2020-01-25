@@ -21,7 +21,7 @@ Some browsers allows disabling the restriction, but it's not recommended to do s
 
 This could be due to the fact that the web page uses images in WebP format, which is a new image format that improves the data compression ratio and tramission speed, but is only supported by Chromium-based browsers and Firefox ≥ 65. As a result, WebP images captured by Google Chrome are not vissible by other browsers.
 
-Open the captured page with a browser that supports WebP format would solve the issue. To get saved images viewable by more browsers, capture the web page with a browser that DOESN'T support WebP format, as the source page is likely to send alternative formats, such as PNG or JPEG, for browsers not supporting WebP.
+Open the captured page with a browser that supports WebP format would solve the issue. To get saved images viewable by more browsers, capture the web page with **a browser that DOESN'T support WebP format**, as the source page is likely to provide alternative formats, such as PNG or JPEG, for browsers not supporting WebP.
 
 
 ## I checked "scripts" in the capture options, but the saved scripts don't work?
