@@ -5,7 +5,7 @@ A site indexer is built in and can be used to generate a list of the captured we
 
 ## Usage
 
-* Enter the site indexer (toolbar button > Generate site index), drag and drop the ScrapBook folder into its tab (or pick it using the "pick a folder" or "pick ZIP files"), and wait for the indexing to complete.
+* Enter the site indexer (`toolbar button > Generate site index`), drag and drop the ScrapBook folder into its tab (or pick it using the `pick a folder` or `pick ZIP files`), and wait for the indexing to complete.
 
   > Example: If `<default download folder>` is `C:\User\Test\Downloads`, and `<scrapbook folder>` is default `WebScrapBook/data`, it should look like this after you have captured some pages:
   > ```
