@@ -1,13 +1,66 @@
-# 側欄與後台伺服器
+# 側欄與後端伺服器
 
-由於瀏覽器的安全限制，「開啟剪貼簿」的一些進階功能需要搭配後台伺服器才能運作。以下為簡易操作方法：
+由於瀏覽器的安全限制，網頁剪貼簿的一些進階功能需要搭配後端伺服器才能運作。後端伺服器可用我們製作的 [PyWebScrapBook](https://pypi.org/project/webscrapbook/) 架設，基本設定可參見[簡介](./Intro-(zh_TW)#4-%E7%80%8F%E8%A6%BD%E5%99%A8%E5%81%B4%E6%AC%84%E5%9E%8B)。
 
-1. 安裝 [Python >= 3.5](https://www.python.org/) 及 [PyWebScrapBook 套件](https://pypi.org/project/webscrapbook/)。
+PyWebScrapBook 支援許多設定，大部分可藉由編輯 `config.ini` 調整，可用的設定值可在命令列執行 `wsb help config` 檢視。以下介紹幾種設定方式：
 
-2. 按[指示](https://pypi.org/project/webscrapbook/)架設後端伺服器，例如要為 `C:\Users\MyUserName\Downloads\WebScrapBook` 資料夾架設伺服器，則在命令列進入該目錄下後執行 `wsb config -ba`，之後再執行 `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` 檔案即可啟動伺服器（請勿關閉彈出的視窗，除非你打算關閉伺服器）。
+## 架設不同資料結構的剪貼簿
+傳統 ScrapBook X 的資料結構是把擷取資料儲存於 `data/` 目錄，元資料儲存於 `tree/` 目錄，PyWebScrapBook 預設的資料結構則是把擷取資料儲存於貼簿的根目錄，元資料儲存於 `.wsb/tree/` 目錄，如此一來所有元資料都統一放置於 `.wsb` 子目錄下，更方便管理。
 
-3. 進入 WebScrapBook 選項，將後端伺服器的網址設為 `http://localhost:8080/`。
+若要使用 PyWebScrapBook 預設的資料結構，可省略 `wsb config -ba`，若已執行過，可編輯 `.wsb/config.ini` 將 `[book ""]` 區的選項刪除或設成註解，像這樣：
 
-4. 到工具列按鈕的下拉選單點擊 [開啟剪貼簿]，即可在側欄開啟及載入剪貼簿資料。
+```
+; [book ""]
+; name = scrapbook
+; top_dir = 
+; data_dir = data
+; tree_dir = tree
+; index = tree/map.html
+; no_tree = false
+```
 
-5. 可到工具列按鈕的下拉選單 > [建立站台索引] > [索引伺服器資料]，以便為之前擷取的頁面建立索引，之後在側欄左上方的剪貼簿列表選擇 [<重新整理>]，即可看到這些頁面。
+或者，也可以重新設定：
+
+```
+[book ""]
+name = scrapbook
+top_dir = 
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+```
+
+## 架設多個剪貼簿
+例如想把後端伺服器架設在 `C:\Users\MyUserName\ScrapBooks`，其下設 3 個剪貼簿 `C:\Users\MyUserName\ScrapBooks\scrapbook1`、`C:\Users\MyUserName\ScrapBooks\scrapbook2`、`C:\Users\MyUserName\ScrapBooks\scrapbook2`。
+
+先開啟並進入命令列，切換工作目錄至 `C:\Users\MyUserName\ScrapBooks`，執行 `wsb config -ba` 以產生設定檔，然後開啟純文字編輯器修改 `C:\Users\MyUserName\ScrapBooks\.wsb\config.ini`，把原先的 `[book ""]` 區改為以下內容：
+> 上述步驟可簡化為執行 `wsb --root "C:\Users\MyUserName\ScrapBooks" config -bae`，即會產生及編輯設定檔。
+
+```
+[book ""]
+name = Book1
+top_dir = scrapbook1
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+
+[book "scrapbook2"]
+name = Book2
+top_dir = scrapbook2
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+
+[book "scrapbook3"]
+name = Book3
+top_dir = scrapbook3
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+```
+
+之後執行 `C:\Users\MyUserName\ScrapBooks\.wsb\serve.py` 即可啟動後端伺服器。網頁剪貼簿可在側欄切換檢視不同剪貼簿（各剪貼簿的顯示名稱由上述的 `name` 決定）。

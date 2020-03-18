@@ -1,13 +1,66 @@
 # Sidebar and Backend Server
 
-Due to the security restriction of the browser, several advanced features of WebScrapBook requires a running collaborating backend server set up to work. Here's a quick guide:
+Due to the security restriction of the browser, several advanced features of WebScrapBook requires a running collaborating backend server to work. The backend server can be set up using our [PyWebScrapBook](https://pypi.org/project/webscrapbook/), with basic instruction in the [Intro](./Intro#4-browser-sidebar-approach).
 
-1. Install [Python >= 3.5](https://www.python.org/) and [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
+PyWebScrapBook supports many configuration that can be adjusted by editing `config.ini`. You can run `wsb help config` under CLI to see available configs. Below are some useful configurations:
 
-2. Follow the [instruction](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook) to run the backend server. For example, to host a server for `C:\Users\MyUserName\Downloads\WebScrapBook`, enter the directory in the command prompt, run `wsb config -ba`, and execute `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` file to start the server (do not close the prompted window unless you want to shutdown the server).
+## Host a scrapbook with a different data structure
+The data structure of legacy ScrapBook X is to store captured pages under `data/` and metadata under `tree/`, while the default data structure of PyWebScrapBook is to store captured pages under root directory and metadata under `.wsb/tree/`, so that all metadata are under `.wsb/` and is easier to manage.
 
-3. Enter WebScrapBook options and set backend server address to `http://localhost:8080/`.
+To use the default data structure of PyWebScrapBook, simply omit `wsb config -ba`. If it has been run, you can edit `.wsb/config.ini` and comment out `[book ""]` section like this:
 
-4. Click Open ScrapBook in the dropdown list of the toolbar button to open the scrapbook in the sidebar.
+```
+; [book ""]
+; name = scrapbook
+; top_dir = 
+; data_dir = data
+; tree_dir = tree
+; index = tree/map.html
+; no_tree = false
+```
 
-5. Go to dropdown list of the toolbar button > Generate site index > Index for server to build index for previously captured pages, and then refresh the sidebar via <Refresh> from the left-top scrapbook list to see the pages.
+Or reassign values for them, like:
+
+```
+[book ""]
+name = scrapbook
+top_dir = 
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+```
+
+## Host multiple scrapbooks under the backend server
+For example, to host `C:\Users\MyUserName\ScrapBooks` as the root directory of the backend server, with 3 scrapbooks at `C:\Users\MyUserName\ScrapBooks\scrapbook1`, `C:\Users\MyUserName\ScrapBooks\scrapbook2`, and `C:\Users\MyUserName\ScrapBooks\scrapbook2`.
+
+Enter CLI, change working directory to `C:\Users\MyUserName\ScrapBooks`, and run `wsb config -ba` to generate config files, and edit `C:\Users\MyUserName\ScrapBooks\.wsb\config.ini` with text editor and modify `[book ""]` to the following:
+> Above steps can be simplified to running `wsb --root "C:\Users\MyUserName\ScrapBooks" config -bae`.
+
+```
+[book ""]
+name = Book1
+top_dir = scrapbook1
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+
+[book "scrapbook2"]
+name = Book2
+top_dir = scrapbook2
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+
+[book "scrapbook3"]
+name = Book3
+top_dir = scrapbook3
+data_dir = 
+tree_dir = .wsb/tree
+index = .wsb/tree/map.html
+no_tree = false
+```
+
+And run `C:\Users\MyUserName\ScrapBooks\.wsb\serve.py` to start the backend server. Different scrapbooks can be switched form the sidebar (their display name are determined by the `name`s above).

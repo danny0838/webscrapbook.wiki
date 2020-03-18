@@ -78,18 +78,3 @@ It depends, as every save format has advantages and weak points, and that's why 
 ## Why the web page captured by WebScrapBook is larger in size than those captured by other tools?
 
 WebScrapBook by default does its best to preserve complete information of the source page, and thus takes more space. If size is a concern, however, several options can be tweaked to eliminate minor information, for example, setting style images and fonts to "save used" or "link", and/or setting images, audios, and videos to "save current". Be sure to read the tooltips of related options before making such decision, as they may cause unexpected issues.
-
-
-## How to get "Open ScrapBook" work?
-
-The backend server must be run and related options must be correctly configured to get it work. Here's a quick guide:
-
-1. Install [Python >= 3.5](https://www.python.org/) and [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
-
-2. Follow the [instruction](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook) to run the backend server. For example, to host a server for `C:\Users\MyUserName\Downloads\WebScrapBook`, enter the directory in the command prompt, run `wsb config -ba`, and execute `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` file to start the server (do not close the prompted window unless you want to shutdown the server).
-
-3. Enter WebScrapBook options and set backend server address to `http://localhost:8080/`.
-
-4. Click Open ScrapBook in the dropdown list of the toolbar button to open the scrapbook in the sidebar.
-
-5. Go to dropdown list of the toolbar button > Generate site index > Index for server to build index for previously captured pages, and then refresh the sidebar via <Refresh> from the left-top scrapbook list to see the pages.
