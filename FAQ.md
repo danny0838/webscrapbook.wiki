@@ -38,7 +38,7 @@ For Chromium-based browsers, checking "Allow access to file URLs" option for Web
 
 ## How to open a HTZ or MAFF archive file?
 
-Use the **built-in archive page viewer**, install **PyWebScrapBook or other assistant tools**, or **open after unzipping**. The least dependent way is using a Chromium-based browser with "Allow access to file URLs" option checked; while the best supported way is using PyWebScrapBook. See the [View Archive Files](https://github.com/danny0838/webscrapbook/wiki/View) page for more details.
+Use the **built-in archive page viewer**, install **PyWebScrapBook or other assistant tools**, or **open after unzipping**. The least dependent way is using a Chromium-based browser with "Allow access to file URLs" option checked; while the best supported way is using PyWebScrapBook. See the [View Archive Files](./View) page for more details.
 
 Note that every way has a limitation respectively, for example, for the built-in archive page viewer:
 * A very large zip archive file (around 2 GiB) cannot be read by the browser.
@@ -56,7 +56,7 @@ It depends, as every save format has advantages and weak points, and that's why 
 | feasibility for capturing<sup>[1]</sup> | **high** | moderate | moderate | low |
 | performance and convenience for capturing<sup>[2]</sup> | low | **highest** | high | moderate |
 | size<sup>[3]</sup> | moderate | **smallest** | small | largest |
-| loading speed | **quick** | moderate | moderate | slowest |
+| loading speed | **fast** | moderate | moderate | slowest |
 | convenience for viewing<sup>[4]</sup> | moderate | low | lowest | **highest** |
 | cross-platform compatibility | **highest** | high | high | moderate |
 | convenience for editing | **high** | moderate | moderate | low |
