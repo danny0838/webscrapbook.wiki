@@ -33,13 +33,6 @@
 * 把 `儲存擷取資料至:` 設定為 `剪貼簿資料夾`。
 * 把 `儲存擷取資料為:` 設定為想要的存檔類型。一般用 `單一 HTML 檔案` 最方便，`資料夾` 亦可；若設定為 `HTZ 封存檔` 或 `MAFF 封存檔`，需要[做一些設定](./View-(zh_TW)#%E7%9B%B4%E6%8E%A5%E4%BB%A5%E7%80%8F%E8%A6%BD%E5%99%A8%E9%96%8B%E5%95%9F)以便從檔案管理器直接開啟封存檔。
 * 可考慮把 `剪貼簿資料夾:` 改為 `WebScrapBook`（或其他想要的名稱），如此一來下載的頁面會放到 `<預設下載資料夾>/WebScrapBook/` 而不是預設的 `<預設下載資料夾>/WebScrapBook/data/`。
-  > 由於瀏覽器的安全限制，只能設定為擷取到 `<預設下載資料夾>` 以下的子資料夾，若想要擷取到 `<預設下載資料夾>` 以外的資料夾，可設定符號連結（symbolic link）或 Windows 系統的目錄連接（junction link）。
-  >
-  > 例如在 Windows 系統下 `<預設下載資料夾>` 為 `C:\User\Test\Downloads`，想把資料儲存到 `D:\ScrapBooks`，可設定剪貼簿資料夾為 `WebScrapBook`，並在命令提示字元 (CMD) 用以下命令建立目錄連接：
-  >
-  > ```
-  > MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
-  > ```
 * 可調整 `儲存檔名:` 設定擷取檔案的預設檔名，一般常用 `%TITLE%`；若想用擷取時間分組，也可以設定成像 `%YEAR%/%MONTH%/%TITLE%`。
 
 ### 3. 靜態站台型

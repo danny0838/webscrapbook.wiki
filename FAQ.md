@@ -75,6 +75,19 @@ It depends, as every save format has advantages and weak points, and that's why 
 [5]\: For HTZ or MAFF, a server must run PyWebScrapBook or another specially designed program, or the user has to install WebScrapBook in the browser to view the captured page directly.
 
 
+## Is there a way to specify a folder outside the default download folder to save captured data to?
+
+Due to the security restriction of the browser, WebScrapBook can only download a file to a subfolder of the default download folder. You can create a symbolic link (or directory junction in Windows) to achieve this indirectly, however.
+
+For example, to save to `D:\ScrapBooks` when `<default download folder>` is `C:\User\Test\Downloads` in Windows, set `Scrapbook folder:` to `WebScrapBook` and create a junction link using below command in CMD:
+
+```
+MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
+```
+
+Replace `/J` with `/D` to create a symbolic link instead, with similar effect. However, creating a symbolic link requires administrator privilege.
+
+
 ## Why the web page captured by WebScrapBook is larger in size than those captured by other tools?
 
 WebScrapBook by default does its best to preserve complete information of the source page, and thus takes more space. If size is a concern, however, several options can be tweaked to eliminate minor information, for example, setting style images and fonts to "save used" or "link", and/or setting images, audios, and videos to "save current". Be sure to read the tooltips of related options before making such decision, as they may cause unexpected issues.

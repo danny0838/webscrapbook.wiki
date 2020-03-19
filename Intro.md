@@ -33,13 +33,6 @@ This approach is to store every web page under a specific directory, and find an
 * Set `Save captured data to:` to `Scrapbook folder`.
 * Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient, and `Folder` is also OK. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
 * Optionally set `Scrapbook folder:` to `WebScrapBook` (or other desired name), so that captured pages are put under `<default download folder>/WebScrapBook/` instead of default `<default download folder>/WebScrapBook/data/`.
-  > Due to the security restriction of the browser, scrapbook can only be set to a subfolder of `<default download folder>`. You can create a symbolic link (or junction link in Windows) to specify a folder beyond it.
-  >
-  > For example, to save to `D:\ScrapBooks` when `<default download folder>` is `C:\User\Test\Downloads` in Windows, set `Scrapbook folder:` to `WebScrapBook` and create a junction link using below command in CMD:
-  >
-  > ```
-  > MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
-  > ```
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if sorting files with time is desired.
 
 ### 3. Static site approach
