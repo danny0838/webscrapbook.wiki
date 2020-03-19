@@ -3,7 +3,7 @@
 ## Improvements
 * Select multiple tabs to cature at once.
 
-* More capture options such as link, remove, save used for images, media, styles, etc.
+* More capture options such as link, remove, save current, and save used for images, media, styles, etc.
 
 * Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc.
 
