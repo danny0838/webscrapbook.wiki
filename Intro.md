@@ -28,20 +28,20 @@ This approach is to capture each web page as an independent file, and find and v
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`.
 
 ### 2. Directory approach
-This approach is to store every web page under a specific directory, and find and view them from the file manager as the above one.
+This approach is to store every web page under a specific directory, and find and view them from the file manager like the previous one.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
 * Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient, and `Folder` is also OK. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
 * Optionally set `Scrapbook folder:` to `WebScrapBook` (or other desired name), so that captured pages are put under `<default download folder>/WebScrapBook/` instead of default `<default download folder>/WebScrapBook/data/`.
-* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if sorting files with time is desired.
+* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if organizing files by time is desired.
 
 ### 3. Static site approach
 This approach is to store every web page under a specific directory, generates a site index, and find and view them from the index page. In this way the scrapbook folder is a static site and can be accessed from local device or be synced to and hosted by a remote server for sharing.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
-* Set `Save captured data as:` to `Folder`. (Others are not recommended.)
+* Set `Save captured data as:` to `Folder`. (Others are more likely to have trouble and not recommended.)
 * Optionally set `Scrapbook folder:` to a desired path, but be sure to end with `/data` for the site indexer to work.
-* Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended.
+* Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended to prevent a potential compatibility issue.
 * [Update the site index](./Indexer) after new pages are captured or metadata files are manually modified.
 
 ### 4. Browser sidebar approach
@@ -55,6 +55,6 @@ This approach requires setting up a backend server. Captured files will be direc
 * Enter WebScrapBook options and set backend server address, user, and password. (Default to `http://localhost:8080/` and blank user and password.)
 * Set `Save captured data to:` to `Backend server`.
 * Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, `HTZ package` or `MAFF package` can be used to save space and reduce file number, and `Single HTML` is not recommended. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
-* Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended.
+* Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended to prevent a potential compatibility issue.
 * Start the backend server before usage, and then capture a web page or access captured data via the sidebar.
 * You can optionally generate site index on the backend server (`toolbar button > Generate site index > Index for server`) for clients without WebScrapBook to view.
