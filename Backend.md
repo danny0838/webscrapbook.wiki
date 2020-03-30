@@ -4,7 +4,7 @@ Due to the security restriction of the browser, several advanced features of Web
 
 PyWebScrapBook supports many configuration that can be adjusted by editing `config.ini`. You can run `wsb help config` under CLI to see available configs. Below are some useful configurations:
 
-## Host a scrapbook with a different data structure
+## Host a scrapbook with default PyWebScrapBook directory structure
 The data structure of legacy ScrapBook X is to store captured pages under `data/` and metadata under `tree/`, while the default data structure of PyWebScrapBook is to store captured pages under root directory and metadata under `.wsb/tree/`, so that all metadata are under `.wsb/` and is easier to manage.
 
 To use the default data structure of PyWebScrapBook, simply omit `wsb config -ba` before running `wsb serve` for a directory. If it has been run, you can edit `.wsb/config.ini` and comment out `[book ""]` section like this:
@@ -28,6 +28,34 @@ top_dir =
 data_dir = 
 tree_dir = .wsb/tree
 index = .wsb/tree/map.html
+no_tree = false
+```
+
+## Host a chrooted scrapbook
+By default the backend server is allowed to access the special `.wsb` directory. For better security and error-proofing, the root directory of the backend server can be configured to not include `.wsb`.
+
+For example, for the following directory structure:
+
+```
+C:\Users\MyUserName\ScrapBooks
+C:\Users\MyUserName\ScrapBooks\.wsb
+C:\Users\MyUserName\ScrapBooks\public
+C:\Users\MyUserName\ScrapBooks\public\tree
+C:\Users\MyUserName\ScrapBooks\public\data
+```
+
+below configuration uses `C:\Users\MyUserName\ScrapBooks\public` as the root directory of the backend server and `C:\Users\MyUserName\ScrapBooks\.wsb` is never accessible:
+
+```
+[app]
+root = public
+
+[book ""]
+name = scrapbook
+top_dir = 
+data_dir = data
+tree_dir = tree
+index = tree/map.html
 no_tree = false
 ```
 

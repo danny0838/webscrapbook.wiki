@@ -4,7 +4,7 @@
 
 PyWebScrapBook 支援許多設定，大部分可藉由編輯 `config.ini` 調整，可用的設定值可在命令列執行 `wsb help config` 檢視。以下介紹幾種設定方式：
 
-## 架設不同資料結構的剪貼簿
+## 讓剪貼簿使用 PyWebScrapBook 預設目錄結構
 傳統 ScrapBook X 的資料結構是把擷取資料儲存於 `data/` 目錄，元資料儲存於 `tree/` 目錄，PyWebScrapBook 預設的資料結構則是把擷取資料儲存於貼簿的根目錄，元資料儲存於 `.wsb/tree/` 目錄，如此一來所有元資料都統一放置於 `.wsb` 子目錄下，更方便管理。
 
 若要使用 PyWebScrapBook 預設的資料結構，可省略 `wsb config -ba` 直接對目錄執行 `wsb serve`，若已執行過，可編輯 `.wsb/config.ini` 將 `[book ""]` 區的選項刪除或設成註解，像這樣：
@@ -28,6 +28,34 @@ top_dir =
 data_dir = 
 tree_dir = .wsb/tree
 index = .wsb/tree/map.html
+no_tree = false
+```
+
+## 更改剪貼簿的根目錄
+預設情況下後端伺服器可存取特殊資料夾 `.wsb`。若希望進一步提高安全性及避免因特定錯誤操作搞壞系統，可更改後端伺服器的根目錄使之不包含 `.wsb`。
+
+例如對於以下的目錄結構：
+
+```
+C:\Users\MyUserName\ScrapBooks
+C:\Users\MyUserName\ScrapBooks\.wsb
+C:\Users\MyUserName\ScrapBooks\public
+C:\Users\MyUserName\ScrapBooks\public\tree
+C:\Users\MyUserName\ScrapBooks\public\data
+```
+
+以下設定以 `C:\Users\MyUserName\ScrapBooks\public` 作為後端伺服器的根目錄，而 `.wsb` 目錄不在可存取範圍：
+
+```
+[app]
+root = public
+
+[book ""]
+name = scrapbook
+top_dir = 
+data_dir = data
+tree_dir = tree
+index = tree/map.html
 no_tree = false
 ```
 
