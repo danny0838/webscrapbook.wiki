@@ -7,7 +7,7 @@ PyWebScrapBook supports many configuration that can be adjusted by editing `conf
 ## Host a scrapbook with a different data structure
 The data structure of legacy ScrapBook X is to store captured pages under `data/` and metadata under `tree/`, while the default data structure of PyWebScrapBook is to store captured pages under root directory and metadata under `.wsb/tree/`, so that all metadata are under `.wsb/` and is easier to manage.
 
-To use the default data structure of PyWebScrapBook, simply omit `wsb config -ba`. If it has been run, you can edit `.wsb/config.ini` and comment out `[book ""]` section like this:
+To use the default data structure of PyWebScrapBook, simply omit `wsb config -ba` before running `wsb serve` for a directory. If it has been run, you can edit `.wsb/config.ini` and comment out `[book ""]` section like this:
 
 ```
 ; [book ""]

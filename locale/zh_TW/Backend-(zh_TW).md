@@ -7,7 +7,7 @@ PyWebScrapBook 支援許多設定，大部分可藉由編輯 `config.ini` 調整
 ## 架設不同資料結構的剪貼簿
 傳統 ScrapBook X 的資料結構是把擷取資料儲存於 `data/` 目錄，元資料儲存於 `tree/` 目錄，PyWebScrapBook 預設的資料結構則是把擷取資料儲存於貼簿的根目錄，元資料儲存於 `.wsb/tree/` 目錄，如此一來所有元資料都統一放置於 `.wsb` 子目錄下，更方便管理。
 
-若要使用 PyWebScrapBook 預設的資料結構，可省略 `wsb config -ba`，若已執行過，可編輯 `.wsb/config.ini` 將 `[book ""]` 區的選項刪除或設成註解，像這樣：
+若要使用 PyWebScrapBook 預設的資料結構，可省略 `wsb config -ba` 直接對目錄執行 `wsb serve`，若已執行過，可編輯 `.wsb/config.ini` 將 `[book ""]` 區的選項刪除或設成註解，像這樣：
 
 ```
 ; [book ""]
