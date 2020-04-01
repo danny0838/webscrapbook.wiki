@@ -14,7 +14,7 @@
 
 <a href="./images/screenshots/firefox-003.png"><img src="./images/screenshots/firefox-003.png" alt="" width="500"></a>
 
-可在側欄用資料夾和分隔線組織擷取的網頁，也可以用 HTML 或 markdown 撰寫筆記。
+擷取的網頁可在側欄用資料夾和分隔線組織，也可以劃記或編修。
 
 ***
 

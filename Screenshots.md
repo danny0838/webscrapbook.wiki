@@ -14,7 +14,7 @@ WebScrapBook is highly customizable. Multiple web page archive formats are suppo
 
 <a href="./images/screenshots/firefox-003.png"><img src="./images/screenshots/firefox-003.png" alt="" width="500"></a>
 
-Organize captured pages with folders and separators in the sidebar. You can also write notes using HTML or markdown.
+Captured pages can be organized with folders and separators in the sidebar, and can be highlighted and annoteated.
 
 ***
 
