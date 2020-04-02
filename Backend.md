@@ -92,3 +92,58 @@ no_tree = false
 ```
 
 And run `C:\Users\MyUserName\ScrapBooks\.wsb\serve.py` to start the backend server. Different scrapbooks can be switched form the sidebar (their display name are determined by the `name`s above).
+
+## Host behind a reverse proxy
+When the server is run behined a reverse proxy, it may require information through `X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Prefix` headers set by the reverse proxy to work correctly.
+
+These headers are by default ignored, and corresponding configs need to be set to consume them. Note that not all proxies set all these headers, and the corresponding config should not be set if there's not really a proxy that sets the header, to prevent a security issue if the client provides a faked header.
+
+### Example 1
+If `https://example.com/` is served by an nginx server which pass `https://scrapbooks.example.com/` to `http://127.0.0.1:8000/` served by PyWebScrapBook, the nginx server can set following headers:
+
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:8000;
+  proxy_redirect http://127.0.0.1:8000 https://scrapbooks.example.com;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+And the PyWebScrapBook application can be configured like this:
+
+```ini
+[app]
+...
+allowed_x_for = 1
+allowed_x_proto = 0
+allowed_x_host = 1
+allowed_x_port = 0
+allowed_x_prefix = 0
+```
+
+### Example 2
+If `https://example.com/` is served by an nginx server which pass `https://example.com/scrapbooks/` to `http://127.0.0.1:8000/` served by PyWebScrapBook, the nginx server can set following headers:
+
+```nginx
+location /scrapbooks/ {
+  rewrite ^/scrapbooks/(.*)$ /$1 break;
+  proxy_pass http://127.0.0.1:8000;
+  proxy_redirect http://127.0.0.1:8000 https://example.com/scrapbooks;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Prefix /scrapbooks;
+}
+```
+
+And the PyWebScrapBook application can be configured like this:
+
+```ini
+[app]
+...
+allowed_x_for = 1
+allowed_x_proto = 0
+allowed_x_host = 1
+allowed_x_port = 0
+allowed_x_prefix = 1
+```

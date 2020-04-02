@@ -92,3 +92,58 @@ no_tree = false
 ```
 
 之後執行 `C:\Users\MyUserName\ScrapBooks\.wsb\serve.py` 即可啟動後端伺服器。網頁剪貼簿可在側欄切換檢視不同剪貼簿（各剪貼簿的顯示名稱由上述的 `name` 決定）。
+
+## 在反向代理伺服器後架設剪貼簿伺服器
+若剪貼簿伺服器架設在反向代理伺服器後，會需要 `X-Forwarded-For`、`X-Forwarded-Host`、`X-Forwarded-Prefix` 等 HTTP 標頭資訊以便正常運作。
+
+剪貼簿伺服器預設會忽略這些 HTTP 標頭，需要設定相關的配置值才會讀取這些值。注意並非所有反向代理伺服器都會設定所有相關 HTTP 標頭，反向代理伺服器不設定的標頭就不應讀取，否則客戶端若偽造了相關標頭可能會造成安全性問題。
+
+### 示例 1
+假設 `https://example.com/` 由 nginx 託管，且會把 `https://scrapbooks.example.com/` 代理給託管 `http://127.0.0.1:8000/` 的 PyWebScrapBook 伺服器，則 nginx 伺服器可設定以下標頭：
+
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:8000;
+  proxy_redirect http://127.0.0.1:8000 https://scrapbooks.example.com;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+}
+```
+
+而 PyWebScrapBook 可設定如下：
+
+```ini
+[app]
+...
+allowed_x_for = 1
+allowed_x_proto = 0
+allowed_x_host = 1
+allowed_x_port = 0
+allowed_x_prefix = 0
+```
+
+### 示例 2
+假設 `https://example.com/` 由 nginx 託管，且會把 `https://example.com/scrapbooks/` 代理給託管 `http://127.0.0.1:8000/` 的 PyWebScrapBook 伺服器，則 nginx 伺服器可設定以下標頭：
+
+```nginx
+location /scrapbooks/ {
+  rewrite ^/scrapbooks/(.*)$ /$1 break;
+  proxy_pass http://127.0.0.1:8000;
+  proxy_redirect http://127.0.0.1:8000 https://example.com/scrapbooks;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Prefix /scrapbooks;
+}
+```
+
+而 PyWebScrapBook 可設定如下：
+
+```ini
+[app]
+...
+allowed_x_for = 1
+allowed_x_proto = 0
+allowed_x_host = 1
+allowed_x_port = 0
+allowed_x_prefix = 1
+```
