@@ -1,27 +1,17 @@
 # Differences between WebScrapBook and ScrapBook X
 
 ## Improvements
-* Select multiple tabs to cature at once.
+* **Cross platform support**: besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported. Fulltext search for generated static site pages is available without browser configuration in prior.
 
-* More capture options such as link, remove, save current, and save used for images, media, styles, etc.
+* **Remote access**: remote access of scrapbooks from multiple devices is supported, as long as a backend server is properly configured.
 
-* Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc.
+* **Multi-tab capture**: select multiple tabs to cature at once.
 
-* Support saving a web page as ZIP package (HTZ or MAFF) or single HTML file format.
+* **More customizable capture features**: support capture options such as link, remove, save current, and save used for images, media, styles, etc. Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc. Support pre-processing of captured web page using the capture helper(s).
 
-* ID is based on UTC and captures from different timezones won't conflict with each other.
+* **More flexible save format and data structure**: ID of the captured page is based on UTC and captures from different timezones won't conflict with each other. A web page can be saved as different patterns of filename, such as datetime, title, source domain, UUID, and can be saved in a subfolder. A web page can be saved as a ZIP package (HTZ or MAFF) or single HTML file.
 
-* A web page can be saved as different patterns of filename, such as datetime, title, source domain, UUID, and can be saved in a subfolder.
-
-* An item in a scrapbook can be a child of multiple items.
-
-* A deleted item from the scrapbook is put into the recycle bin for better security.
-
-* Support Chromium-based browsers and Firefox for Android, besides Firefox Desktop.
-
-* Support remote access of scrapbooks from multiple devices as long as the backend server is properly configured.
-
-* The static site index pages can be viewed on any browser without a specific configuration in prior.
+* **More flexible scrapbook**: an item in a scrapbook can be a child of multiple items. A deleted item from the scrapbook is put into the recycle bin for better security. Cross-scrapbook item locating and fulltext search is also supported.
 
 ## Limitations
 * WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some functionalities are not supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s).
