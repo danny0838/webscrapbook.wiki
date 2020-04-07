@@ -1,5 +1,7 @@
 # Differences between WebScrapBook and ScrapBook X
 
+Here's a quick review of key differences of WebScrapBook (0.65.1) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
+
 ## Improvements
 * **Cross platform support**: besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported. Fulltext search for generated static site pages is available without browser configuration in prior.
 
@@ -14,7 +16,7 @@
 * **More flexible scrapbook**: an item in a scrapbook can be a child of multiple items. A deleted item from the scrapbook is put into the recycle bin for better security. Cross-scrapbook item locating and fulltext search is also supported.
 
 ## Limitations
-* WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some functionalities are not supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s).
+* WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s).
 
 * Features that are technically implementable but not yet done:
   * In-depth captures
@@ -25,3 +27,6 @@
   * Copy item information (CopyPageInfo add-on)
   * Capture automatically (AutoSave add-on)
   * File format conversion (File Converter add-on)
+
+## Compatibility
+Web pages captured from ScrapBook X can be [imported](./Import) into WebScrapBook and work without problem. Web pages captured from WebScrapBook cannot be directly used in ScrapBook X and needs a conversion. Currently this can only be done manually. We may implement a converter or a "compatibility mode" for WebScrapBook to ScrapBook X.

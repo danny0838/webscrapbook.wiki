@@ -1,5 +1,7 @@
 # WebScrapBook 與 ScrapBook X 的差異
 
+以下簡介 WebScrapBook (0.65.1) 及前作 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7) 的主要功能差異。
+
 ## 改良
 * **跨平台支援**：除 Firefox 桌面版以外，亦支援 Chromium 系瀏覽器及行動瀏覽器（Firefox for Android、Kiwi browser、Yandex browser 等）。瀏覽器不須特殊設定即可在本機使用靜態網頁的全文檢索功能。
 
@@ -14,7 +16,7 @@
 * **更靈活的剪貼簿**：剪貼簿目錄樹中的項目可歸至多個項目之下。剪貼簿刪除的項目會放到回收筒，保障資料安全。支援跨剪貼簿的項目定位及全文搜尋。
 
 ## 限制
-* 相較於 ScrapBook X 使用的 XUL/XPCOM 框架，WebScrapBook 使用的 WebExtension 瀏覽器擴充框架限制較多，一些功能無法支援，必須依賴 PyWebScrapBook 架設後端伺服器彌補，效能也較差，例如組織及管理剪貼簿。
+* 相較於 ScrapBook X 使用的 XUL/XPCOM 框架，WebScrapBook 使用的 WebExtension 瀏覽器擴充框架限制較多，有些功能瀏覽器不支援，必須依賴 PyWebScrapBook 架設後端伺服器，因而效能較差，例如組織及管理剪貼簿。
 
 * 技術上可實做，但目前尚未完成的功能：
   * 深層擷取
@@ -25,3 +27,6 @@
   * 複製項目資料（CopyPageInfo 附加元件）
   * 自動擷取（AutoSave 附加元件）
   * 轉檔（File Converter 附加元件）
+
+## 相容性
+ScrapBook X 擷取的資料可[匯入](./Import) WebScrapBook 使用。WebScrapBook 擷取的資料無法直接用於 ScrapBook X，需要一些格式轉換。目前只能手工轉換，未來可能會實做自動化轉檔程式或相容舊版 ScrapBook X 模式。
