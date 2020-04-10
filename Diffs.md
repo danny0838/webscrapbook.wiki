@@ -19,8 +19,7 @@ Here's a quick review of key differences of WebScrapBook (0.65.1) and it's prede
 * WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s).
 
 * Features that are technically implementable but not yet done:
-  * In-depth captures
-  * Capture multiple URLs
+  * In-depth capture
   * Re-capture
   * Item exporting and importing
   * Item sorting
