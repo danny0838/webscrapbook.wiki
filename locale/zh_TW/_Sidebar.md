@@ -7,4 +7,5 @@
 1. [檢視封存檔](./View-(zh_TW))
 1. [建立站台索引](./Indexer-(zh_TW))
 1. [匯入 ScrapBook X 資料](./Import-(zh_TW))
+1. [資料規格](./Scheme-(zh_TW))
 1. [螢幕擷圖](./Screenshots-(zh_TW))
