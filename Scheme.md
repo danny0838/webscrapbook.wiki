@@ -30,7 +30,7 @@ There are something to note, however:
   * For `*.htz`, it should be a ZIP file containing `index.html` as index.
   * For `*.maff`, it should be a ZIP file containing `*/index.rdf` or `*/index.*` as index, following [MAFF specification](http://maf.mozdev.org/maff-specification.html).
   * `*.html` is for an item of single HTML file (which has all resources embedded in). Any resource linked from it is considered external and not part of the item.
-  * `*.htm` is reserved for a bookmark item. It should contain a meta refresh point to the source file, which corresponds to the `source` property of the item.
+  * `*.htm`, when used as the index file, is reserved for a bookmark item. It should contain a meta refresh pointing to the source file, which corresponds to the `source` property of the item.
 
 * To prevent ambuguity, the index file and resource files of an item should not reside under the directory of another item (of `*/index.html`).
   * For the same reason, different items should not share a same index file.
@@ -38,7 +38,7 @@ There are something to note, however:
 
 * An item of single HTML file (`*.html`) should not be named `index.html`, or it may be mis-intepreted as being `*/index.html`, with sibling files and directories being mis-intepreted as its resources.
 
-* For a non-page item, the index file should contain a meta refresh targeting to the resource file.
+* The index file can also be a meta refresh targeting to a resource file, which can either be a web page or a file.
 
 ### The `tree` directory
 
@@ -87,7 +87,9 @@ Legacy ScrapBook uses `<ID>/index.dat` for an item. In WebScrapBook, item metada
 * `data-scrapbook-title`: title of the item. This can be omitted and the first `title` element in the page will be used as fallback.
 * `data-scrapbook-icon`: favicon URL of the item. This can be omitted and the favicon defined in the page will be used as fallback.
 
-WebScrapBook stores all item metadata in tree index files (see above `tree` section), and updates them when a scrapbook item is modified. Above attributes only represents the initial status when the item is created, and can be useful when importing an item to another scrapbook as WebScrapBook site indexer will recognize them. Note that this behavior differs from legacy ScrapBook, which updates the `index.dat` besides `scrapbook.rdf` whenever an item is modified.
+WebScrapBook stores all item metadata in tree index files (see above `tree` section), and updates them when a scrapbook item is modified. Above attributes are not mandatory and only represents the initial status when the item is created, and can be useful when importing an item to another scrapbook as WebScrapBook site indexer will recognize them. Note that this behavior differs from legacy ScrapBook, which updates the `index.dat` besides `scrapbook.rdf` whenever an item is modified.
+
+For a resourced item, the index file can contain a meta refresh pointing to the real main item page. However, item metadata should be recorded in the index file rather than the meta refreshed page in such case.
 
 ## Special attributes for a scrapbook page
 
@@ -120,3 +122,14 @@ For downward compatibility, WebScrapBook can recognize legacy attributes used by
 And, similarly, special comments:
 
 * `<!--scrapbook-erased-<time>=<content>-->`: the HTML content erased with WebScrapBook, and can be reverted by WebScrapBook page editor.
+
+## Note templates
+
+Below placeholders can be used in a note template and will be replaced with a dynamic generated value when creating a note:
+
+* `%%`: a literal `%`.
+* `%NOTE_TITLE%`: item title, or filename (without ".html").
+* `%SCRAPBOOK_DIR%`: relative path to the scrapbook root directory. Use this to refer to a shared resource of the scrapbook, for example, <link rel="stylesheet" href="%SCRAPBOOK_DIR%/common/common.css">.
+* `%TREE_DIR%`: relative path to the tree directory.
+* `%DATA_DIR%`: relative path to the data directory.
+* `%ITEM_DIR%`: relative path to root directory of the item.
