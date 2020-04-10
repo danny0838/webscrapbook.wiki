@@ -18,6 +18,12 @@ Captured pages can be organized with folders and separators in the sidebar, and 
 
 ***
 
+<a href="./images/screenshots/firefox-007.png"><img src="./images/screenshots/firefox-007.png" alt="" width="500"></a>
+
+A feature-rich fulltext search is supported.
+
+***
+
 <a href="./images/screenshots/firefox-004.png"><img src="./images/screenshots/firefox-004.png" alt="" width="500"></a>
 
 Generate index pages so that the captured data can be viewed anywhere as a static site.
@@ -27,9 +33,3 @@ Generate index pages so that the captured data can be viewed anywhere as a stati
 <a href="./images/screenshots/firefox-005.png"><img src="./images/screenshots/firefox-005.png" alt="" width="500"></a>
 
 Captured data viewed as a "static site".
-
-***
-
-<a href="./images/screenshots/firefox-006.png"><img src="./images/screenshots/firefox-006.png" alt="" width="500"></a>
-
-Fulltext search is supported by the generated "static site".
