@@ -19,7 +19,7 @@ For simplicity, we will call them `data` and `tree` in this documentation.
 
 ### The `data` directory
 
-In WebScrapBook, the corresponding index file of an item can either be `*/index.html`, `*.htz`, `*.maff`, `*.html`, or `*.htm` under `data` or its subdirectory of any level.
+In WebScrapBook, the **corresponding index file of an item can either be `*/index.html`, `*.htz`, `*.maff`, `*.html`, or `*.htm` under `data` or its subdirectory of any level**.
 
 The corresponding index file of an item can be freely specified via the `index` property; though it's recommended to keep them matched.
 
