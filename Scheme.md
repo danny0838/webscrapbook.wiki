@@ -39,6 +39,29 @@ There are something to note, however:
 * An item of single HTML file (`*.html`) should not be named `index.html`, or it may be mis-intepreted as being `*/index.html`, with sibling files and directories being mis-intepreted as its resources.
 
 * The index file can also be a meta refresh targeting to a resource file, which can either be a web page or a file.
+  > It's been a convention for several web page saving applications to save a page as `<name>.htm(l)` with a supporting folder named `<name>.files` or `<name>_files`. If such pages are put under a directory like this:
+  > 
+  >     dir
+  >         page1.htm
+  >         page1_files
+  >         page2.htm
+  >         page2_files
+  >         ...
+  >
+  > and be directly fed to WebScrapBook indexer, they will be indexed as being items of single HTML file, which can potentially cause an unexpected behavior in the future.
+  >
+  > For WebScrapBook to handle them correctly, put each of them in an individual subdirectory with an arbitarary `index.html` which meta-refreshes to the main page, like:
+  > 
+  >     dir
+  >         page1
+  >             index.html  (meta-refreshes to page1.htm)
+  >             page1.htm
+  >             page1_files
+  >         page2
+  >             index.html  (meta-refreshes to page2.htm)
+  >             page2.htm
+  >             page2_files
+  >         ...
 
 ### The `tree` directory
 
