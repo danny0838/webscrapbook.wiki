@@ -49,30 +49,38 @@ Note that every way has a limitation respectively, for example, for the built-in
 
 ## How to choose the save format for the captured web page?
 
-It depends, as every save format has advantages and weak points, and that's why they all exist. You can see tooltips for related capture options for the characteristics of every save format, and here's a quick summary about them:
+It depends, as every save format has its advantages and weak points, and that's why they all exist. You can read the tooltip for the related capture option for the characteristics of every save format, and here's a quick summary about them:
 
 | Feature | Folder | HTZ | MAFF | Single HTML |
 | --- | --- | --- | --- | --- |
-| feasibility for capturing<sup>[1]</sup> | **high** | moderate | moderate | low |
-| performance and convenience for capturing<sup>[2]</sup> | low | **highest** | high | moderate |
-| size<sup>[3]</sup> | moderate | **smallest** | small | largest |
-| loading speed | **fast** | moderate | moderate | slowest |
-| convenience for viewing<sup>[4]</sup> | moderate | low | lowest | **highest** |
-| cross-platform compatibility | **highest** | high | high | moderate |
-| convenience for editing | **high** | moderate | moderate | low |
-| convenience for format conversion | **high** | moderate | moderate | low |
-| dispatchability as a static site<sup>[5]</sup> | **yes** | no | no | **yes** |
-| compatibility with VCS | **high** | low | low | moderate |
+| feasibility for capture<sup>[1]</sup> | **high** | moderate | moderate | low |
+| performance for capture<sup>[2]</sup> | low | **highest** | high | moderate |
+| size<sup>[3]</sup> | moderate | **smallest** | small | large |
+| loading speed | **fast** | moderate | moderate | slow |
+| convenience for viewing<sup>[4]</sup> | moderate | low | lowest | **high** |
+| cross-platform compatibility<sup>[5]</sup> | **highest** | high | high | low |
+| feasibility for editing<sup>[6]</sup> | **high** | moderate | moderate | low |
+| feasibility for format conversion<sup>[7]</sup> | **highest** | high | moderate | low |
+| dispatchability as a static site<sup>[8]</sup> | **yes** | no | no | **yes** |
+| compatibility with a VCS<sup>[9]</sup> | **high** | low | low | moderate |
 
-[1]\: Folder mimics the original web site structure and is most reliable; while other formats are single-file, and won't work if total size is too large; and due to the data URI technique used, single HTML has a stricter size limitation for every embeded file (and even stricter to be loadable by older browsers). Additionally, the data URI technique for single HTML cannot express certain complicated circular-refrecening structure.
+[1]\: Folder mimics the original web site structure and is most reliable, while other formats are single-file, and doesn't work if total size is too large. Due to the data URL technique used, single HTML has a stricter size limitation for every embeded file (and even stricter to be loadable by older browsers). Additionally, the data URL technique for single HTML cannot retain certain complicated circular-referencing data structure in the source page.
 
-[2]\: "Folder" format is slow for capture due to large file amount. When saving captured data to scrapbook folder in a Chromium-based browser, checking "Ask where to save each file before downloading" causes massive prompts when saving each file; and several file formats (such as .js or .exe) are blocked by the browser, and the user has to select "Keep" for each of them to download them.
+[2]\: "Folder" format is slow for capture due to large file entries the browser has to deal with. When saving the captured data to scrapbook folder in a Chromium-based browser, checking "Ask where to save each file before downloading" causes massive prompts when saving each file; and several file formats (such as .js or .exe) are blocked by the browser, and the user has to select "Keep" manually for each of them to download them. This issue can be bypassed by saving to the backend server rather than the scrapbook folder, though.
 
-[3]\: File size is reduced in HTZ and MAFF as they both use compression. Size of every embedded file is increased to a 4/3 fold due to date URI technique used by single HTML. Size of a single HTML file can bloat if the source page refers to the same large resource repeatedly, as no good deduplication technique is available.
+[3]\: File size is reduced in HTZ and MAFF as they both use compression. Size of every embedded file is increased to a 4/3 fold due to date URI technique used by single HTML. Additionally, the size of a single HTML file can bloat if the source page refers to a same large resource repeatedly, as no good deduplication technique is available.
 
-[4]\: Single HTML file can be easily viewed with a supported browser. Folder requires the user to seek for the index page in the folder in prior and is less convenient. HTZ and MAFF requires an assistant tool, which is not available for all platforms, and is thus worse; MAFF is even worse as its schema is more complicated than HTZ and an assistant tool to support it is harder to write.
+[4]\: Single HTML file can be easily viewed with a supported browser. Folder requires the user to seek for the index page in the folder in prior and is less convenient. HTZ and MAFF requires an assistant tool, which is not available for all platforms, and is thus worse; MAFF is even worse as its schema is more complicated than HTZ and an assistant tool to support it is harder to write. If the sidebar and a backend server is used, all of them area equally easy to be viewed with, though.
 
-[5]\: For HTZ or MAFF, a server must run PyWebScrapBook or another specially designed program, or the user has to install WebScrapBook in the browser to view the captured page directly.
+[5]\: A ZIP-based archive can be decompressed and viewed as plain web pages anyway in the worst case. A single HTML file requires the browser to support certain techniques such as data URL, srcdoc attribute of iframe, and CSS variable, and is bad in cross-browser compatibility, especially for an old browser.
+
+[6]\: The backend server doesn't perform well when saving changes to a ZIP-based archive file due to the need to decompress and recompress, and to a single HTML file due to its large size. For manually editing of the source code, on the other hand, a single HTML file is usually more difficult to edit due to the long embedded data URL strings, and the text editor may perform poorly or even crash when dealing with them.
+
+[7]\: Folder and HTZ are essentially interchangeable, but the latter requires an additional support for ZIP manipulation. MAFF has a more complicated inner-structure and is harder for a tool to deal with. Single HTML file is much more complicated and cannot retain certain information in the source page, and is generally very difficult for an application to support format conversion.
+
+[8]\: For HTZ or MAFF, the server must run PyWebScrapBook or another specially designed application, or the user has to install WebScrapBook in the browser or install another assistant tool to view the captured page directly.
+
+[9]\: Most version control systems (VCS) like Git and Mercurial are text-based. For a ZIP-based archive, an extension is required to support diffing, and merging is generally not supported. For a single HTML file, the VCS should be able to handle the HTML code text, but may have a problem handling the large embedded data URL strings.
 
 
 ## Is there a way to specify a folder outside the default download folder to save captured data to?
@@ -88,6 +96,10 @@ MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
 Replace `/J` with `/D` to create a symbolic link instead, with similar effect. However, creating a symbolic link requires administrator privilege.
 
 
-## Why the web page captured by WebScrapBook is larger in size than those captured by other tools?
+## Why the web page captured by WebScrapBook is larger in size than the one captured by another tool?
 
-WebScrapBook by default does its best to preserve complete information of the source page, and thus takes more space. If size is a concern, however, several options can be tweaked to eliminate minor information, for example, setting style images and fonts to "save used" or "link", and/or setting images, audios, and videos to "save current". Be sure to read the tooltips of related options before making such decision, as they may cause unexpected issues.
+WebScrapBook by default does its best to preserve complete information of the source page, and thus takes more space. If size is a concern, however, several options can be tweaked to eliminate minor information.
+
+For example, setting style images and fonts to "save used" or "link", and/or setting images, audios, and videos to "save current", can significantly reduce size in most cases, and they are actually the default behavior of many other web page capture tools. Be sure to read the tooltip of a related option before making such decision, as there's a possible side effect.
+
+Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
