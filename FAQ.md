@@ -100,6 +100,6 @@ Replace `/J` with `/D` to create a symbolic link instead, with similar effect. H
 
 WebScrapBook by default does its best to preserve complete information of the source page, and thus takes more space. If size is a concern, however, several options can be tweaked to eliminate minor information.
 
-For example, setting style images and fonts to "save used" or "link", and/or setting images, audios, and videos to "save current", can significantly reduce size in most cases, and they are actually the default behavior of many other web page capture tools. Be sure to read the tooltip of a related option before making such decision, as there's a possible side effect.
+For example, setting `images`, `audios`, and `videos` to "save current", setting `style images` and `fonts` to "save used" or even "link", and/or setting `remove hidden elements` to "remove undisplayed elements" can significantly reduce size in most cases, and they are actually the default behavior of many other web page capture tools. Be sure to read the tooltip of a related option before making such decision, though, as there's a possible side effect.
 
 Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
