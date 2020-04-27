@@ -137,8 +137,8 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 
 以下屬性記錄 WebScrapBook 擷取的頁面在改寫前的狀態（有設定相關選項時）：
 
-* `data-scrapbook-orig-attr-<attr>-<time>`: 改寫前此元素的 `<attr>` 屬性值。
 * `data-scrapbook-orig-null-attr-<time>`: 標示改寫前此元素無 `<attr>` 屬性。
+* `data-scrapbook-orig-attr-<attr>-<time>`: 改寫前此元素的 `<attr>` 屬性值。
 * `data-scrapbook-orig-textContent-<time>`: 改寫前此元素的文字內容。
 
 以下屬性記錄一些原始頁面無法以標準 HTML 表達的資訊：
@@ -159,7 +159,7 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
   * `data-scrapbook-elem="custom-wrapper"`: WebScrapBook 編輯器會把具有此屬性的元素視為包覆式剪貼簿註記，可用移除註記功能拆包（移除元素但保留所有子元素）。
 * `data-scrapbook-id`: 用於將多個特殊元素視為同一群組的辨識碼，例如用移除剪貼簿註記元素時，會一併移除其他具有相同辨識碼的元素。
 
-為向下相容，WebScrapBook 也能辨識傳統 ScrapBook X 使用的特殊屬性（如 `data-sb-*`）和傳統 ScrapBook 使用的 class 屬性，但編輯頁面時不會建立這些屬性。
+為向下相容，WebScrapBook 也能辨識傳統 ScrapBook X 使用的特殊屬性（如 `data-sb-*`）和傳統 ScrapBook 使用的 class 屬性（如 `class="linemarker-marked-line"`），但編輯頁面時不會建立這些屬性。
 
 此外，也使用以下特殊 HTML 註解：
 

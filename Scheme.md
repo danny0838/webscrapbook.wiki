@@ -136,8 +136,8 @@ For a resourced item, the index file can contain a meta refresh pointing to the 
 
 Below attributes record the original status of a captured page before rewritten by WebScrapBook, if related capture options are specified:
 
-* `data-scrapbook-orig-attr-<attr>-<time>`: original value of attribute `<attr>` of the element in the original page.
 * `data-scrapbook-orig-null-attr-<time>`: the element does not have the attribute `<attr>` in the original page.
+* `data-scrapbook-orig-attr-<attr>-<time>`: original value of attribute `<attr>` of the element in the original page.
 * `data-scrapbook-orig-textContent-<time>`: text content of the element in the original page.
 
 Following attributes record certain information not recorded by standard HTML in the original page:
@@ -148,7 +148,7 @@ Following attributes record certain information not recorded by standard HTML in
 
 ## Special attributes for page editor and saver
 
-Below are special attributes WebScrapBook uses when editting and saving a page:
+Below are special attributes used by WebScrapBook for editting and saving a page:
 
 * `data-scrapbook-elem`: define this element as a special element, added by WebScrapBook or the user, such as a loader, a highlighting, an annotation, etc. Some names are specifically for custom usage and can be arbitarary edited:
   * `data-scrapbook-elem="todo"`: mark this element as a TODO element. A form element (such as `input[type="checkbox"]`) with this mark has its current value saved when the page is saved.
@@ -158,7 +158,7 @@ Below are special attributes WebScrapBook uses when editting and saving a page:
   * `data-scrapbook-elem="custom-wrapper"`: mark this element as a custom highlighting and can be unwrapped (removing the element but keep descendants) by WebScrapBook page editor.
 * `data-scrapbook-id`: an ID to group related special elements together. Elements with the same ID are treated as a whole.
 
-For downward compatibility, WebScrapBook can recognize legacy attributes used by ScrapBook X (e.g. `data-sb-*`) and legacy classNames used by ScrapBook (like `class="linemarker"`), but won't create them when editing a page.
+For downward compatibility, WebScrapBook can recognize legacy attributes used by ScrapBook X (e.g. `data-sb-*`) and legacy classNames used by ScrapBook (like `class~="linemarker-marked-line"`), but won't create them when editing a page.
 
 And, similarly, special comments:
 
