@@ -137,6 +137,7 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 
 以下屬性記錄 WebScrapBook 擷取的頁面在改寫前的狀態（有設定相關選項時）：
 
+* `data-scrapbook-orig-null-node-<time>`: 標示改寫前此元素不存在。
 * `data-scrapbook-orig-null-attr-<time>`: 標示改寫前此元素無 `<attr>` 屬性。
 * `data-scrapbook-orig-attr-<attr>-<time>`: 改寫前此元素的 `<attr>` 屬性值。
 * `data-scrapbook-orig-textContent-<time>`: 改寫前此元素的文字內容。
@@ -152,11 +153,14 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 以下為 WebScrapBook 編輯及儲存頁面時會使用的特殊屬性：
 
 * `data-scrapbook-elem`: 將此元素標示為對 WebScrapBook 有特殊意義的元素，例如輔助載入資料的腳本、標示、註解等元素。以下是可供使用者自由寫入的屬性：
-  * `data-scrapbook-elem="todo"`: 將此元素標示為待辦事項。對於表單元素（如 `input[type="checkbox"]`），儲存頁面時會儲存此類元素的目前狀態。
+  * `data-scrapbook-elem="todo"`: 將此元素（通常為 checkbox）標示為待辦事項。
   * `data-scrapbook-elem="title"`: 儲存頁面時，主頁面（資料項目的索引頁或索引頁 meta 重導向的頁面）中具有此屬性的元素的文字內容會更新為資料項目的標題。
   * `data-scrapbook-elem="title-src"`: 儲存頁面時，主頁面中具有此屬性的元素的文字內容會覆寫至此資料項目的標題及其他 `data-scrapbook-elem="title-src"` 元素的文字內容。
   * `data-scrapbook-elem="custom"`: WebScrapBook 編輯器會把具有此屬性的元素視為剪貼簿註記，可用移除註記功能移除。
   * `data-scrapbook-elem="custom-wrapper"`: WebScrapBook 編輯器會把具有此屬性的元素視為包覆式剪貼簿註記，可用移除註記功能拆包（移除元素但保留所有子元素）。
+  * `data-scrapbook-elem="custom-css"`: 標示此元素為自訂樣式表，擷取或編輯時不會改動（例如擷取時不改寫或移除樣式，編輯時不會被透過 CSS 選擇器擦除）。
+  * `data-scrapbook-elem="custom-script"`: 標示此元素為自訂腳本，擷取或編輯時不會改動（例如擷取時不改寫或移除樣式，編輯時不會被透過 CSS 選擇器擦除）。
+  * `data-scrapbook-elem="custom-script-safe"`: 同 `custom-script`，並標示為不會影響頁面儲存的安全腳本，編輯器不會在存檔時警告文件中有腳本。
 * `data-scrapbook-id`: 用於將多個特殊元素視為同一群組的辨識碼，例如用移除剪貼簿註記元素時，會一併移除其他具有相同辨識碼的元素。
 
 為向下相容，WebScrapBook 也能辨識傳統 ScrapBook X 使用的特殊屬性（如 `data-sb-*`）和傳統 ScrapBook 使用的 class 屬性（如 `class="linemarker-marked-line"`），但編輯頁面時不會建立這些屬性。

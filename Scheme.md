@@ -136,6 +136,7 @@ For a resourced item, the index file can contain a meta refresh pointing to the 
 
 Below attributes record the original status of a captured page before rewritten by WebScrapBook, if related capture options are specified:
 
+* `data-scrapbook-orig-null-node-<time>`: the element does not exist in the original page.
 * `data-scrapbook-orig-null-attr-<time>`: the element does not have the attribute `<attr>` in the original page.
 * `data-scrapbook-orig-attr-<attr>-<time>`: original value of attribute `<attr>` of the element in the original page.
 * `data-scrapbook-orig-textContent-<time>`: text content of the element in the original page.
@@ -151,11 +152,14 @@ Following attributes record certain information not recorded by standard HTML in
 Below are special attributes used by WebScrapBook for editting and saving a page:
 
 * `data-scrapbook-elem`: define this element as a special element, added by WebScrapBook or the user, such as a loader, a highlighting, an annotation, etc. Some names are specifically for custom usage and can be arbitarary edited:
-  * `data-scrapbook-elem="todo"`: mark this element as a TODO element. A form element (such as `input[type="checkbox"]`) with this mark has its current value saved when the page is saved.
+  * `data-scrapbook-elem="todo"`: mark this element (usually a checkbox) as a TODO element.
   * `data-scrapbook-elem="title"`: for the main item page (the index page or the page meta-refreshed from index page), text content of the element updates to match item title when saved.
   * `data-scrapbook-elem="title-src"`: for the main item page, text content of the element overwrites item title and other `data-scrapbook-elem="title"` elements when saved.
   * `data-scrapbook-elem="custom"`: mark this element as a custom annotation and can be removed by WebScrapBook page editor.
   * `data-scrapbook-elem="custom-wrapper"`: mark this element as a custom highlighting and can be unwrapped (removing the element but keep descendants) by WebScrapBook page editor.
+  * `data-scrapbook-elem="custom-css"`: mark this element as a custom stylesheet which should not be altered by the capturer or the editor (e.g. not rewritten or removed when captured, and not erased via "erase selection").
+  * `data-scrapbook-elem="custom-script"`: mark this element as a custom script which should not be altered by the capturer or the editor (e.g. not rewritten or removed when captured, and not erased via "erase selection").
+  * `data-scrapbook-elem="custom-script-safe"`: mark it as a safe custom script for page resaving, and won't trigger a warning, besides `custom-script`.
 * `data-scrapbook-id`: an ID to group related special elements together. Elements with the same ID are treated as a whole.
 
 For downward compatibility, WebScrapBook can recognize legacy attributes used by ScrapBook X (e.g. `data-sb-*`) and legacy classNames used by ScrapBook (like `class~="linemarker-marked-line"`), but won't create them when editing a page.
