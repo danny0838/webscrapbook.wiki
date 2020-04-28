@@ -104,9 +104,10 @@ no_tree = false
 ```nginx
 location / {
   proxy_pass http://127.0.0.1:8000;
-  proxy_redirect http://127.0.0.1:8000 https://scrapbooks.example.com;
   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $scheme;
   proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Port $server_port;
 }
 ```
 
@@ -116,9 +117,9 @@ location / {
 [app]
 ...
 allowed_x_for = 1
-allowed_x_proto = 0
+allowed_x_proto = 1
 allowed_x_host = 1
-allowed_x_port = 0
+allowed_x_port = 1
 allowed_x_prefix = 0
 ```
 
@@ -129,9 +130,10 @@ allowed_x_prefix = 0
 location /scrapbooks/ {
   rewrite ^/scrapbooks/(.*)$ /$1 break;
   proxy_pass http://127.0.0.1:8000;
-  proxy_redirect http://127.0.0.1:8000 https://example.com/scrapbooks;
   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Proto $scheme;
   proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Port $server_port;
   proxy_set_header X-Forwarded-Prefix /scrapbooks;
 }
 ```
@@ -142,8 +144,8 @@ location /scrapbooks/ {
 [app]
 ...
 allowed_x_for = 1
-allowed_x_proto = 0
+allowed_x_proto = 1
 allowed_x_host = 1
-allowed_x_port = 0
+allowed_x_port = 1
 allowed_x_prefix = 1
 ```
