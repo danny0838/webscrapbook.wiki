@@ -1,9 +1,9 @@
 # Differences between WebScrapBook and ScrapBook X
 
-Here's a quick review of key differences of WebScrapBook (0.65.1) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
+Here's a quick review of key differences of WebScrapBook (0.70.0) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
 
 ## Improvements
-* **Cross platform support**: besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported. Fulltext search for generated static site pages is available without browser configuration in prior.
+* **Cross platform support**: besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported. Added markings in a captured page can be viewed normally with most browsers, including mobile browsers and those without WebScrapBook installed. Fulltext search for generated static site pages is available without browser configuration in prior.
 
 * **Remote access**: remote access of scrapbooks from multiple devices is supported, as long as a backend server is properly configured.
 

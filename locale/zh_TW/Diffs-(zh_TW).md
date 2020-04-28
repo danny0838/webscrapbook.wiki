@@ -1,9 +1,9 @@
 # WebScrapBook 與 ScrapBook X 的差異
 
-以下簡介 WebScrapBook (0.65.1) 及前作 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7) 的主要功能差異。
+以下簡介 WebScrapBook (0.70.0) 及前作 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7) 的主要功能差異。
 
 ## 改良
-* **跨平台支援**：除 Firefox 桌面版以外，亦支援 Chromium 系瀏覽器及行動瀏覽器（Firefox for Android、Kiwi browser、Yandex browser 等）。瀏覽器不須特殊設定即可在本機使用靜態網頁的全文檢索功能。
+* **跨平台支援**：除 Firefox 桌面版以外，亦支援 Chromium 系瀏覽器及行動瀏覽器（Firefox for Android、Kiwi browser、Yandex browser 等）。加入的註記在多數瀏覽器，包括行動瀏覽器及未安裝網頁剪貼簿的瀏覽器，皆可正常瀏覽。瀏覽器不須特殊設定即可在本機使用靜態網頁的全文檢索功能。
 
 * **遠端存取**：後端伺服器經適當設定後，可從多部機器遠端存取剪貼簿。
 
