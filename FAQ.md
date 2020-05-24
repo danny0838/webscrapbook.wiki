@@ -3,9 +3,18 @@
 
 ## Why does the capture dialog always show yellow error messages?
 
-An yellow messages is a warning rather then error, and means that some information may be missing or incorrect. The capture is considered success even if there are warnings.
+A yellow messages is a **warning** rather then an error, and means that some information in the web page cannot be correctly handled. The capture is grossly considered success even if there is a warning.
 
-Warnings can be caused by contents not following the specification in the source web page, be written in by another extension, or a bad configuration of the capture options. You can simply ignore the warning if there's no real problem in the captured web page; or you can try disabling other extensions (a refresh of the source web page may be needed afterwards) or changing the capture options to fix it.
+The cause of warning can be determined by its source URL and error message. Common causes are:
+* **Contents not following the specification in the source page**: it may be written by the source page or by another extension.
+* **Revoked dynamic object**: mostly because the source page revoked a dynamic object URL after creation. The source URL usually starts with `blob:`. WebScrapBook cannot capture such content.
+* **Extension specific content**: The source URL usually starts with `chrome-extension:` or `moz-extension:`. WebScrapBook cannot capture such content.
+* **Capture options related**: which can be either abnormal or normal (such as resource size limit).
+
+When a warning is shown, you check whether the captured web page is correct first and simply ignore it no real problem is seen. Otherwise try disabling other extensions (a refresh of the source web page may be required afterwards) or changing the capture options to fix it. If the problem still persists, raise an issue with complete log for investigation.
+
+
+A warning can be caused by contents, written by the source page or another extension, not following the specification in the source web page, extension specific contents, or caused by certain capture configuration (which can be good or bad). You can simply ignore the warning if there's no real problem in the captured web page; or you can try disabling other extensions (a refresh of the source web page may be needed afterwards) or changing the capture options to fix it.
 
 
 ## Why an error always occur when capturing a page in Chrome Web Store or Firefox Add-ons?
