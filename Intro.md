@@ -36,6 +36,8 @@ This approach is to store every web page under a specific directory, and find an
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if organizing files by time is desired.
 
 ### 3. Static site approach
+> NOTE: The `site indexer` functionality may be reworked and this approach may be deprecated. It's recommended to use approach 4. instead. See [here](https://github.com/danny0838/webscrapbook/issues/158) for more details.
+
 This approach is to store every web page under a specific directory, generates a site index, and find and view them from the index page. In this way the scrapbook folder is a static site and can be accessed from local device or be synced to and hosted by a remote server for sharing.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
