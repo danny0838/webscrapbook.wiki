@@ -115,6 +115,7 @@ Additional entries for static site files:
 ### The `.wsb` directory
 
 * `config.ini`: config of the backend server.
+* `locks`: writing protection lock files.
 * `themes`: custom themes of the backend server.
 * `server`: runtime data and cache of the backend server.
 
