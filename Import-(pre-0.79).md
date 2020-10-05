@@ -1,4 +1,4 @@
-# Import ScrapBook X Data
+# Import ScrapBook X Data (WebScrapBook < 0.79)
 
 The [site indexer](Indexer) of WebScrapBook supports reading metadata from ScrapBook X. You can simply enter the site indexer and pick a ScrapBook X folder to build a site index. After that the original ScrapBook X data tree will be available using the generated `tree/map.html` or `tree/frame.html`.
 

@@ -1,4 +1,4 @@
-# 匯入 ScrapBook X 資料
+# 匯入 ScrapBook X 資料 (WebScrapBook < 0.79)
 
 WebScrapBook 內建的[站台索引器](Indexer-(zh_TW))支援讀取 ScrapBook X 資料夾的後設資料，因此只須進入站台索引器，選擇 ScrapBook X 資料夾，即可為其建立索引，之後到生成的 `tree/map.html` 或 `tree/frame.html` 頁面即可檢視原來的 ScrapBook X 資料樹。
 

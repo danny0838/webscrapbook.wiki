@@ -1,6 +1,6 @@
-# Generate site index
+# Generate site index (WebScrapBook < 0.79)
 
-A site indexer is built in and can be used to generate a list of the captured web pages. It can also be used to [import data from ScrapBook (X)](./Import).
+A site indexer is built in and can be used to generate a list of the captured web pages. It can also be used to [import data from ScrapBook (X)](./Import-(pre-0.79)).
 
 
 ## Usage

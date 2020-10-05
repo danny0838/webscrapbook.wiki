@@ -1,6 +1,6 @@
-# 建立站台索引
+# 建立站台索引 (WebScrapBook < 0.79)
 
-WebScrapBook 內建了站台索引器，可掃描擷取頁面產生可跨平台存取的 HTML 頁面列表。也可以用站台索引器[匯入 ScrapBook (X) 的資料](./Import-(zh_TW))。
+WebScrapBook 內建了站台索引器，可掃描擷取頁面產生可跨平台存取的 HTML 頁面列表。也可以用站台索引器[匯入 ScrapBook (X) 的資料](./Import-(pre-0.79)-(zh_TW))。
 
 
 ## 操作方法
