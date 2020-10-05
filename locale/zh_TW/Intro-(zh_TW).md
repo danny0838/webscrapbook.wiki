@@ -8,7 +8,7 @@
 4. **編輯網頁**：網頁可在擷取前或擷取後加以標示、加註、或編輯。也可以建立和管理 HTML 或 markdown 格式的筆記頁面。(*)
 5. **遠端存取**：可架設後端伺服器託管擷取的資料，以便從其他機器閱讀或編輯。亦可為剪貼簿建立靜態索引，以便發佈到不支援動態網頁的伺服器。(*)
 6. **行動支援**：網頁剪貼簿支援 Firefox for Android，可在手機或平板電腦擷取及編輯網頁。(*)
-7. **傳統 ScrapBook 支援**：由[傳統 ScrapBook 或 ScrapBook X](https://github.com/danny0838/firefox-scrapbook) 建立的資料庫可匯入網頁剪貼簿使用。(*)
+7. **傳統 ScrapBook 支援**：由[傳統 ScrapBook 或 ScrapBook X](https://github.com/danny0838/firefox-scrapbook) 建立的資料庫可[匯入](./Converter-(zh_TW))網頁剪貼簿使用。(*)
 
 * 打星號項目全部或部分功能需要搭配後端伺服器才能運作，後端伺服器可用 [PyWebScrapBook](https://pypi.org/project/webscrapbook/) 架設。
 * HTZ 或 MAFF 封存檔案可用內建的封存網頁檢視器檢視，用 PyWebScrapBook 或其他輔助工具開啟，或解壓縮後開啟入口頁面檢視。
