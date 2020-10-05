@@ -28,4 +28,4 @@
   * 轉檔（File Converter 附加元件）
 
 ## 相容性
-ScrapBook X 擷取的資料可[匯入](./Import) WebScrapBook 使用。WebScrapBook 擷取的資料無法直接用於 ScrapBook X，需要一些格式轉換。目前只能手工轉換，未來可能會實做自動化轉檔程式或相容舊版 ScrapBook X 模式。
+ScrapBook X 擷取的資料可[匯入](./Import-(zh_TW)) WebScrapBook 使用。WebScrapBook 擷取的資料無法直接用於 ScrapBook X，需要一些格式轉換。目前只能手工轉換，未來可能會實做自動化轉檔程式或相容舊版 ScrapBook X 模式。
