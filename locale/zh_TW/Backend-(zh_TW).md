@@ -60,7 +60,7 @@ no_tree = false
 ```
 
 ## 架設多個剪貼簿
-例如想把後端伺服器架設在 `C:\Users\MyUserName\ScrapBooks`，其下設 3 個剪貼簿 `C:\Users\MyUserName\ScrapBooks\scrapbook1`、`C:\Users\MyUserName\ScrapBooks\scrapbook2`、`C:\Users\MyUserName\ScrapBooks\scrapbook2`。
+例如想把後端伺服器架設在 `C:\Users\MyUserName\ScrapBooks`，其下設 3 個剪貼簿 `C:\Users\MyUserName\ScrapBooks\scrapbook1`、`C:\Users\MyUserName\ScrapBooks\scrapbook2`、`C:\Users\MyUserName\ScrapBooks\scrapbook3`。
 
 先開啟並進入命令列，切換工作目錄至 `C:\Users\MyUserName\ScrapBooks`，執行 `wsb config -ba` 以產生設定檔，然後開啟純文字編輯器修改 `C:\Users\MyUserName\ScrapBooks\.wsb\config.ini`，把原先的 `[book ""]` 區改為以下內容：
 > 上述步驟可簡化為執行 `wsb --root "C:\Users\MyUserName\ScrapBooks" config -bae`，即會產生及編輯設定檔。
