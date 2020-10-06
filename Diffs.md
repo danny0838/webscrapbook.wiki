@@ -28,4 +28,4 @@ Here's a quick review of key differences of WebScrapBook (0.70.0) and it's prede
   * File format conversion (File Converter add-on)
 
 ## Compatibility
-Web pages captured from ScrapBook X can be [imported](./Import) into WebScrapBook and work without problem. Web pages captured from WebScrapBook cannot be directly used in ScrapBook X and needs a conversion. Currently this can only be done manually. We may implement a converter or a "compatibility mode" for WebScrapBook to ScrapBook X.
+Web pages captured from ScrapBook X can be [imported](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x) into WebScrapBook and work without problem. Web pages captured from WebScrapBook cannot be directly used in ScrapBook X and needs a conversion. Currently this can only be done manually. We may implement a converter or a "compatibility mode" for WebScrapBook to ScrapBook X.
