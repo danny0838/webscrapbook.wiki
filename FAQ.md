@@ -6,15 +6,12 @@
 A yellow messages is a **warning** rather then an error, and means that some information in the web page cannot be correctly handled. The capture is grossly considered success even if there is a warning.
 
 The cause of warning can be determined by its source URL and error message. Common causes are:
-* **Contents not following the specification in the source page**: it may be written by the source page or by another extension.
-* **Revoked dynamic object**: mostly because the source page revoked a dynamic object URL after creation. The source URL usually starts with `blob:`. WebScrapBook cannot capture such content.
-* **Extension specific content**: The source URL usually starts with `chrome-extension:` or `moz-extension:`. WebScrapBook cannot capture such content.
+* **Contents not following the specification in the source page**: such bad content may be written by the source page or by another extension.
+* **Revoked dynamic object**: mostly because the source page revoked a dynamic object URL after creation. Such URL usually starts with `blob:`. WebScrapBook cannot capture such content.
+* **Extension specific content**: such URL usually starts with `chrome-extension:` or `moz-extension:`. WebScrapBook cannot capture content from another browser extension.
 * **Capture options related**: which can be either abnormal or normal (such as resource size limit).
 
-When a warning is shown, you check whether the captured web page is correct first and simply ignore it no real problem is seen. Otherwise try disabling other extensions (a refresh of the source web page may be required afterwards) or changing the capture options to fix it. If the problem still persists, raise an issue with complete log for investigation.
-
-
-A warning can be caused by contents, written by the source page or another extension, not following the specification in the source web page, extension specific contents, or caused by certain capture configuration (which can be good or bad). You can simply ignore the warning if there's no real problem in the captured web page; or you can try disabling other extensions (a refresh of the source web page may be needed afterwards) or changing the capture options to fix it.
+When a warning is shown, check whether the captured web page is correct first and simply ignore it if no real problem is seen. If there is really something wrong, try disabling other extensions (a refresh of the source web page may be required afterwards) or changing the capture options to fix it. If the problem still persists, raise an issue with complete log for investigation.
 
 
 ## Why an error always occur when capturing a page in Chrome Web Store or Firefox Add-ons?
@@ -112,3 +109,10 @@ WebScrapBook by default does its best to preserve complete information of the so
 For example, setting `images`, `audios`, and `videos` to "save current", `rewrite styles` to `advanced tidy`, and/or setting `remove hidden elements` to "remove undisplayed elements" can significantly reduce size in most cases, and they are actually the default behavior of many other web page capture tools. Be sure to read the tooltip of a related option before making such decision, though, as there's a possible side effect.
 
 Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
+
+
+## Can I use WebScrapBook with data made from legacy ScrapBook (X)?
+
+Yes, just install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI to convert it into WebScrapBook-compliant format:
+
+    wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
