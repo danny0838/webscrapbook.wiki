@@ -49,7 +49,7 @@ Use the **built-in archive page viewer**, install **PyWebScrapBook or other assi
 Note that every way has a limitation respectively, for example, for the built-in archive page viewer:
 * A very large zip archive file (around 2 GiB) cannot be read by the browser.
 * A large file in the zip archive (around 400~500 MiB) may exhaust the memory and crash the extension.
-* Scripts cannot run in the archive page viewer due to a security concern.
+* Scripts cannot run in the archive page viewer due to a security concern and the rule of the browser extension stores.
 * An archive page in a frame cannot be viewed via the archive page viewer directly due to an [unfixed bug](https://bugs.chromium.org/p/chromium/issues/detail?id=761341).
 
 
@@ -116,3 +116,16 @@ Also consider about the data format, a ZIP-based archive format usually results 
 Yes, just install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI to convert it into WebScrapBook-compliant format:
 
     wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
+
+Backporting WebScrapBook to ScrapBook X is also available:
+
+    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
+
+but some WebScrapBook-specific information may lose permanently.
+
+
+## How do I add web pages captured to the local disk to the scrapbook of PyWebScrapBook backend server?
+
+Copy physical file of these web pages to the configured `data` directory of the scrapbook, start backend server, go to the options page, check `Automatically generate metadata for detected new pages and add them to root TOC`, and run the checker.
+
+Alternatively, enter the root directory of the scrapbook in the CLI and run `wsb check --resolve-unindexed-files`.

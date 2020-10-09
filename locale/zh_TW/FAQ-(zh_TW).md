@@ -49,7 +49,7 @@ Chromium 系瀏覽器在網頁剪貼簿的擴充套件設定頁面勾選「允�
 注意各種方法可能各自有一些限制，例如對於內建的封存頁面檢視器：
 * 非常大的封存檔案（約 2 GiB）可能導致瀏覽器無法載入。
 * 封存檔中若有很大的單一檔案（約 400~500 MiB）可能因消耗太多記憶體導致擴充功能當掉。
-* 基於安全性考量，腳本無法在封存網頁檢視器中執行。
+* 基於安全性考量及瀏覽器套件商店的規範限制，腳本無法在封存網頁檢視器中執行。
 * Chromium 系瀏覽器無法直接在框架頁中檢視封存頁面。這是因為有個[未修正的臭蟲](https://bugs.chromium.org/p/chromium/issues/detail?id=761341)導致。
 
 
@@ -115,3 +115,16 @@ MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
 可以，先安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)，然後在命令列執行以下命令，即可將 ScrapBook X 或 ScrapBook 建立的剪貼簿轉換為網頁剪貼簿支援的格式：
 
     wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
+
+也可以反過來把網頁剪貼簿資料轉回 ScrapBook X 規格：
+
+    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
+
+但是一些網頁剪貼簿才支援的資訊將會永久遺失。
+
+
+## 早期用網頁剪貼簿擷取了一些網頁，開始使用 PyWebScrapBook 後端伺服器後，如何把這些網頁加入後端伺服器的剪貼簿？
+
+把這些網頁的實體檔案複製至後端伺服器的剪貼簿設定的 `data` 目錄下，啟動後端伺服器，到網頁剪貼簿選項勾選「自動為偵測到的新頁面建立元資料並加入根目錄」並執行檢測器，即可把未加入目錄列表的網頁自動加入。
+
+或者也可以在命令列進入剪貼簿根目錄執行 `wsb check --resolve-unindexed-files`。
