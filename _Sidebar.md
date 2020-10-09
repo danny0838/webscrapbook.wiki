@@ -5,6 +5,5 @@
 1. [Differences from ScrapBook X](./Diffs)
 1. [Sidebar and backend server](./Backend)
 1. [View archive files](./View)
-1. [Data conversion](./Converter)
 1. [Data scheme](./Scheme)
 1. [Screenshots](./Screenshots)
