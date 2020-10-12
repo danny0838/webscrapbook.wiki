@@ -30,11 +30,33 @@ This could be due to the fact that the web page uses images in WebP format, whic
 Open the captured page with a browser that supports WebP format would solve the issue. To get saved images viewable by more browsers, capture the web page with **a browser that DOESN'T support WebP format**, as the source page is likely to provide alternative formats, such as PNG or JPEG, for browsers not supporting WebP.
 
 
+## I checked "images" in the capture options, why the image is a large blank after captured?
+
+Some web page draws image using canvas, and some canvas clears related information after the image is drawn, causing the browser unable to get it, and the saved image will be all blank. It's required to rewrite the original drawing code to capture such canvas, and as the code differs in every site, writing a customized tool is the only way to go. Another simpler workaround is using a screenshot instead.
+
+
 ## I checked "scripts" in the capture options, but the saved scripts don't work?
 
 The saved scripts (primarly JavaScripts) and plugins (such as JAVA applets or Flash) may not work normally as the captured page has left the original server environment and has had partial content rewritten. In certain rare cases there could even be a security hazard.
 
 In some cases the captured scripts are impossible to work, for example, we cannot expected a captured Gmail page really do the email sending and receiving. In some cases the non-working is caused by the rewritten of the captured page, and changing the capture options may fix: it is generally recommended to set capture options to "save" and "canvas" option to "save initial status" to avoid a potential DOM error of the captured scripts. In some cases a slight modification can get the captured scripts work, but it tightly depends on how they have been written and there's no clear rule for it.
+
+
+## Some web pages load images only after the screen is scrolled down. Is there a way to capture the complete page without scrolling the screen?
+
+As the dererred loading technique differs among sites, there's no single way to work for all. `Capture helper` can be used for some simple pattern.
+
+For example, some web pages set image source URL at `data-src` (or `data-srcset`) attribute, and sets to `src` (or `srcset`) after a scrolling is detected. A capture helper can be configured this way to automatically rewrite `src` to the value of `data-src`:
+
+    [
+      {
+       "description": "save deferred images defined by data-*",
+       "commands": [
+         ["attr", {"css": "img[data-src]"}, "src", ["get_attr", null, "data-src"]],
+         ["attr", {"css": "img[data-srcset]"}, "srcset", ["get_attr", null, "data-srcset"]]
+       ]
+      }
+    ]
 
 
 ## How to capture a local web page (with file: protocol)?
@@ -91,15 +113,29 @@ It depends, as every save format has its advantages and weak points, and that's 
 
 ## Is there a way to specify a folder outside the default download folder to save captured data to?
 
-Due to the security restriction of the browser, WebScrapBook can only download a file to a subfolder of the default download folder. You can create a symbolic link (or directory junction in Windows) to achieve this indirectly, however.
+Due to the security restriction of the browser, WebScrapBook can automatically download a file only to a subfolder of the browser default download folder. Here are some workarounds:
+
+### 1. Save as a single file
+
+If you simply want to capture as a single file, you can set `Save captured data to` to "File", and configure the browser to ask for saving location for each download. In this way you'll be able to pick any path (usually defaults to the previous picked one) to save the capture.
+
+### 2. Use a symbolic link
+
+To save captures automatically, you can create a symbolic link (or directory junction in Windows) to achieve this indirectly.
 
 For example, to save to `D:\ScrapBooks` when `<default download folder>` is `C:\User\Test\Downloads` in Windows, set `Scrapbook folder:` to `WebScrapBook` and create a junction link using below command in CMD:
 
-```
-MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
-```
+    MKLINK /J "C:\User\Test\Downloads\WebScrapBook" "D:\ScrapBooks"
 
 Replace `/J` with `/D` to create a symbolic link instead, with similar effect. However, creating a symbolic link requires administrator privilege.
+
+In Linux, use the command instead:
+
+    ln -s /path/to/desired/directory ~/Downloads/WebScrapBook
+
+### 3. Use backend server
+
+Simply setup a backend server at the desired directory, and you'll be able to save captured data there. See [introduction page](./Intro#3-browser-sidebar-approach) for setup details.
 
 
 ## Why the web page captured by WebScrapBook is larger in size than the one captured by another tool?
