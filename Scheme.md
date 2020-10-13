@@ -30,7 +30,7 @@ There are something to note, however:
   * For `*.htz`, it should be a ZIP file containing `index.html` as index.
   * For `*.maff`, it should be a ZIP file containing `*/index.rdf` or `*/index.*` as index, following [MAFF specification](http://maf.mozdev.org/maff-specification.html).
   * `*.html` is for an item of single HTML file (which has all resources embedded in). Any resource linked from it is considered external and not part of the item.
-  * `*.htm`, when used as the index file, is reserved for a bookmark item. It should contain a meta refresh pointing to the source file, which corresponds to the `source` property of the item.
+  * `*.htm`, when used as the index file, is reserved for a bookmark item. It should contain a meta refresh pointing to the source URL, which corresponds to the `source` property of the item.
 
 * To prevent confusion, different items should not share a same index file.
 
