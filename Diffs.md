@@ -21,11 +21,19 @@ Here's a quick review of key differences of WebScrapBook (0.70.0) and it's prede
 * Features that are technically implementable but not yet done:
   * In-depth capture
   * Re-capture
-  * Item exporting and importing
   * Item sorting
   * Copy item information (CopyPageInfo add-on)
   * Capture automatically (AutoSave add-on)
-  * File format conversion (File Converter add-on)
 
 ## Compatibility
-Web pages captured from ScrapBook X can be [imported](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x) into WebScrapBook and work without problem. Web pages captured from WebScrapBook cannot be directly used in ScrapBook X and needs a conversion. Currently this can only be done manually. We may implement a converter or a "compatibility mode" for WebScrapBook to ScrapBook X.
+Data structure of ScrapBook X is different from WebScrapBook and cannot be used in each other directly. Conversion is available using the [conversion tool of PyWebScrapBook](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x).
+
+As the data structure is more flexible in WebScrapBook, conversion from ScrapBook X to WebScrapBook is lossless, but some information may lose after conversion from WebScrapBook to ScrapBook, such as:
+* item appended to multiple parents (preserve only the first occurence)
+* item in the recycle bin
+
+Also note that compatibility validation of this tool is targeting ScrapBook X, and there may be minor compatibility issues if the output scrapbook is used by a
+legacy ScrapBook implementation without features introduced by ScrapBook X, such as:
+* note pages
+* container item whose type property is not "folder"
+* file with special or non-ASCII chars in filename

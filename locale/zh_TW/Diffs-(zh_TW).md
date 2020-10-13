@@ -21,11 +21,18 @@
 * 技術上可實做，但目前尚未完成的功能：
   * 深層擷取
   * 重新擷取
-  * 項目匯出匯入
   * 項目排序
   * 複製項目資料（CopyPageInfo 附加元件）
   * 自動擷取（AutoSave 附加元件）
-  * 轉檔（File Converter 附加元件）
 
 ## 相容性
-ScrapBook X 擷取的資料可[匯入](./FAQ-(zh_TW)#%E6%88%91%E8%83%BD%E5%9C%A8%E7%B6%B2%E9%A0%81%E5%89%AA%E8%B2%BC%E7%B0%BF%E4%BD%BF%E7%94%A8%E5%82%B3%E7%B5%B1-scrapbook-x-%E5%BB%BA%E7%AB%8B%E7%9A%84%E5%89%AA%E8%B2%BC%E7%B0%BF%E5%97%8E) WebScrapBook 使用。WebScrapBook 擷取的資料無法直接用於 ScrapBook X，需要一些格式轉換。目前只能手工轉換，未來可能會實做自動化轉檔程式或相容舊版 ScrapBook X 模式。
+ScrapBook X 與 WebScrapBook 資料結構相似但有差異，無法直接使用，可用 [PyWebScrapBook 提供的雙向轉換工具](./FAQ-(zh_TW)#%E6%88%91%E8%83%BD%E5%9C%A8%E7%B6%B2%E9%A0%81%E5%89%AA%E8%B2%BC%E7%B0%BF%E4%BD%BF%E7%94%A8%E5%82%B3%E7%B5%B1-scrapbook-x-%E5%BB%BA%E7%AB%8B%E7%9A%84%E5%89%AA%E8%B2%BC%E7%B0%BF%E5%97%8E)自動轉換。
+
+由於後者資料結構較靈活，前者轉後者不會損失資訊，後者轉前者則可能損失部分資訊，例如：
+* 歸屬於多個項目的項目（只會保留第一次出現位置）
+* 回收筒中的項目
+
+此外，轉換工具的相容性檢驗是以 ScrapBook X 為準，由 WebScrapBook 轉換為 ScrapBook X 的剪貼簿若使用於其他版本的傳統 ScrapBook，可能會有一些相容性問題，例如：
+* 筆記頁面
+* 非屬資料夾型態的容器項目
+* 檔名含有中文或某些特殊字元的檔案
