@@ -7,8 +7,8 @@
 3. **Organizable collections**: Captured pages can be organized in the browser sidebar using one or more "scrapbooks". A scrapbook holds a hierarchical tree structure to organize data items, and can be further indexed for a rich-feature search (using a combination of title, fulltext keywords, custom comment, source URL, or other metadata). (*)
 4. **Page editing**: A web page can be highlighted, annotated, or edited before or after a capture. You can additionally create and manage notes using HTML or markdown format. (*)
 5. **Remote access**: Captured data can be hosted with a central backend server and be read or edited from other devices. Alternatively, a static site index can be generated for a scrapbook, which can therefore be hosted on a shared web server that doesn't support dynamic web hosting. (*)
-6. **Mobile support**: WebScrapBook supports Firefox for Android. You can capture and edit the web page from a mobile phone or tablet. (*)
-7. **Legacy ScrapBook support**: Data collected via [legacy ScrapBook or ScrapBook X](https://github.com/danny0838/firefox-scrapbook) can be [imported](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x) into WebScrapBook. (*)
+6. **Mobile support**: WebScrapBook supports mobile browsers such as Firefox for Android and Kiwi browser. You can capture and edit the web page from a mobile phone or tablet.
+7. **Legacy ScrapBook support**: Scrapbooks created from [legacy ScrapBook or ScrapBook X](https://github.com/danny0838/firefox-scrapbook) can be [converted into WebScrapBook-compliant format](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x) for usage. (*)
 
 * All or partial functionality of a starred feature above requires a running collaborating backend server, which can be easily set up using [PyWebScrapBook](https://pypi.org/project/webscrapbook/).
 * An HTZ or MAFF archive file can be viewed using the built-in archive page viewer, with PyWebScrapBook or other assistant tools, or by opening the index page after unzipping.
