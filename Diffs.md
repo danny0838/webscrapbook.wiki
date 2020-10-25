@@ -1,22 +1,36 @@
 # Differences between WebScrapBook and ScrapBook X
 
-Here's a quick review of key differences of WebScrapBook (0.70.0) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
+Here's a quick review of key differences of WebScrapBook (0.85.0) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
 
 ## Improvements
-* **Cross platform support**: besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported. Added markings in a captured page can be viewed normally with most browsers, including mobile browsers and those without WebScrapBook installed. Fulltext search for generated static site pages is available without browser configuration in prior.
-
-* **Remote access**: remote access of scrapbooks from multiple devices is supported, as long as a backend server is properly configured.
-
-* **Multi-tab capture**: select multiple tabs to cature at once.
-
-* **More customizable capture features**: support capture options such as link, remove, save current, and save used for images, media, styles, etc. Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc. Support pre-processing of captured web page using the capture helper(s).
-
-* **More flexible save format and data structure**: ID of the captured page is based on UTC and captures from different timezones won't conflict with each other. A web page can be saved as different patterns of filename, such as datetime, title, source domain, UUID, and can be saved in a subfolder. A web page can be saved as a ZIP package (HTZ or MAFF) or single HTML file.
-
-* **More flexible scrapbook**: an item in a scrapbook can be a child of multiple items. A deleted item from the scrapbook is put into the recycle bin for better security. Cross-scrapbook item locating and fulltext search is also supported.
+* **Cross platform support**:
+  * Besides Firefox Desktop, Chromium-based browsers and mobile browsers (Firefox for Android, Kiwi browser, Yandex browser, etc.) are also supported.
+  * Added markings in a captured page can be viewed normally with most browsers, including mobile browsers and those without WebScrapBook installed.
+  * Fulltext search for generated static site pages is available without browser configuration in prior.
+* **Remote access**:
+  * Remote access of scrapbooks from multiple devices is supported, as long as a backend server is properly configured.
+* **More customizable capture features**:
+  * Support capture options such as link, remove, save current, and save used for images, media, styles, etc.
+  * Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc.
+  * Support pre-processing or per-site customization of the web page being captured using the capture helper(s).
+* **Improved batch capture**:
+  * Support batch capture for selected tabs or links.
+  * Support customization of capture mode or options for all or individual task in the batch capture manager.
+* **More flexible save format and data structure**:
+  * ID of the captured page is based on UTC and captures from different timezones won't conflict with each other.
+  * A web page can be saved as different patterns of filename, such as datetime, title, source domain, UUID, and can be saved in a subfolder.
+  * A web page can be saved as a ZIP package (HTZ or MAFF) or single HTML file.
+* **More flexible scrapbook**:
+  * An item of any time in a scrapbook can own child items.
+  * An item in a scrapbook can be a child of multiple items.
+  * A deleted item from the scrapbook is put into the recycle bin and can be recovered in the future, for better security.
+  * Support cross-scrapbook item locating, fulltext search, and hinting or finding captured pages.
+* **Improved fulltext cache**:
+  * Performance of fulltext caching is greatly improved with the help of backend server.
+  * Auto-update fulltext cache when a page is captured or edited.
 
 ## Limitations
-* WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s).
+* WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s). (This may be insignificant due to the performance improvement of most modern browsers, though.)
 
 * Features that are technically implementable but not yet done:
   * In-depth capture
