@@ -21,7 +21,7 @@ Here's a quick review of key differences of WebScrapBook (0.85.0) and it's prede
   * A web page can be saved as different patterns of filename, such as datetime, title, source domain, UUID, and can be saved in a subfolder.
   * A web page can be saved as a ZIP package (HTZ or MAFF) or single HTML file.
 * **More flexible scrapbook**:
-  * An item of any time in a scrapbook can own child items.
+  * An item of any type in a scrapbook can own child items.
   * An item in a scrapbook can be a child of multiple items.
   * A deleted item from the scrapbook is put into the recycle bin and can be recovered in the future, for better security.
   * Support cross-scrapbook item locating, fulltext search, and hinting or finding captured pages.
