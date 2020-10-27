@@ -34,8 +34,6 @@ Here's a quick review of key differences of WebScrapBook (0.85.0) and it's prede
 
 * Features that are technically implementable but not yet done:
   * In-depth capture
-  * Re-capture
-  * Item sorting
   * Copy item information (CopyPageInfo add-on)
   * Capture automatically (AutoSave add-on)
 
