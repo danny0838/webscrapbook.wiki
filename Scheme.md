@@ -1,6 +1,6 @@
 # Data scheme
 
-Below is the data scheme WebScrapBook follows. You may also want to check the data scheme of [ScrapBook X](https://github.com/danny0838/firefox-scrapbook/wiki/Scheme), for comparison.
+Below is the data scheme WebScrapBook follows. You may also want to check the [data scheme of ScrapBook X](https://github.com/danny0838/firefox-scrapbook/wiki/Scheme) for comparison.
 
 ## The scrapbook directory
 

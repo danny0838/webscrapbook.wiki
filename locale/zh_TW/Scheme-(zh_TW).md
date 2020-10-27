@@ -1,6 +1,6 @@
 # 資料規格
 
-以下為 WebScrapBook 遵循的資料規格。你可能也會想參考 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook/wiki/Scheme) 的資料規格作為對照。
+以下為 WebScrapBook 遵循的資料規格。可參考 [ScrapBook X 資料規格](https://github.com/danny0838/firefox-scrapbook/wiki/Scheme-(zh_TW))作為對照。
 
 ## 剪貼簿資料夾
 
