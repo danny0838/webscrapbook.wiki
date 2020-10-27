@@ -24,6 +24,7 @@ Here's a quick review of key differences of WebScrapBook (0.85.0) and it's prede
   * An item of any type in a scrapbook can own child items.
   * An item in a scrapbook can be a child of multiple items.
   * An item deleted from the scrapbook is put into the recycle bin and can be recovered in the future, for better security.
+  * Support more operation for multi-selected items, such as open, view source page, browse in the file manager, search within, sort, and capture again.
   * Support cross-scrapbook item locating, fulltext search, and hinting or finding captured pages.
 * **Improved fulltext cache**:
   * Performance of fulltext caching is greatly improved with the help of backend server.
