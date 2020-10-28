@@ -1,6 +1,6 @@
 # Differences between WebScrapBook and ScrapBook X
 
-Here's a quick review of key differences of WebScrapBook (0.85.0) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
+Here's a quick review of key differences of WebScrapBook (0.87.0) and it's predecessor, [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7).
 
 ## Improvements
 * **Cross platform support**:

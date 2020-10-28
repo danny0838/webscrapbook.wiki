@@ -1,6 +1,6 @@
 # WebScrapBook 與 ScrapBook X 的差異
 
-以下簡介 WebScrapBook (0.85.0) 及前作 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7) 的主要功能差異。
+以下簡介 WebScrapBook (0.87.0) 及前作 [ScrapBook X](https://github.com/danny0838/firefox-scrapbook) (1.14.7) 的主要功能差異。
 
 ## 功能改良
 * **跨平台支援**：
