@@ -147,9 +147,16 @@ For example, setting `images`, `audios`, and `videos` to "save current", `rewrit
 Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
 
 
+## How to transfer data between scrapbooks?
+
+Configure the backend server to [include related scrapbooks](./Backend#host-multiple-scrapbooks-under-the-backend-server) and run the server. Select items to transfer and use the [Copy to...] command to copy them to another scrapbook. Or open manage window using [Manage] command, select items to transfer, and drag them onto a window of another scrapbook to copy them.
+
+
 ## Can I use WebScrapBook with data made from legacy ScrapBook (X)?
 
-Yes, just install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI to convert it into WebScrapBook-compliant format:
+They cannot be used directly due to different data scheme, but can be used after a conversion.
+
+Just install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI to convert it into WebScrapBook-compliant format:
 
     wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
 
@@ -160,8 +167,19 @@ Backporting WebScrapBook to ScrapBook X is also available:
 but some WebScrapBook-specific information may lose permanently.
 
 
+## Is there a way to import web pages saved/captured using other tools into a scrapbook?
+
+Yes. Put related web page files under a folder, install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI:
+
+    wsb convert file2wsb /path/to/data-folder /path/to/webscrapbook
+
+to import them into a newly generated scrapbook, and then transfer them to another scrapbook using the [above method](#how-to-transfer-data-between-scrapbooks).
+
+
 ## How do I add web pages captured to the local disk to the scrapbook of PyWebScrapBook backend server?
 
 Copy physical file of these web pages to the configured `data` directory of the scrapbook, start backend server, go to the options page, check `Automatically generate metadata for detected new pages and add them to root TOC`, and run the checker.
 
 Alternatively, enter the root directory of the scrapbook in the CLI and run `wsb check --resolve-unindexed-files`.
+
+Or import them to a newly generated scrapbook and then transfer them to another scrapbook as [previously introduced](#how-to-transfer-data-between-scrapbooks).
