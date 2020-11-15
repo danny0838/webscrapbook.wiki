@@ -7,6 +7,7 @@ A yellow messages is a **warning** rather then an error, and means that some inf
 
 The cause of warning can be determined by its source URL and error message. Common causes are:
 * **Contents not following the specification in the source page**: such bad content may be written by the source page or by another extension.
+* **Streamed video**: presents as a `<video>` element with a URL starting with `blob:`. WebScrapBook cannot capture such content.
 * **Revoked dynamic object**: mostly because the source page revoked a dynamic object URL after creation. Such URL usually starts with `blob:`. WebScrapBook cannot capture such content.
 * **Extension specific content**: such URL usually starts with `chrome-extension:` or `moz-extension:`. WebScrapBook cannot capture content from another browser extension.
 * **Capture options related**: which can be either abnormal or normal (such as resource size limit).
