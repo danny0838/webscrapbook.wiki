@@ -6,4 +6,5 @@
 1. [Sidebar and backend server](./Backend)
 1. [View archive files](./View)
 1. [Data scheme](./Scheme)
+1. [Privacy](./Privacy)
 1. [Screenshots](./Screenshots)
