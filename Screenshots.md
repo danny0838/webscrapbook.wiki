@@ -24,12 +24,6 @@ A feature-rich fulltext search is supported.
 
 ***
 
-<a href="./images/screenshots/firefox-004.png"><img src="./images/screenshots/firefox-004.png" alt="" width="500"></a>
-
-Generate index pages so that the captured data can be viewed anywhere as a static site.
-
-***
-
 <a href="./images/screenshots/firefox-005.png"><img src="./images/screenshots/firefox-005.png" alt="" width="500"></a>
 
-Captured data viewed as a "static site".
+A scrapbook can be dispatched as a static site through generating static site index pages using the indexer.

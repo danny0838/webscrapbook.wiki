@@ -24,12 +24,6 @@
 
 ***
 
-<a href="./images/screenshots/firefox-004.png"><img src="./images/screenshots/firefox-004.png" alt="" width="500"></a>
-
-用站台索引器建立索引頁面，可以用瀏覽器瀏覽擷取資料，像靜態網站一樣。
-
-***
-
 <a href="./images/screenshots/firefox-005.png"><img src="./images/screenshots/firefox-005.png" alt="" width="500"></a>
 
-「靜態網站」的外觀。
+可用索引器建立索引頁面，進而把剪貼簿用靜態網站形式發佈。
