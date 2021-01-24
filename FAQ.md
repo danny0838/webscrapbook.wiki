@@ -1,6 +1,13 @@
 # FAQ for WebScrapBook
 
 
+## Is there a way to prevent a dialog prompted for each file to save when capturing a page?
+
+This is [an old bug of Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=417112), and is also inherited by many Chromium-based browsers.
+
+Before it's officially fixed, you can either uncheck “Ask where to save each file before downloading” in the browser options (Advanced > Downloads), set “Save captured data as” to a non-“Folder” value, set “Save captured data to” to “Backend server” (and install and configure the backend server), or switch to another browser, such as Edge or Firefox.
+
+
 ## Why does the capture dialog always show yellow error messages?
 
 A yellow messages is a **warning** rather then an error, and means that some information in the web page cannot be correctly handled. The capture is grossly considered success even if there is a warning.
