@@ -11,7 +11,7 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
   * Remote access of scrapbooks from multiple devices is supported, as long as a backend server is properly configured.
 * **More customizable capture features**:
   * Support capture options such as link, remove, save current, and save used for images, media, styles, etc.
-  * Support capure options for style images, favicon, canvas, embed, object elements, shadow roots, etc.
+  * Support capure options for CSS images, favicon, canvas, embed, object elements, and shadow roots, etc.
   * Support pre-processing or per-site customization of the web page being captured using the capture helper(s).
 * **Improved batch capture**:
   * Support batch capture for selected tabs or links.
@@ -34,7 +34,7 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
 * WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s). (This may be insignificant due to the performance improvement of most modern browsers, though.)
 
 * Features that are technically implementable but not yet done:
-  * In-depth capture
+  * Interactive in-depth capture
   * Copy item information (CopyPageInfo add-on)
   * Capture automatically (AutoSave add-on)
 
@@ -44,6 +44,7 @@ Data structure of ScrapBook X is different from WebScrapBook and cannot be used 
 As the data structure is more flexible in WebScrapBook, conversion from ScrapBook X to WebScrapBook is lossless, but some information may lose after conversion from WebScrapBook to ScrapBook, such as:
 * item appended to multiple parents (preserve only the first occurence)
 * item in the recycle bin
+* inter-item links
 
 Also note that compatibility validation of this tool is targeting ScrapBook X, and there may be minor compatibility issues if the output scrapbook is used by a
 legacy ScrapBook implementation without features introduced by ScrapBook X, such as:
