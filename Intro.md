@@ -14,8 +14,7 @@
 * An HTZ or MAFF archive file can be viewed using the built-in archive page viewer, with PyWebScrapBook or other assistant tools, or by opening the index page after unzipping.
 
 ## Installation
-* This extension is available for Chromium-based browsers (Google Chrome, Opera, Vivaldi, etc.), and Firefox for Desktop and Android.
-* Download: [for Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai), [for Firefox](https://addons.mozilla.org/firefox/addon/webscrapbook)
+* This extension is available for Chromium-based browsers ([Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai), [Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc), Opera, Vivaldi, etc.), and [Firefox for Desktop or Android](https://addons.mozilla.org/firefox/addon/webscrapbook).
 
 ## Three principal approaches
 WebScrapBook provides various options and there are lots of ways using it. Below are three principal approaches to use it:
