@@ -100,7 +100,7 @@ It depends, as every save format has its advantages and weak points, and that's 
 | dispatchability as a static site<sup>[8]</sup> | **yes** | no | no | **yes** |
 | compatibility with a VCS<sup>[9]</sup> | **high** | low | low | moderate |
 
-[1]\: Folder mimics the original web site structure and is most reliable, while other formats are single-file, and doesn't work if total size is too large. Due to the data URL technique used, single HTML has a stricter size limitation for every embeded file (and even stricter to be loadable by older browsers). Additionally, the data URL technique for single HTML cannot retain certain complicated circular-referencing data structure in the source page.
+[1]\: Folder mimics the original web site structure and is most reliable and supports most usage, while other formats are single-file, don't work if total size is too large, and do not support merge capture. Single HTML has a size limitation for every embeded file (and even stricter to be loadable by older browsers) due to the data URL technique used; it also cannot retain certain complicated circular-referencing data structure in the source page, and does not support in-depth capture.
 
 [2]\: "Folder" format is slow for capture due to large file entries the browser has to deal with. When saving the captured data to scrapbook folder in a Chromium-based browser, checking "Ask where to save each file before downloading" causes massive prompts when saving each file; and several file formats (such as .js or .exe) are blocked by the browser, and the user has to select "Keep" manually for each of them to download them. This issue can be bypassed by saving to the backend server rather than the scrapbook folder, though.
 
