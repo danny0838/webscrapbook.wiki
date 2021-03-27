@@ -1,3 +1,3 @@
 Lang: [en](./Intro) | [zh-TW](./Intro-(zh_TW))
 
-WebScrapBook documentation.  Hosted by GitHub Wiki.  Feel free to improve it.
+WebScrapBook documentation. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
