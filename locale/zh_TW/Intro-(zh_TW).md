@@ -15,36 +15,3 @@
 
 ## 安裝
 * 本套件支援 Chromium 系列瀏覽器（[Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai)、[Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc)、Opera、Vivaldi 等），以及 [Firefox 桌面版及 Android 版](https://addons.mozilla.org/firefox/addon/webscrapbook)。至相應瀏覽器商店下載安裝本套件即可使用。
-
-## 三種基本用法
-網頁剪貼簿提供豐富的選項，因此有很多種使用方式。以下介紹三種基本用法及設定方式：
-
-### 1. 獨立檔案型
-這種用法是每次都把網頁擷取成單獨的檔案，從檔案管理器尋找及開啟。
-
-* 把 `儲存擷取資料至:` 設定為 `檔案`。
-* 把 `儲存擷取資料為:` 設定為想要的存檔類型。一般用 `單一 HTML 檔案` 最方便；若設定為 `HTZ 封存檔` 或 `MAFF 封存檔`，需要[做一些設定](./View-(zh_TW)#%E7%9B%B4%E6%8E%A5%E4%BB%A5%E7%80%8F%E8%A6%BD%E5%99%A8%E9%96%8B%E5%95%9F)以便從檔案管理器直接開啟封存檔。
-* 可調整 `儲存檔名:` 設定擷取檔案的預設檔名，一般常用 `%TITLE%`。
-
-### 2. 目錄管理型
-這種用法是把網頁統一擷取至特定目錄下，一樣從檔案管理器尋找及開啟。
-
-* 把 `儲存擷取資料至:` 設定為 `剪貼簿資料夾`。
-* 把 `儲存擷取資料為:` 設定為想要的存檔類型。一般用 `單一 HTML 檔案` 最方便，`資料夾` 亦可；若設定為 `HTZ 封存檔` 或 `MAFF 封存檔`，需要[做一些設定](./View-(zh_TW)#%E7%9B%B4%E6%8E%A5%E4%BB%A5%E7%80%8F%E8%A6%BD%E5%99%A8%E9%96%8B%E5%95%9F)以便從檔案管理器直接開啟封存檔。
-* 可考慮把 `剪貼簿資料夾:` 改為 `WebScrapBook`（或其他想要的名稱），如此一來下載的頁面會放到 `<預設下載資料夾>/WebScrapBook/` 而不是預設的 `<預設下載資料夾>/WebScrapBook/data/`。
-* 可調整 `儲存檔名:` 設定擷取檔案的預設檔名，一般常用 `%TITLE%`；若想用擷取時間分組，也可以設定成像 `%YEAR%/%MONTH%/%TITLE%`。
-
-### 3. 瀏覽器側欄型
-這種用法須安裝後端伺服器，擷取的檔案會直接儲存到後端伺服器，安裝網頁剪貼簿擴充套件的瀏覽器可連線至後端伺服器並從側欄（`工具列按鈕 > 開啟剪貼簿`）檢視及管理剪貼簿。
-
-* 安裝 [Python](https://www.python.org/) 及 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)。
-* 按[指示](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook)設定後端伺服器。
-  > 例如要以 `C:\Users\MyUserName\Downloads\WebScrapBook` 目錄作為剪貼簿。先開啟並進入命令列（Windows 系統可執行命令提示字元 (CMD)），切換工作目錄至 `C:\Users\MyUserName\Downloads\WebScrapBook`，執行 `wsb config -ba`。此時會建立 `.wsb` 子目錄並產生設定檔，以後只要執行 `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` 即可啟動後端伺服器（不要關閉跳出的視窗，除非想關掉伺服器）。
-  >
-  > 更多進階設定方式可參見[這裡](./Backend-(zh_TW))。
-* 在網頁剪貼簿的選項設定後端伺服器的網址、使用者、及密碼。（預設網址為 `http://localhost:8080/`，使用者及密碼皆為空白。）
-* 把 `儲存擷取資料至:` 設定為 `後端伺服器`。
-* `儲存擷取資料為:` 一般建議設為 `資料夾`，若有節省儲存空間及減少檔案數量的需求可選擇 `HTZ 封存檔` 或 `MAFF 封存檔`，`單一 HTML 檔案` 則較不建議。此選項只影響新擷取檔案的儲存格式，不影響原有存檔，不同類型的存檔亦可混合使用。
-* 可視需要調整 `儲存檔名:`，但建議使用預設的 `%ID%`，以避免潛在的相容性問題。
-* 使用時須先啟動後端伺服器，然後即可透過網頁剪貼簿擴充套件擷取頁面或從側欄檢視及管理資料。
-* 後端伺服器亦可建立靜態站台索引（`工具列按鈕 > 選項 > 執行索引器`），以供未安裝網頁剪貼簿擴充套件的客戶端瀏覽。
