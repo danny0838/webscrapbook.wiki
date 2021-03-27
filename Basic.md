@@ -31,4 +31,7 @@ This approach requires setting up a backend server. Captured files will be direc
 * Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, `HTZ package` or `MAFF package` can be used to save space and reduce file number, and `Single HTML` is not recommended. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
 * Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended to prevent a potential compatibility issue.
 * Start the backend server before usage, and then capture a web page or access captured data via the sidebar.
+  > To start the backend server automatically when the devise is booted or when the user logs in, add the starting file `.wsb/serve.py` to system service or something like the startup folder on Windows.
+  >
+  > To hide the command prompt of the backend server on Windows, rename `.wsb/serve.py` to `.wsb/serve.pyw`. To shut down the backend server after such configuration, use the task manager.
 * You can optionally generate site index on the backend server (`toolbar button > Options > Run indexer`) for clients without WebScrapBook to view.
