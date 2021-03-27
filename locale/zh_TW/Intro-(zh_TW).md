@@ -14,7 +14,7 @@
 * HTZ 或 MAFF 封存檔案可用內建的封存網頁檢視器檢視，用 PyWebScrapBook 或其他輔助工具開啟，或解壓縮後開啟入口頁面檢視。
 
 ## 安裝
-* 本套件支援 Chromium 系列瀏覽器（[Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai)、[Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc)、Opera、Vivaldi 等），以及 [Firefox 桌面版及 Android 版](https://addons.mozilla.org/firefox/addon/webscrapbook)。
+* 本套件支援 Chromium 系列瀏覽器（[Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai)、[Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc)、Opera、Vivaldi 等），以及 [Firefox 桌面版及 Android 版](https://addons.mozilla.org/firefox/addon/webscrapbook)。至相應瀏覽器商店下載安裝本套件即可使用。
 
 ## 三種基本用法
 網頁剪貼簿提供豐富的選項，因此有很多種使用方式。以下介紹三種基本用法及設定方式：
