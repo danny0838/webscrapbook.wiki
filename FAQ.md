@@ -160,21 +160,6 @@ Also consider about the data format, a ZIP-based archive format usually results 
 Configure the backend server to [include related scrapbooks](./Backend#host-multiple-scrapbooks-under-the-backend-server) and run the server. Select items to transfer and use the [Copy to...] command to copy them to another scrapbook. Or open manage window using [Manage] command, select items to transfer, and drag them onto a window of another scrapbook to copy them.
 
 
-## Can I use WebScrapBook with data made from legacy ScrapBook (X)?
-
-They cannot be used directly due to different data scheme, but can be used after a conversion.
-
-Just install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI to convert it into WebScrapBook-compliant format:
-
-    wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
-
-Backporting WebScrapBook to ScrapBook X is also available:
-
-    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
-
-but some WebScrapBook-specific information may lose permanently.
-
-
 ## Is there a way to import web pages saved/captured using other tools into a scrapbook?
 
 Yes. Put related web page files under a folder, install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI:

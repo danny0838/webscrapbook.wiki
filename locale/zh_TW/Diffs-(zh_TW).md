@@ -39,14 +39,29 @@
   * 自動擷取（AutoSave 附加元件）
 
 ## 相容性
-ScrapBook X 與 WebScrapBook 資料結構相似但有差異，無法直接使用，可用 [PyWebScrapBook 提供的雙向轉換工具](./FAQ-(zh_TW)#%E6%88%91%E8%83%BD%E5%9C%A8%E7%B6%B2%E9%A0%81%E5%89%AA%E8%B2%BC%E7%B0%BF%E4%BD%BF%E7%94%A8%E5%82%B3%E7%B5%B1-scrapbook-x-%E5%BB%BA%E7%AB%8B%E7%9A%84%E5%89%AA%E8%B2%BC%E7%B0%BF%E5%97%8E)自動轉換。
+ScrapBook X 與 WebScrapBook 資料結構不同，無法直接使用，可用 PyWebScrapBook 提供的雙向轉換工具自動轉換。
 
-由於後者資料結構較靈活，前者轉後者不會損失資訊，後者轉前者則可能損失部分資訊，例如：
+安裝 Python 和 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)，然後在命令列執行以下命令，即可將 ScrapBook X 或 ScrapBook 建立的剪貼簿轉換為 WebScrapBook 支援的格式：
+
+    wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
+
+  > 先前用其他方式由 ScrapBook X 轉為 WebScrapBook 可能不夠完全，可用以下指令進一步轉換：
+  >
+  >     wsb convert migrate0 /path/to/webscrapbook [/path/to/output]
+  >
+  > 此工具可省略輸出路徑做原地轉換，但為防止出錯，建議輸出至另一路徑，或用其他版本控制工具管理。
+
+也可以反過來把網頁剪貼簿資料轉回 ScrapBook X 規格：
+
+    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
+
+由於 WebScrapBook 資料結構較靈活，ScrapBook X 轉 WebScrapBook 不會損失資訊，後者轉前者則可能損失部分資訊，例如：
 * 歸屬於多個項目的項目（只會保留第一次出現位置）
 * 回收筒中的項目
-* 剪貼簿項目之前的超連結
+* 檔案儲存路徑會改變，因此剪貼簿項目之間的交互連結可能不再有效
 
-此外，轉換工具的相容性檢驗是以 ScrapBook X 為準，由 WebScrapBook 轉換為 ScrapBook X 的剪貼簿若使用於其他版本的傳統 ScrapBook，可能會有一些相容性問題，例如：
+此外，轉換工具的相容性檢驗是以 ScrapBook X 為準，由 WebScrapBook 轉換為 ScrapBook X 的剪貼簿若使用於其他版本的舊版 ScrapBook，可能會有一些相容性問題，例如：
+* 筆記：舊版 ScrapBook 對特殊字元（如 `<`、`&`、`>`）的處理方式不一致，ScrapBook X 則統一只接受純文字格式。
 * 筆記頁面
 * 非屬資料夾型態的容器項目
 * 檔名含有中文或某些特殊字元的檔案

@@ -160,21 +160,6 @@ Chromium 系瀏覽器在網頁剪貼簿的擴充套件設定頁面勾選「允�
 首先配置後端伺服器[把相關剪貼簿加入](./Backend-(zh_TW)#架設多個剪貼簿)，接著側欄選取要轉移的項目用 [複製到...] 指令複製到其他剪貼簿。或用 [管理] 指令開啟其他剪貼簿的視窗，選取要轉移的項目拖放到其他視窗，即可複製過去。
 
 
-## 我能在網頁剪貼簿使用傳統 ScrapBook (X) 建立的剪貼簿嗎？
-
-由於資料規格不同，無法直接使用，但可以轉檔後使用。
-
-先安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)，然後在命令列執行以下命令，即可將 ScrapBook X 或 ScrapBook 建立的剪貼簿轉換為網頁剪貼簿支援的格式：
-
-    wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
-
-也可以反過來把網頁剪貼簿資料轉回 ScrapBook X 規格：
-
-    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
-
-但是一些網頁剪貼簿才支援的資訊將會永久遺失。
-
-
 ## 是否可以把其他工具儲存的網頁匯入剪貼簿？
 
 可以，先把要匯入的網頁整理在一個資料夾下，安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)，然後在命令列執行以下命令：

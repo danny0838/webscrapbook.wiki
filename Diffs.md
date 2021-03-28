@@ -39,15 +39,29 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
   * Capture automatically (AutoSave add-on)
 
 ## Compatibility
-Data structure of ScrapBook X is different from WebScrapBook and cannot be used in each other directly. Conversion is available using the [conversion tool of PyWebScrapBook](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x).
+Data structure of ScrapBook X is different from WebScrapBook and cannot be used interchangably. An automatic conversion is available using the conversion tool of PyWebScrapBook.
+
+Install Python and [PyWebScrapBook](https://pypi.org/project/webscrapbook/), and then run the command in CLI to convert the data into WebScrapBook-compliant format:
+
+    wsb convert sb2wsb /path/to/scrapbook /path/to/webscrapbook
+
+  > An incomplete conversion from ScrapBook X to WebScrapBook previously can be further migrated using the command:
+  >
+  >     wsb convert migrate0 /path/to/webscrapbook [/path/to/output]
+  >
+  > This tool supports in-plcae conversion by omitting the output path. Though it's recommended to output to another path or manage with a version control tool to prevent a potential error.
+
+Backporting WebScrapBook to ScrapBook X is also available:
+
+    wsb convert wsb2sb /path/to/webscrapbook /path/to/scrapbook
 
 As the data structure is more flexible in WebScrapBook, conversion from ScrapBook X to WebScrapBook is lossless, but some information may lose after conversion from WebScrapBook to ScrapBook, such as:
 * item appended to multiple parents (preserve only the first occurence)
 * item in the recycle bin
-* inter-item links
+* data file paths will change, and inter-links between items may break
 
-Also note that compatibility validation of this tool is targeting ScrapBook X, and there may be minor compatibility issues if the output scrapbook is used by a
-legacy ScrapBook implementation without features introduced by ScrapBook X, such as:
+Also note that compatibility validation of this tool is targeting ScrapBook X, and there may be minor compatibility issues if the output scrapbook is used by a legacy ScrapBook implementation without features introduced by ScrapBook X, such as:
+* note: legacy ScrapBook handles special chars (e.g. `<`、`&`、`>`) inconsistently, while ScrapBook X accepts plain text only.
 * note pages
 * container item whose type property is not "folder"
 * file with special or non-ASCII chars in filename
