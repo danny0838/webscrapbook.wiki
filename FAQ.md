@@ -155,11 +155,6 @@ For example, setting `images`, `audios`, and `videos` to "save current", `rewrit
 Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
 
 
-## How to transfer data between scrapbooks?
-
-Configure the backend server to [include related scrapbooks](./Backend#host-multiple-scrapbooks-under-the-backend-server) and run the server. Select items to transfer and use the [Copy to...] command to copy them to another scrapbook. Or open manage window using [Manage] command, select items to transfer, and drag them onto a window of another scrapbook to copy them.
-
-
 ## Is there a way to import web pages saved/captured using other tools into a scrapbook?
 
 Yes. Put related web page files under a folder, install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI:
