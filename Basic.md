@@ -4,18 +4,18 @@
 WebScrapBook provides various options and there are lots of ways using it. Below are three principal approaches to use it:
 
 ### 1. Independent files approach
-This approach is to capture each web page as an independent file, and find and view them from the file manager.
+This mimics the native browser saving functionality and saves each captured page as an independent file. You can then find and view them from the file manager. You can specify the save path for each captured page if the browser is configured to ask saving path for each downloaded file.
 
 * Set `Save captured data to:` to `File`.
 * Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`.
 
 ### 2. Directory approach
-This approach is to store every web page under a specific directory, and find and view them from the file manager like the previous one.
+This approach is to store every web page under the specified directory. You can then find and view them from the file manager like the previous one. This approach supports saving captured page as a folder, and can be configured to generate sub directories.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
-* Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient, and `Folder` is also OK. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
-* Optionally set `Scrapbook folder:` to `WebScrapBook` (or other desired name), so that captured pages are put under `<default download folder>/WebScrapBook/` instead of default `<default download folder>/WebScrapBook/data/`.
+* Set `Save captured data as:` to the desired saving format. `Folder` supports the most features and `Single HTML` is more convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
+* Optionally set `Scrapbook folder:` to put the captured pages under another directory under `<default download folder>`.
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if organizing files by time is desired.
 
 ### 3. Browser sidebar approach
