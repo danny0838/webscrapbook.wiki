@@ -118,6 +118,7 @@ Additional entries for static site files:
 * `locks`: writing protection lock files.
 * `themes`: custom themes of the backend server.
 * `server`: runtime data and cache of the backend server.
+* `backup`: backup files.
 
 ## Metadata for a scrapbook item
 
