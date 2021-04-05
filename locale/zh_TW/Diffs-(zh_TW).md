@@ -35,8 +35,7 @@
 
 * 技術上可實做，但目前尚未完成的功能：
   * 互動式的深層擷取
-  * 複製項目資料（CopyPageInfo 附加元件）
-  * 自動擷取（AutoSave 附加元件）
+  * 合併精靈
 
 ## 相容性
 ScrapBook X 與 WebScrapBook 資料結構不同，無法直接使用，可用 PyWebScrapBook 提供的雙向轉換工具自動轉換。

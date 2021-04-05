@@ -35,8 +35,7 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
 
 * Features that are technically implementable but not yet done:
   * Interactive in-depth capture
-  * Copy item information (CopyPageInfo add-on)
-  * Capture automatically (AutoSave add-on)
+  * Combine wizard
 
 ## Compatibility
 Data structure of ScrapBook X is different from WebScrapBook and cannot be used interchangably. An automatic conversion is available using the conversion tool of PyWebScrapBook.
