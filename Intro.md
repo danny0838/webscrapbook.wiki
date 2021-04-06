@@ -8,7 +8,7 @@
 4. **Page editing**: A web page can be highlighted, annotated, or edited before or after a capture. You can additionally create and manage notes using HTML or markdown format. (*)
 5. **Remote access**: Captured data can be hosted with a central backend server and be read or edited from other devices. Alternatively, a static site index can be generated for a scrapbook, which can therefore be hosted on a shared web server that doesn't support dynamic web hosting. (*)
 6. **Mobile support**: WebScrapBook supports mobile browsers such as Firefox for Android and Kiwi browser. You can capture and edit the web page from a mobile phone or tablet.
-7. **Legacy ScrapBook support**: Scrapbooks created from [legacy ScrapBook or ScrapBook X](https://github.com/danny0838/firefox-scrapbook) can be [converted into WebScrapBook-compliant format](./FAQ#can-i-use-webscrapbook-with-data-made-from-legacy-scrapbook-x) for usage. (*)
+7. **Legacy ScrapBook support**: Scrapbooks created from [legacy ScrapBook or ScrapBook X](https://github.com/danny0838/firefox-scrapbook) can be [converted into WebScrapBook-compliant format](./Diffs#compatibility) for usage. (*)
 
 * All or partial functionality of a starred feature above requires a running collaborating backend server, which can be easily set up using [PyWebScrapBook](https://pypi.org/project/webscrapbook/).
 * An HTZ or MAFF archive file can be viewed using the built-in archive page viewer, with PyWebScrapBook or other assistant tools, or by opening the index page after unzipping.
