@@ -46,7 +46,7 @@ ScrapBook X 與 WebScrapBook 資料結構不同，無法直接使用，可用 Py
 
   > 先前用其他方式由 ScrapBook X 轉為 WebScrapBook 可能不夠完全，可用以下指令進一步轉換：
   >
-  >     wsb convert migrate0 /path/to/webscrapbook [/path/to/output]
+  >     wsb convert migrate /path/to/webscrapbook [/path/to/output]
   >
   > 此工具可省略輸出路徑做原地轉換，但為防止出錯，建議輸出至另一路徑，或用其他版本控制工具管理。
 

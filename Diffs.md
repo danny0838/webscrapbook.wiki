@@ -46,7 +46,7 @@ Install Python and [PyWebScrapBook](https://pypi.org/project/webscrapbook/), and
 
   > An incomplete conversion from ScrapBook X to WebScrapBook previously can be further migrated using the command:
   >
-  >     wsb convert migrate0 /path/to/webscrapbook [/path/to/output]
+  >     wsb convert migrate /path/to/webscrapbook [/path/to/output]
   >
   > This tool supports in-plcae conversion by omitting the output path. Though it's recommended to output to another path or manage with a version control tool to prevent a potential error.
 
