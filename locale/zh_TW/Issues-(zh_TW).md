@@ -1,0 +1,35 @@
+# 已知問題
+
+## 所有瀏覽器
+* 基於安全限制，無法擷取擴充套件商店及部分相關網站中的頁面。（可考慮換不同瀏覽器擷取）
+* 無法擷取 `data:` 協定的框架頁內容（會自動退行為擷取原貌）。詳見 [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) 及 [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) 的相關問題回報。
+* 基於[安全限制](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image)，無法擷取基於跨網站資料繪製的畫布（canvas）內容。
+* 一些以較複雜技術繪製的畫布在緩衝區清除後可能無法正確擷取其影像內容。
+* 無法擷取串流視訊的內容（通常是網址開頭為 `blob:` 的 `<video>` 元素）。
+* 網頁以 CSS 變數間接引用字體或 CSS 動畫時，設定 `擷取現用` 可能無法擷取到某些被引用的字體或樣式圖片。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/145)。
+* 即使設定了儲存腳本，由於環境改變，擷取頁面中的腳本可能無法如原網站運作。
+* 無法擷取腳本動態載入後撤除的二進位物件（blob）內容。
+* 無法擷取腳本動態載入的字體。
+* 無法擷取關閉的影子物件（shadow DOM）內容。
+* 無法擷取由其他擴充套件掛載的內部樣式表，這可能導致如擋廣告套件隱藏的廣告在擷取後仍會顯示。
+* 儲存擷取資料至剪貼簿資料夾時，只能指定瀏覽器預設下載資料夾以下的路徑。（可設定符號連結繞過此問題）
+* 網頁編輯器的還原及還原擦除功能無法在框架頁或其外層元素被移除後可靠地還原框架頁内容。
+* 基於安全限制，封存頁面檢視器開啟的封存頁面無法執行任何腳本。
+
+## Chromium 系瀏覽器
+* 由於程序間通訊的容量限制，擷取的頁面的 HTML 內容超過約 64 MB 個 UTF-16 字元時無法正常擷取。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/200)。
+* 勾選 `下載每個檔案前先詢問儲存位置` 時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。[此問題](https://bugs.chromium.org/p/chromium/issues/detail?id=417112)於 2014 年即有人提出，開發者認為這是合理行為而未打算修正。部分衍生瀏覽器如 Edge 已處理此問題。
+* 儲存擷取資料至剪貼簿資料夾時，瀏覽器可能把某些檔案（如 `*.js`、`*.exe`）視為不安全而攔截，必須個別確認允許才能下載。
+* 選取影子物件中的元素時，擷取選取範圍無法運作。
+* 封存頁面檢視器無法檢視框架頁中的網頁封存檔。詳見[此問題回報](https://bugs.chromium.org/p/chromium/issues/detail?id=761341)。
+
+## Firefox
+* 無法擷取沙盒化框架頁（`<iframe sandbox="...">`）的內容（會自動退行為擷取原貌）。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641)。
+* 無法擷取以 `file:` 協定開啟的網頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236)。
+* 封存頁面檢視器無法檢視以 `file:` 協定開啟的網頁封存檔。
+* 選取影子物件中的元素時，擷取選取範圍會擴大至最外層的影子宿主元素。
+* 無法在側欄取得地理位置。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144)。（可用 `整理` 開啟新視窗操作）
+* 搜尋頁面的剪貼簿切換欄位在 Windows 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
+
+## Firefox for Android
+* 79 以後的版本大幅更動了瀏覽器架構，需要[較複雜的方式](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/)才能安裝本套件，且部分功能無法運作。（可考慮下載舊版使用）
