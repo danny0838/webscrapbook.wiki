@@ -8,7 +8,7 @@ This mimics the native browser saving functionality and saves each captured page
 
 * Set `Save captured data to:` to `File`.
 * Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
-* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`.
+* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`.
 
 ### 2. Directory approach
 This approach is to store every web page under the specified directory. You can then find and view them from the file manager like the previous one. This approach supports saving captured page as a folder, and can be configured to generate sub directories.
@@ -16,7 +16,7 @@ This approach is to store every web page under the specified directory. You can 
 * Set `Save captured data to:` to `Scrapbook folder`.
 * Set `Save captured data as:` to the desired saving format. `Folder` supports the most features and `Single HTML` is more convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
 * Optionally set `Scrapbook folder:` to put the captured pages under another directory under `<default download folder>`.
-* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%TITLE%`, or `%YEAR%/%MONTH%/%TITLE%` if organizing files by time is desired.
+* Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`, or `%create-Y%/%create-m%/%title%` if organizing files by time is desired.
 
 ### 3. Browser sidebar approach
 This approach requires setting up a backend server. Captured files will be directly saved to the backend server for a browser with WebScrapBook extension to access via the sidebar (`toolbar button > Open scrapbook`).
