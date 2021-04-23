@@ -139,13 +139,18 @@ For a resourced item, the index file can contain a meta refresh pointing to the 
 Below attributes record the original status of a captured page before rewritten by WebScrapBook, if related capture options are specified:
 
 * `data-scrapbook-orig-null-node-<time>`: the element does not exist in the original page.
-* `data-scrapbook-orig-null-attr-<time>`: the element does not have the attribute `<attr>` in the original page.
-* `data-scrapbook-orig-attr-<attr>-<time>`: original value of attribute `<attr>` of the element in the original page.
+* `data-scrapbook-orig-null-attr-<attr>-<time>`: the element does not have the attribute `<attr>` in the original page.
+* `data-scrapbook-orig-attr-<attr>-<time>`: value of attribute `<attr>` of the element in the original page.
 * `data-scrapbook-orig-textContent-<time>`: text content of the element in the original page.
 
-Following attributes record certain information not recorded by standard HTML in the original page:
+Following attributes record certain information not representable by standard HTML in the original page:
 
-* `data-scrapbook-css-disabled`: whether the stylesheet element is disabled in the original page.
+* `data-scrapbook-css-disabled`: the stylesheet element is disabled in the original page.
+* `data-scrapbook-input-checked`: checked status of the input element in the original page.
+* `data-scrapbook-input-indeterminate`: the input element is indeterminate in the original page.
+* `data-scrapbook-input-value`: value of the input element in the original page.
+* `data-scrapbook-option-selected`: selected status of the option element in the original page.
+* `data-scrapbook-textarea-value`: value of the textarea element in the original page.
 * `data-scrapbook-canvas`: image data of the canvas element in the original page.
 * `data-scrapbook-shadowroot`: shadowroot content of the element in the original page.
 
