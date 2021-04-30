@@ -152,7 +152,7 @@ Following attributes record certain information not representable by standard HT
 * `data-scrapbook-option-selected`: selected status of the option element in the original page.
 * `data-scrapbook-textarea-value`: value of the textarea element in the original page.
 * `data-scrapbook-canvas`: image data of the canvas element in the original page.
-* `data-scrapbook-shadowroot`: shadowroot content of the element in the original page.
+* `data-scrapbook-shadowdom`: shadow DOM content of the element in the original page.
 
 ## Special attributes for page editor and saver
 

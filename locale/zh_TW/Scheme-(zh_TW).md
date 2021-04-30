@@ -153,7 +153,7 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 * `data-scrapbook-option-selected`: 此 OPTION 元素在原始頁面的選取狀態。
 * `data-scrapbook-textarea-value`: 此 TEXTAREA 元素在原始頁面的值。
 * `data-scrapbook-canvas`: 此畫布元素在原始頁面的像素內容。
-* `data-scrapbook-shadowroot`: 此元素在原始頁面的影子物件（shadow DOM）內容。
+* `data-scrapbook-shadowdom`: 此元素在原始頁面的影子物件（shadow DOM）內容。
 
 ## 頁面編輯及儲存使用的特殊屬性
 
