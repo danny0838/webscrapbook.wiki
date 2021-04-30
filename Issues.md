@@ -13,6 +13,8 @@
 * Closed shadow DOMs in a web page cannot be captured.
 * Internal stylesheets of another extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
 * Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (Can be workaround via a symbolic link)
+* When capturing page as single HTML file works with downloading linked files, the link of the downloaded file may be blocked by some browsers due to security restriction. (Can be workaround via opening in new tab or manually pasting the link in the address bar)
+* Associated resources of the content erased by the page editor cannot be captured.
 * Content of the frame cannot be reliably recovered after it or its parent element has be removed from DOM using the undo or revert erase functionality of the editor.
 * Due to a security restriction, scripts cannot be run in a web page opened by the archive page viewer.
 
