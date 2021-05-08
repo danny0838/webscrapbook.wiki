@@ -28,7 +28,10 @@ This approach requires setting up a backend server. Captured files will be direc
   > For more advanced configuration of the backend server, see [here](./Backend).
 * Enter WebScrapBook options and set backend server address, user, and password. (Default to `http://localhost:8080/` and blank user and password.)
 * Set `Save captured data to:` to `Backend server`.
-* Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, `HTZ package` or `MAFF package` can be used to save space and reduce file number, and `Single HTML` is not recommended. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
+* Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, and `HTZ package` or `MAFF package` can be used to save space and reduce file number. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
+  > Although `Single HTML` is supported, it takes more space, cannot preserve certain complicated information, and certain advanced features are not supported, and thus is generally not recommended.
+  >
+  > PyWebScrapBook provides a `wsb convert` utility that can convert the file format on demand.
 * Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended to prevent a potential compatibility issue.
 * Start the backend server before usage, and then capture a web page or access captured data via the sidebar.
   > To start the backend server automatically when the devise is booted or when the user logs in, add the starting file `.wsb/serve.py` to system service or something like the startup folder on Windows.
