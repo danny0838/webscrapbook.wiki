@@ -170,4 +170,4 @@ Copy physical file of these web pages to the configured `data` directory of the 
 
 Alternatively, enter the root directory of the scrapbook in the CLI and run `wsb check --resolve-unindexed-files`.
 
-Or import them to a newly generated scrapbook and then transfer them to another scrapbook as [previously introduced](#how-to-transfer-data-between-scrapbooks).
+Or import them to a newly generated scrapbook and then [transfer them to another scrapbook](./Backend#transfer-items-between-scrapbooks).
