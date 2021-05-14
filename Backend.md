@@ -60,7 +60,14 @@ no_tree = false
 ```
 
 ## Host multiple scrapbooks under the backend server
-For example, to host `C:\Users\MyUserName\ScrapBooks` as the root directory of the backend server, with 3 scrapbooks at `C:\Users\MyUserName\ScrapBooks\scrapbook1`, `C:\Users\MyUserName\ScrapBooks\scrapbook2`, and `C:\Users\MyUserName\ScrapBooks\scrapbook3`.
+For example, to host `C:\Users\MyUserName\ScrapBooks` as the root directory of the backend server, with three scrapbooks, using the following directory structure:
+
+```
+C:\Users\MyUserName\ScrapBooks
+C:\Users\MyUserName\ScrapBooks\scrapbook1
+C:\Users\MyUserName\ScrapBooks\scrapbook2
+C:\Users\MyUserName\ScrapBooks\scrapbook3
+```
 
 Enter CLI, change working directory to `C:\Users\MyUserName\ScrapBooks`, and run `wsb config -ba` to generate config files, and edit `C:\Users\MyUserName\ScrapBooks\.wsb\config.ini` with text editor and modify `[book ""]` to the following:
 > Above steps can be simplified to running `wsb --root "C:\Users\MyUserName\ScrapBooks" config -bae`.
