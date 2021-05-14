@@ -161,13 +161,12 @@ Yes. Put related web page files under a folder, install [PyWebScrapBook](https:/
 
     wsb convert file2wsb /path/to/data-folder /path/to/webscrapbook
 
-to import them into a newly generated scrapbook, and then transfer them to another scrapbook using the [above method](#how-to-transfer-data-between-scrapbooks).
+to import them into a newly generated scrapbook. You can then [transfer items from the new scrapbook to another scrapbook](./Backend#transfer-items-between-scrapbooks).
 
 
 ## How do I add web pages captured to the local disk to the scrapbook of PyWebScrapBook backend server?
 
-Copy physical file of these web pages to the configured `data` directory of the scrapbook, start backend server, go to the options page, check `Automatically generate metadata for detected new pages and add them to root TOC`, and run the checker.
+Copy physical files of these web pages to the configured `data` directory of the scrapbook, start backend server, go to the options page, check `Automatically generate metadata for detected new pages and add them to root TOC`, and run the checker.
+> Alternatively, enter the root directory of the scrapbook in the CLI and run `wsb check --resolve-unindexed-files`.
 
-Alternatively, enter the root directory of the scrapbook in the CLI and run `wsb check --resolve-unindexed-files`.
-
-Or import them to a newly generated scrapbook and then [transfer them to another scrapbook](./Backend#transfer-items-between-scrapbooks).
+Or import them to a new scrapbook and then transfer its items to another scrapbook using the [above method](#is-there-a-way-to-import-web-pages-savedcaptured-using-other-tools-into-a-scrapbook).
