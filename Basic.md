@@ -38,3 +38,115 @@ This approach requires setting up a backend server. Captured files will be direc
   >
   > To hide the command prompt of the backend server on Windows, rename `.wsb/serve.py` to `.wsb/serve.pyw`. To shut down the backend server after such configuration, use the task manager.
 * You can optionally generate site index on the backend server (`toolbar button > Options > Run indexer`) for clients without WebScrapBook to view.
+
+
+## Capture web page(s)
+
+* Open a web page, wait until it's completely loaded, and then it can be captured.
+  > NOTE: Some web page loads resources dynamically using scripts. You may need to scroll down the screen or do some operation to ensure wanted images or other content are loaded.
+
+* Click the `toolbar button` (also called `browser action button`), and select `capture tab` from the dropdown list. A capture dialog will prompt and the capture will start. Data will be saved after the capture succeeded using the previously configured way (see above section for details).
+
+* If there's a selection in the web page, `capture tab` will capture only the content in the selected area. Some browsers (such as Firefox) supports selecting multiple ranges via pressing Ctrl, and WebScrapBook will capture all the selected ranges.
+
+* `Capture tab` captures the currently shown content in the screen (and the tab cannot be closed before the capture completes). `Capture tab (source)` captures the original web page HTML content before processed by scripts. `Capture tab (bookmark)` captures the page as a bookmark file (or a bookmark item in the backend server), and you can then click the bookmark to visit the source web page. `Capture as...` allows custom configuration before the capture.
+
+* Use `Edit tab` to start annotating or editing the web page. The edited web page can be captured afterwards.
+
+* Various web page elements can be captured individually via the context menu. For example, right-click on a link to capture the linked web page, right-click on an image or media to capture it, or right-click on a frame to capture the frame page, etc.
+
+* You can customize keyboard shortcuts for various WebScrapBook functions using the built-in browser options.
+
+* You can capture a web page and put in under an item by dragging the `capture tab` (or so) button onto a sidebar item, if the backend server is configured.
+
+## Batch capture
+
+* Hold Ctrl or Shift to select multiple tabs and click `capture tab` to capture them one by one.
+
+* Select links in a web page and capture the linked pages one by one via the `batch capture selected links` from the context menu.
+
+### Capture linked files
+
+To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set allowed file extensions in the `include these file extensions`. WebScrapBook will save those linked files together when capturing the web page.
+
+### Capture linked web pages (in-depth capture)
+
+To captur web pages linked by a web page, go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `include these URLs`. WebScrapBook will save linked web pages that match the rules together when capturing the web page.
+
+> For example, for a web page at `http://example.com/foo`, use the filter `http://example.com/bar` to additionally capture that page (if there's a hyperlink with an identical URL in the captured web page), or use the filter `/^http://example\.com//` to additionally capture linked web pages under that domain.
+
+`Save captured data as` should be set to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also supported, the capture may fail due to insufficient memory if there are too many pages to be captured.
+
+### Re-capture
+
+If the backend server is configured, `capture again` can be invoked from the context manu on an item. This will capture the latest version of the source web page while preserving original item title, created time, source, and comment, etc., and annotations in the original captured web page will be added to the newly captured version (this may fail if there is a significant structural change of the source page, though). A bookmark can be re-captured as a web page in this way. The original captured web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (this backup behavior can be disabled via the options).
+
+A dialog will be prompted before the re-capture for customization. For example:
+* Add `"mode": "tab",` to perform the re-capture by opening a new tab if the source web page is dynamic. 
+* Open the source web page in a new tab and add its tab ID (using something like `"tabId": 123,`; get the tab ID from e.g. the configuration dialog of `capture as`) to capture the current shown content in the tab as the new version web page of the item.
+
+### Merge capture
+
+If the backend server is configured, this can be performed to merge another web page into a previously captured web page item. To do this, perform a re-capture and replace the `recaptureInfo` with `mergeCaptureInfo` in the configuration dialog.
+
+Merge capture requires the original captured web page to include a resources map record (`index.json`), which is by default not saved unless `depth to capture linked pages` is set greater than or equal to 0. Additionally, merge capture only works when the captured data has been saved as folder for the original item.
+
+NOTE: Merge capture determines whether a file is identical simply via the URL in the resource map record. A resource will not be downloaded again if it is determined identical, even if it has actually been changed on the server. It's not recommended to perform a merge capture too long after the original item has been captured, to prevent a potential inconsistency.
+
+### Auto-capture
+
+Check `enable auto-capture` in the options and set an adequate JSON config to get it work. Below are some usage examples:
+
+#### Auto-capture any web page
+
+```JSON
+[{}]
+```
+
+#### Auto-capture any web page under `example.com`
+
+```JSON
+[{"pattern": "/^https?://example\\.com//"}]
+```
+
+#### Auto-capture any web page 10 seconds after loading complete
+
+```JSON
+[{"delay": 10000}]
+```
+
+#### Auto-capture a new version of the web page every 60 seconds
+
+```JSON
+[{"repeat": 60000}]
+```
+
+#### Auto-capture as a bookmark
+
+```JSON
+[{"taskInfo": {"mode": "bookmark"}}]
+```
+
+#### Put auto-captured web page under the `autocaptures` subdiredtory
+
+* `save captured data to` set to `scrapbook folder`. `scrapbook folder` set to `WebScrapBook/data`.
+
+```JSON
+[{"taskInfo": {"options": {"capture.saveFolder": "WebScrapBook/data/autocaptures"}}}]
+```
+
+#### Put the auto-captured web page items under a specific item
+
+* `save captured data to` set to `backend server`.
+
+```JSON
+[{"taskInfo": {"parentId": "20200101020304567"}}]
+```
+
+#### Add an `#autocapture` hashtag in the comment for the auto-captured web page items
+
+* `save captured data to` set to `backend server`.
+
+```JSON
+[{"eachTaskInfo": {"comment": "#autocapture"}}]
+```
