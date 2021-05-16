@@ -33,7 +33,7 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
 ## Limitations
 * WebExtension framework used by WebScrapBook is more restricted than XUL/XPCOM used by ScrapBook X, and some features are not natively supported and requires a corresponding backend server, leading to suboptimal performance, such as organizing the scrapbook(s). (This may be insignificant due to the performance improvement of most modern browsers, though.)
 
-* Features that are technically implementable but not yet done:
+* The following features are theoretically implementable, but there are still lots of technical issues that are not yet resolved, and they will not be implemented in the near future:
   * Interactive in-depth capture
   * Combine wizard
 
