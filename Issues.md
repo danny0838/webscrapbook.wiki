@@ -9,7 +9,7 @@
 * A streamed video (usually presented as a `<video>` with `blob:` protocol) cannot be captured.
 * `save used` for fonts or style images may fail to capture some referenced fonts or style images when the web page indirectly references some fonts or CSS animinations using CSS variables. See [this issue](https://github.com/danny0838/webscrapbook/issues/145) for details.
 * The captured scripts may not work as in the original web site even if scripts are configured to be saved due to a change of the environment.
-* A blob that is reverted after loaded by a script cannot be captured.
+* A blob that is revoked after loaded by a script cannot be captured.
 * A font that is dynamically loaded by a script cannot be captured.
 * Closed shadow DOMs in a web page cannot be captured.
 * Internal stylesheets of another extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
