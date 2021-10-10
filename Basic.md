@@ -79,7 +79,7 @@ To captur web pages linked by a web page, go to `capture - capture links`, set `
 
 ### Re-capture
 
-If the backend server is configured, `capture again` can be invoked from the context manu on an item. This will capture the latest version of the source web page while preserving original item title, created time, source, and comment, etc., and annotations in the original captured web page will be added to the newly captured version (this may fail if there is a significant structural change of the source page, though). A bookmark can be re-captured as a web page in this way. The original captured web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (this backup behavior can be disabled via the options).
+If the backend server is configured, `capture again` can be invoked from the context menu on an item. This will capture the latest version of the source web page while preserving the original item title, created time, source, and comment, etc., and the annotations in the original captured web page will be added to the newly captured version (this may fail if there is a significant structural change of the source page, though). A bookmark can be re-captured as a web page in this way. The original captured web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (this backup behavior can be disabled via the options).
 
 A dialog will be prompted before the re-capture for customization. For example:
 * Add `"mode": "tab",` to perform the re-capture by opening a new tab if the source web page is dynamic. 
