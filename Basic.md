@@ -26,7 +26,7 @@ This approach requires setting up a backend server. Captured files will be direc
   > For example, to host `C:\Users\MyUserName\Downloads\WebScrapBook` as a scrapbook, change working directory to it in the command prompt and run `wsb config -ba` to generate config files. And `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` can be run to start the server (do not close the prompted window unless you want to shutdown the server).
   > 
   > For more advanced configuration of the backend server, see [here](./Backend).
-* Enter WebScrapBook options and set backend server address, user, and password. (Default to `http://localhost:8080/` and blank user and password.)
+* Enter WebScrapBook options and set `Address`, `User`, and `Password` of the `Backend server`. (Defaults to `http://localhost:8080/` and blank user and password if the backend server is not otherwise configured.)
 * Set `Save captured data to:` to `Backend server`.
 * Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, and `HTZ package` or `MAFF package` can be used to save space and reduce file number. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
   > Although `Single HTML` is supported, it takes more space, cannot preserve certain complicated information, and certain advanced features are not supported, and thus is generally not recommended.
