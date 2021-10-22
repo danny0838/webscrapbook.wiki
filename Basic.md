@@ -67,11 +67,11 @@ This approach requires setting up a backend server. Captured files will be direc
 
 ### Capture linked files
 
-To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set allowed file extensions in the `include these file extensions`. WebScrapBook will save those linked files together when capturing the web page.
+To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set allowed file extensions in the `included file extensions for downloading linked files`. WebScrapBook will save those linked files together when capturing the web page.
 
 ### Capture linked web pages (in-depth capture)
 
-To captur web pages linked by a web page, go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `include these URLs`. WebScrapBook will save linked web pages that match the rules together when capturing the web page.
+To captur web pages linked by a web page, go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`. WebScrapBook will save linked web pages that match the rules together when capturing the web page.
 
 > For example, for a web page at `http://example.com/foo`, use the filter `http://example.com/bar` to additionally capture that page (if there's a hyperlink with an identical URL in the captured web page), or use the filter `/^http://example\.com//` to additionally capture linked web pages under that domain.
 
