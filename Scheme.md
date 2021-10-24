@@ -80,6 +80,11 @@ There are something to note, however:
   >             page2.htm
   >             page2_files
   >         ...
+  >
+
+* To prevent a cross-platform compatibililty issue:
+  * Chars not supported on some platforms should not be included in a filename, such as `:`, `"`, `?`, `*`, `\`, `|`, `<`, `>`, and control chars (`0x00`–`0x1F`, `0x7F`).
+  * Files with names different only in cases should not exist in the same directory, such as `myimage.jpg` and `MyImage.JPG`.
 
 ### The `tree` directory
 
