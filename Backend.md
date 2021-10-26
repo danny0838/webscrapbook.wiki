@@ -1,6 +1,6 @@
 # Sidebar and Backend Server
 
-Due to the security restriction of the browser, several advanced features of WebScrapBook requires a running collaborating backend server to work. The backend server can be set up using our [PyWebScrapBook](https://pypi.org/project/webscrapbook/), with basic instruction in the [Intro](./Intro#4-browser-sidebar-approach).
+Due to the security restriction of the browser, several advanced features of WebScrapBook requires a running collaborating backend server to work. The backend server can be set up using our [PyWebScrapBook](https://pypi.org/project/webscrapbook/), with basic instruction in [Basic](./Basic#3-browser-sidebar-approach).
 
 PyWebScrapBook supports many configuration that can be adjusted by editing `config.ini`. You can run `wsb help config` under CLI to see available configs. Below are some useful configurations:
 

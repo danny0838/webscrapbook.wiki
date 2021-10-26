@@ -1,6 +1,6 @@
 # 側欄與後端伺服器
 
-由於瀏覽器的安全限制，網頁剪貼簿的一些進階功能需要搭配後端伺服器才能運作。後端伺服器可用我們製作的 [PyWebScrapBook](https://pypi.org/project/webscrapbook/) 架設，基本設定可參見[簡介](./Intro-(zh_TW)#4-%E7%80%8F%E8%A6%BD%E5%99%A8%E5%81%B4%E6%AC%84%E5%9E%8B)。
+由於瀏覽器的安全限制，網頁剪貼簿的一些進階功能需要搭配後端伺服器才能運作。後端伺服器可用我們製作的 [PyWebScrapBook](https://pypi.org/project/webscrapbook/) 架設，基本設定可參見[基本操作](./Basic-(zh_TW)#3-%E7%80%8F%E8%A6%BD%E5%99%A8%E5%81%B4%E6%AC%84%E5%9E%8B)。
 
 PyWebScrapBook 支援許多設定，大部分可藉由編輯 `config.ini` 調整，可用的設定值可在命令列執行 `wsb help config` 檢視。以下介紹幾種設定方式：
 
