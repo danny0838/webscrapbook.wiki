@@ -63,7 +63,7 @@ This approach requires setting up a backend server. Captured files will be direc
 
 * Hold Ctrl or Shift to select multiple tabs and click `capture tab` to capture them one by one.
 
-* Select links in a web page and capture the linked pages one by one via the `batch capture selected links` from the context menu.
+* Alternatively, select links in a web page and invoke a batch capture through the `batch capture selected links` from the toolbar button or context menu.
 
 ### Capture linked files
 
@@ -71,7 +71,7 @@ To capture images, audio, or other resource files attached using links in a web 
 
 ### Capture linked web pages (in-depth capture)
 
-To captur web pages linked by a web page, go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`. WebScrapBook will save linked web pages that match the rules together when capturing the web page.
+Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook save linked web pages that match the rules together when capturing a web page, and rebuild the interlinks.
 
 > For example, for a web page at `http://example.com/foo`, use the filter `http://example.com/bar` to additionally capture that page (if there's a hyperlink with an identical URL in the captured web page), or use the filter `/^http://example\.com//` to additionally capture linked web pages under that domain.
 
@@ -79,19 +79,17 @@ To captur web pages linked by a web page, go to `capture - capture links`, set `
 
 ### Re-capture
 
-If the backend server is configured, `capture again` can be invoked from the context menu on an item. This will capture the latest version of the source web page while preserving the original item title, created time, source, and comment, etc., and the annotations in the original captured web page will be added to the newly captured version (this may fail if there is a significant structural change of the source page, though). A bookmark can be re-captured as a web page in this way. The original captured web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (this backup behavior can be disabled via the options).
+If the backend server is configured, a re-capture can be invoked from the context menu of a web page or bookmark item. Alternatively, in the `capture tab as...` dialog, set `capture type` to `re-capture` and select a suitable `target item`.
 
-A dialog will be prompted before the re-capture for customization. For example:
-* Add `"mode": "tab",` to perform the re-capture by opening a new tab if the source web page is dynamic. 
-* Open the source web page in a new tab and add its tab ID (using something like `"tabId": 123,`; get the tab ID from e.g. the configuration dialog of `capture as`) to capture the current shown content in the tab as the new version web page of the item.
+A re-capture replaces the content of the original item, updates its item type, index, modified time, source URL, favicon, title, and comment, and attempts to copy annotations from the original web page (this may fail if both versions are significantly different, though). The original web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (the backup can be disabled through the `backup when capturing again` option).
 
-### Merge capture
+### Merge-capture
 
-If the backend server is configured, this can be performed to merge another web page into a previously captured web page item. To do this, perform a re-capture and replace the `recaptureInfo` with `mergeCaptureInfo` in the configuration dialog.
+If the backend server is configured, this can be performed to merge another web page into a previously captured web page item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
 
-Merge capture requires the original captured web page to include a resources map record (`index.json`), which is by default not saved unless `depth to capture linked pages` is set greater than or equal to 0. Additionally, merge capture only works when the captured data has been saved as folder for the original item.
+A merge-capture requires a resources map record (`index.json`) for the original captured web page, which is by default not saved unless `depth to capture linked pages` has been set to 0 or more. Additionally, a merge-capture only works when the captured data has been saved as folder for the original item.
 
-NOTE: Merge capture determines whether a file is identical simply via the URL in the resource map record. A resource will not be downloaded again if it is determined identical, even if it has actually been changed on the server. It's not recommended to perform a merge capture too long after the original item has been captured, to prevent a potential inconsistency.
+NOTE: A merge-capture determines whether a file is identical simply via the URL in the resource map record. A resource will not be downloaded again if it is determined identical, even if it has actually been changed on the server. It's not recommended to perform a merge-capture too long after the original item has been captured, to prevent a potential inconsistency.
 
 ### Auto-capture
 
