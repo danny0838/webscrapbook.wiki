@@ -67,13 +67,15 @@ This approach requires setting up a backend server. Captured files will be direc
 
 ### Capture linked files
 
-To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set allowed file extensions in the `included file extensions for downloading linked files`. WebScrapBook will save those linked files together when capturing the web page.
+To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set appropriate conditions in the `included file types for downloading linked files`. WebScrapBook will save those linked files together when capturing the web page.
 
 ### Capture linked web pages (in-depth capture)
 
 Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook save linked web pages that match the rules together when capturing a web page, and rebuild the interlinks.
 
-> For example, for a web page at `http://example.com/foo`, use the filter `http://example.com/bar` to additionally capture that page (if there's a hyperlink with an identical URL in the captured web page), or use the filter `/^http://example\.com//` to additionally capture linked web pages under that domain.
+> For example, for a web page at `http://example.com/foo` has a hyperlink targeting `http://example.com/bar`, use the filter `http://example.com/bar` to additionally capture that page, or use the filter `/^http://example\.com//` to additionally capture the linked web pages under the same domain.
+
+> Tip: To include certain links in the page for an in-depth capture, you can select these links in the page, invoke `batch capture selected links`, and copy the URLs from the dialog to the `included URLs for capturing linked pages`.
 
 `Save captured data as` should be set to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also supported, the capture may fail due to insufficient memory if there are too many pages to be captured.
 
@@ -87,9 +89,11 @@ A re-capture replaces the content of the original item, updates its item type, i
 
 If the backend server is configured, this can be performed to merge another web page into a previously captured web page item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
 
-A merge-capture requires a resources map record (`index.json`) for the original captured web page, which is by default not saved unless `depth to capture linked pages` has been set to 0 or more. Additionally, a merge-capture only works when the captured data has been saved as folder for the original item.
+A merge-capture requires a resources map (`index.json`) for the original captured web page, which is generated only when `depth to capture linked pages` has been set to 0 or more. Additionally, a merge-capture only works when the captured data has been saved as folder for the original item.
 
-NOTE: A merge-capture determines whether a file is identical simply via the URL in the resource map record. A resource will not be downloaded again if it is determined identical, even if it has actually been changed on the server. It's not recommended to perform a merge-capture too long after the original item has been captured, to prevent a potential inconsistency.
+A merge-capture determines whether a resource page or file is identical via the resources map. A resource page or file will not be downloaded again if it has been determined as identical, even if it has actually been changed on the server. It's generally not recommended to perform a merge-capture too long after the original item has been captured, to prevent a potential inconsistency of the common unsed resources and an inaccuracy to represent the original looking of those pages.
+
+To re-capture paartial pages, delete the entry of the page from the resources map and perform a merge capture for the page.
 
 ### Auto-capture
 
