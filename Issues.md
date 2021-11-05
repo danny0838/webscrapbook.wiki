@@ -33,6 +33,3 @@
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
 * Geolocation cannot be obtained in the sidebar. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144) for details. (Open a window using the `manage` command to workaround)
 * The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
-
-## Firefox for Android
-* The extension framework has changed largely since version 79 onwards. [More complicated steps](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/) are required to install this extension, and some features can't work corretly. (Consider using an older version for now)

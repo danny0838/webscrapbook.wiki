@@ -15,4 +15,32 @@
 * HTZ 或 MAFF 封存檔案可用內建的封存網頁檢視器檢視，安裝 PyWebScrapBook 或其他輔助工具開啟，或解壓縮後開啟入口頁面檢視。
 
 ## 安裝
-* 本套件支援 Chromium 系列瀏覽器（[Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai)、[Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc)、Opera、Vivaldi 等），以及 [Firefox 桌面版及 Android 版](https://addons.mozilla.org/firefox/addon/webscrapbook)。至相應瀏覽器商店下載安裝本套件即可使用。
+本套件支援 Chromium 系瀏覽器（[Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai)、[Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc)、Opera、Vivaldi、Brave 等），以及 Firefox 系瀏覽器（[Firefox 桌面版及 Android 版](https://addons.mozilla.org/firefox/addon/webscrapbook)、Tor 瀏覽器等）。至相應的瀏覽器商店下載安裝本套件即可使用。
+
+手機上已知支援安裝本套件的瀏覽器：
+* Android：Firefox for Android、Kiwi Browser
+* iOS：無
+
+> **Firefox for Android**: 79 以後的版本大幅更動了瀏覽器架構，需要[較複雜的方式](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/)才能安裝本套件，且部分功能無法運作。目前可考慮下載舊版（如 68 版）使用。
+
+### 從原始碼安裝
+對於支援的瀏覽器，可以從原始碼安裝本套件。
+
+#### 從原始碼產生安裝檔
+1. 從本版本庫下載最新版本的原始碼打包，並解壓縮。
+2. 進入解壓縮的主目錄，執行 `build/pack.cmd` (Windows) 或 `build/pack.sh` (POSIX/Linux)。
+3. 執行後會產生安裝檔 `dist/WebScrapBook.zip`（用於 Chromium）和 `dist/WebScrapBook.xpi`（用於 Firefox），可用於安裝。
+
+#### 在 Chromium 系瀏覽器安裝
+1. 確認瀏覽器支援從安裝包安裝
+   * 已知有支援：Chrome、Edge、Brave、Kiwi
+2. 進入擴充功能管理頁面。
+3. 勾選 `開發人員模式`。
+4. 在擴充功能管理頁面載入前面章節產生的 `.zip` 安裝檔（用 `載入封裝檔` 之類的按鈕，或拖放安裝檔至管理頁面）。
+
+#### 在 Firefox 系瀏覽器安裝
+1. 確認瀏覽器支援安裝未簽署的附加元件。（詳參[此文件](https://wiki.mozilla.org/Add-ons/Extension_Signing)。）
+   * 已知不支援的：Firefox Release、Firefox Beta
+   * 已知支援的：Firefox ESR、Firefox Nightly、Firefox Developer Edition、Waterfox、Tor Browser
+2. 將瀏覽器設定值 `xpinstall.signatures.required` 設為 `false`。（可在網址欄輸入 `about:config` 進入設定值管理頁面。）
+3. 載入前面章節產生的 `.xpi` 安裝檔（用附加元件管理頁面的 `從檔案安裝附加元件` 指令，或從主選單的 `檔案 > 開啟檔案` 開啟安裝檔，或把檔案拖放到分頁列表）。

@@ -33,6 +33,3 @@
 * 選取影子物件中的元素時，擷取選取範圍會擴大至最外層的影子宿主元素。
 * 無法在側欄取得地理位置。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144)。（可用 `整理` 開啟新視窗操作）
 * 搜尋頁面的剪貼簿切換欄位在 Windows 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
-
-## Firefox for Android
-* 79 以後的版本大幅更動了瀏覽器架構，需要[較複雜的方式](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/)才能安裝本套件，且部分功能無法運作。（可考慮下載舊版使用）
