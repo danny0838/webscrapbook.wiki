@@ -4,96 +4,127 @@
 WebScrapBook provides various options and there are lots of ways using it. Below are three principal approaches to use it:
 
 ### 1. Independent files approach
-This mimics the native browser saving functionality and saves each captured page as an independent file. You can then find and view them from the file manager. You can specify the save path for each captured page if the browser is configured to ask saving path for each downloaded file.
+This mimics the native browser saving functionality and saves each captured page as an independent file. They can then be found and viewed from the file manager. The save path for each captured page can be specified if the browser is configured to ask the saving path for each downloaded file.
 
 * Set `Save captured data to:` to `File`.
+
 * Set `Save captured data as:` to the desired saving format. `Single HTML` is generally most convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
+
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`.
 
 ### 2. Directory approach
-This approach is to store every web page under the specified directory. You can then find and view them from the file manager like the previous one. This approach supports saving captured page as a folder, and can be configured to generate sub directories.
+This approach is to store every web page under the specified directory. They can then be found and viewed from the file manager like the previous approach. This approach supports saving captured page as a folder, and can be configured to generate sub directories.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
+
 * Set `Save captured data as:` to the desired saving format. `Folder` supports the most features and `Single HTML` is more convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
+
 * Optionally set `Scrapbook folder:` to put the captured pages under another directory under `<default download folder>`.
+
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`, or `%create-Y%/%create-m%/%title%` if organizing files by time is desired.
 
 ### 3. Browser sidebar approach
 This approach requires setting up a backend server. Captured files will be directly saved to the backend server for a browser with WebScrapBook extension to access via the sidebar (`toolbar button > Open scrapbook`).
 
 * Install [Python](https://www.python.org/) and [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
+
 * Follow the [instruction](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook) to set up the backend server.
-  > For example, to host `C:\Users\MyUserName\Downloads\WebScrapBook` as a scrapbook, change working directory to it in the command prompt and run `wsb config -ba` to generate config files. And `C:\Users\MyUserName\Downloads\WebScrapBook\.wsb\serve.py` can be run to start the server (do not close the prompted window unless you want to shutdown the server).
-  > 
+
+  > For example, to host `C:\Users\MyUserName\WebScrapBook` as a scrapbook, change working directory to it in the command prompt and run `wsb config -ba` to generate config files. And `C:\Users\MyUserName\WebScrapBook\.wsb\serve.py` can be run to start the server (do not close the prompted window unless it's intended to shutdown the server).
+
   > For more advanced configuration of the backend server, see [here](./Backend).
+
 * Enter WebScrapBook options and set `Address`, `User`, and `Password` of the `Backend server`. (Defaults to `http://localhost:8080/` and blank user and password if the backend server is not otherwise configured.)
+
 * Set `Save captured data to:` to `Backend server`.
+
 * Set `Save captured data as:` to the desired saving format. `Folder` is generally most recommended, and `HTZ package` or `MAFF package` can be used to save space and reduce file number. This only affects newly captured web pages, exist files are not affected, and data with different saving format may coexist without problem.
+
   > Although `Single HTML` is supported, it takes more space, cannot preserve certain complicated information, and certain advanced features are not supported, and thus is generally not recommended.
-  >
+
   > PyWebScrapBook provides a `wsb convert` utility that can convert the file format on demand.
+
 * Optionally set `Filename to save:` to a desired value, though default `%ID%` is most recommended to prevent a potential compatibility issue.
+
 * Start the backend server before usage, and then capture a web page or access captured data via the sidebar.
+
   > To start the backend server automatically when the devise is booted or when the user logs in, add the starting file `.wsb/serve.py` to system service or something like the startup folder on Windows.
-  >
-  > To hide the command prompt of the backend server on Windows, rename `.wsb/serve.py` to `.wsb/serve.pyw`. To shut down the backend server after such configuration, use the task manager.
-* You can optionally generate site index on the backend server (`toolbar button > Options > Run indexer`) for clients without WebScrapBook to view.
+
+  > To hide the command prompt of the backend server on Windows, rename `.wsb/serve.py` to `.wsb/serve.pyw`. To shut down a backend server with hidden command prompt, use the task manager.
+
+* Optionally generate a site index on the backend server (`toolbar button > Options > Run indexer`) for clients without WebScrapBook to browse the captured pages.
 
 
 ## Capture web page(s)
 
 * Open a web page, wait until it's completely loaded, and then it can be captured.
-  > NOTE: Some web page loads resources dynamically using scripts. You may need to scroll down the screen or do some operation to ensure wanted images or other content are loaded.
+
+  > NOTE: Some web page loads resources dynamically using scripts. It may be required to scroll down the screen or do some operation to ensure that wanted images and other content are loaded.
 
 * Click the `toolbar button` (also called `browser action button`), and select `capture tab` from the dropdown list. A capture dialog will prompt and the capture will start. Data will be saved after the capture succeeded using the previously configured way (see above section for details).
 
 * If there's a selection in the web page, `capture tab` will capture only the content in the selected area. Some browsers (such as Firefox) supports selecting multiple ranges via pressing Ctrl, and WebScrapBook will capture all the selected ranges.
 
-* `Capture tab` captures the currently shown content in the screen (and the tab cannot be closed before the capture completes). `Capture tab (source)` captures the original web page HTML content before processed by scripts. `Capture tab (bookmark)` captures the page as a bookmark file (or a bookmark item in the backend server), and you can then click the bookmark to visit the source web page. `Capture as...` allows custom configuration before the capture.
+* `Capture tab` captures the currently shown content in the screen (and the tab cannot be closed before the capture completes). `Capture tab (source)` captures the original web page HTML content before processed by scripts. `Capture tab (bookmark)` captures the page as a bookmark file (or a bookmark item in a scrapbook), which can then be opened to visit the source web page. `Capture as...` prompts a dialog for customization before a capture.
 
 * Use `Edit tab` to start annotating or editing the web page. The edited web page can be captured afterwards.
 
-* Various web page elements can be captured individually via the context menu. For example, right-click on a link to capture the linked web page, right-click on an image or media to capture it, or right-click on a frame to capture the frame page, etc.
+* Various web page elements can be captured individually through the context menu. For example, right-click on a link to capture the linked web page, right-click on an image or media to capture it, right-click on a frame to capture the frame page, right-click in a page or a frame page with something selected to capture only the selected range, etc.
 
-* You can customize keyboard shortcuts for various WebScrapBook functions using the built-in browser options.
+* The keyboard shortcut for various WebScrapBook functions can be customized using the built-in browser shortcuts manager.
 
-* You can capture a web page and put in under an item by dragging the `capture tab` (or so) button onto a sidebar item, if the backend server is configured.
+* When the backend server is configured, a capture can be invoked through dragging the `capture tab` (or alike) command button and dropping it onto a desired position in the sidebar to position the capture easily.
 
-## Batch capture
+  <a href="./images/doc/capture-tabs-dnd.png"><img src="./images/doc/capture-tabs-dnd.png" alt="Capture tabs through dragging and dropping" width="500"></a>
 
-* Hold Ctrl or Shift to select multiple tabs and click `capture tab` to capture them one by one.
+  > Hint: During the drag-and-drop, hold `Shift` to toggle capture as source or tab, hold `Alt` to capture as bookmark, or hold `Ctrl` to prompt for customization.
 
-* Alternatively, select links in a web page and invoke a batch capture through the `batch capture selected links` from the toolbar button or context menu.
+* Similarly, a capture (source) can be invoked through a drag-and-drop of the icon of the address bar.
+
+  <a href="./images/doc/capture-address-dnd.png"><img src="./images/doc/capture-address-dnd.png" alt="Capture page source through dragging and dropping" width="500"></a>
+
+* Similarly, a capture can be invoked through a drag-and-drop of a link, an image, or else, in a page.
+
+### Batch capture
+A batch capture can be invoked to capture multiple web pages on by one through the following ways:
+
+* Hold Ctrl or Shift to select multiple tabs and invoke a batch capture through the `capture tab` (or alike) from the toolbar button.
+
+* Invoke a batch capture through the `batch capture all tabs` from the toolbar button. All tabs will be pre-filled in the prompted dialog for later manipulation.
+
+* Invoke a batch capture through the `batch capture selected links` from the toolbar button or context menu. All links or all selected links in the page will be pre-filled in the prompted dialog for later manipulation.
 
 ### Capture linked files
 
-To capture images, audio, or other resource files attached using links in a web page, go to `capture - capture links`, set `download linked files` to `match URL file extension` (or `match HTTP header and file extension`), and set appropriate conditions in the `included file types for downloading linked files`. WebScrapBook will save those linked files together when capturing the web page.
+To capture images, audio, or other resource files attached using links in a web page, go to the `capture - capture links` options, set `download linked files` to `match URL file extension` or `match HTTP header and file extension`, and set appropriate conditions in the `included file types for downloading linked files`. WebScrapBook will save those linked files together when capturing the web page.
 
 ### Capture linked web pages (in-depth capture)
 
-Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook save linked web pages that match the rules together when capturing a web page, and rebuild the interlinks.
+Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook capture linked web pages that match the rules together when capturing a web page, and rebuild the interlinkings and generate a resource map. An in-depth captured item will be marked as a "site" type.
 
 > For example, for a web page at `http://example.com/foo` has a hyperlink targeting `http://example.com/bar`, use the filter `http://example.com/bar` to additionally capture that page, or use the filter `/^http://example\.com//` to additionally capture the linked web pages under the same domain.
 
-> Tip: To include certain links in the page for an in-depth capture, you can select these links in the page, invoke `batch capture selected links`, and copy the URLs from the dialog to the `included URLs for capturing linked pages`.
+> Hint: As a quick way to include certain links in a page for an in-depth capture, select these links in the page and invoke `batch capture selected links`, and copy the URLs from the prompted dialog to the `included URLs for capturing linked pages`.
 
-`Save captured data as` should be set to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also supported, the capture may fail due to insufficient memory if there are too many pages to be captured.
+> Hint: `depth to capture linked pages` can also be set to `0` to generate a resource map while capturing only the current page. A "merge-capture" mentioned later can be performed to add other web pages to the item.
+
+NOTE: It's recommended to set `Save captured data as` to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also permitted, it may cause a capture failure due to memory exhaust or a poor performance when annotating a page in a large archive file if there are too many pages are captured.
 
 ### Re-capture
 
-If the backend server is configured, a re-capture can be invoked from the context menu of a web page or bookmark item. Alternatively, in the `capture tab as...` dialog, set `capture type` to `re-capture` and select a suitable `target item`.
+If the backend server is configured, a re-capture can be invoked from the context menu of a web page, site, bookmark, etc., item. Alternatively, in the `capture tab as...` dialog, set `capture type` to `re-capture` and select a suitable `target item`.
 
-A re-capture replaces the content of the original item, updates its item type, index, modified time, source URL, favicon, title, and comment, and attempts to copy annotations from the original web page (this may fail if both versions are significantly different, though). The original web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (the backup can be disabled through the `backup when capturing again` option).
+A re-capture replaces the content of the original item, updates its item type, index, modified time, source URL, favicon, title, and comment, and attempts to copy annotations from the original web page (this may fail if both versions are significantly different, though). The original web page will be moved to the backup directory (which is by default at `.wsb/backup/`) after the re-capture succeeded (the automatic backup can be disabled through the `backup when capturing again` option).
 
 ### Merge-capture
 
-If the backend server is configured, this can be performed to merge another web page into a previously captured web page item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
+If the backend server is configured, this can be performed to capture a web page and merge into a previously captured item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
 
-A merge-capture requires a resources map (`index.json`) for the original captured web page, which is generated only when `depth to capture linked pages` has been set to 0 or more. Additionally, a merge-capture only works when the captured data has been saved as folder for the original item.
+The target item for a merge-capture requires a resources map (`index.json`), which is generated only for a site, i.e. when `depth to capture linked pages` has been set to 0 or more. Additionally, its captured data should have been saved as folder.
 
 A merge-capture determines whether a resource page or file is identical via the resources map. A resource page or file will not be downloaded again if it has been determined as identical, even if it has actually been changed on the server. It's generally not recommended to perform a merge-capture too long after the original item has been captured, to prevent a potential inconsistency of the common unsed resources and an inaccuracy to represent the original looking of those pages.
 
-To re-capture paartial pages, delete the entry of the page from the resources map and perform a merge capture for the page.
+To re-capture a component page, edit the resources map file, delete its entry from the map, and perform a merge capture for the page.
 
 ### Auto-capture
 
@@ -129,7 +160,7 @@ Check `enable auto-capture` in the options and set an adequate JSON config to ge
 [{"taskInfo": {"mode": "bookmark"}}]
 ```
 
-#### Put auto-captured web page under the `autocaptures` subdiredtory
+#### Put the auto-captured web page under the `autocaptures` subdiredtory
 
 * `save captured data to` set to `scrapbook folder`. `scrapbook folder` set to `WebScrapBook/data`.
 
@@ -145,7 +176,7 @@ Check `enable auto-capture` in the options and set an adequate JSON config to ge
 [{"taskInfo": {"parentId": "20200101020304567"}}]
 ```
 
-#### Add an `#autocapture` hashtag in the comment for the auto-captured web page items
+#### Add an `#autocapture` hashtag in the comment for the auto-captured web page item
 
 * `save captured data to` set to `backend server`.
 
