@@ -57,15 +57,15 @@ This approach requires setting up a backend server. Captured files will be direc
 
 ## Capture web page(s)
 
-* Open a web page, wait until it's completely loaded, and then it can be captured.
+* Open a web page and wait until it's completely loaded and ready for a capture.
 
-  > NOTE: Some web page loads resources dynamically using scripts. It may be required to scroll down the screen or do some operation to ensure that wanted images and other content are loaded.
+  > NOTE: A web page may load resources dynamically using scripts, and thus it may be required to wait for a while, to scroll down the screen, or to perform some operations to ensure that wanted contents and resources are loaded.
 
 * Click the `toolbar button` (also called `browser action button`), and select `capture tab` from the dropdown list. A capture dialog will prompt and the capture will start. Data will be saved after the capture succeeded using the previously configured way (see above section for details).
 
-* If there's a selection in the web page, `capture tab` will capture only the content in the selected area. Some browsers (such as Firefox) supports selecting multiple ranges via pressing Ctrl, and WebScrapBook will capture all the selected ranges.
+* If there's a selection in the web page, `capture tab` will capture only the selected range. Some browsers (such as Firefox) supports selecting multiple ranges via pressing Ctrl, and all of them will be captured.
 
-* `Capture tab` captures the currently shown content in the screen (and the tab cannot be closed before the capture completes). `Capture tab (source)` captures the original web page HTML content before processed by scripts. `Capture tab (bookmark)` captures the page as a bookmark file (or a bookmark item in a scrapbook), which can then be opened to visit the source web page. `Capture as...` prompts a dialog for customization before a capture.
+* `Capture tab` captures the currently shown content on the screen (and the tab cannot be closed before the capture completes). `Capture tab (source)` captures the original web page HTML content before processed by scripts. `Capture tab (bookmark)` captures the page as a bookmark file (or a bookmark item in a scrapbook), which can then be opened to visit the source web page. `Capture as...` prompts a dialog for customization before a capture.
 
 * Use `Edit tab` to start annotating or editing the web page. The edited web page can be captured afterwards.
 
@@ -73,17 +73,17 @@ This approach requires setting up a backend server. Captured files will be direc
 
 * The keyboard shortcut for various WebScrapBook functions can be customized using the built-in browser shortcuts manager.
 
-* When the backend server is configured, a capture can be invoked through dragging the `capture tab` (or alike) command button and dropping it onto a desired position in the sidebar to position the capture easily.
+* With backend server configured, a capture with positioning can be invoked through dragging the `capture tab` (or alike) command button onto a desired position in the sidebar.
 
   <a href="./images/doc/capture-tabs-dnd.png"><img src="./images/doc/capture-tabs-dnd.png" alt="Capture tabs through dragging and dropping" width="500"></a>
 
-  > Hint: During the drag-and-drop, hold `Shift` to toggle capture as source or tab, hold `Alt` to capture as bookmark, or hold `Ctrl` to prompt for customization.
-
-* Similarly, a capture (source) can be invoked through a drag-and-drop of the icon of the address bar.
+* Similarly, a capture (source) with positioning can be invoked through a dragging the address bar icon.
 
   <a href="./images/doc/capture-address-dnd.png"><img src="./images/doc/capture-address-dnd.png" alt="Capture page source through dragging and dropping" width="500"></a>
 
-* Similarly, a capture can be invoked through a drag-and-drop of a link, an image, or else, in a page.
+* Similarly, a capture with positioning can be invoked through dragging a link, image, etc., in a page.
+
+* When clicking or dragging a toolbar button command like `capture tab`, hold `Shift` to toggle between capturing tab or source, hold `Alt` to capture as bookmark, or hold `Ctrl` to open a dialog for customization.
 
 ### Batch capture
 A batch capture can be invoked to capture multiple web pages on by one through the following ways:
