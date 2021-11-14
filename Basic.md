@@ -4,7 +4,7 @@
 WebScrapBook provides various options and there are lots of ways using it. Below are three principal approaches to use it:
 
 ### 1. Independent files approach
-This mimics the native browser saving functionality and saves each captured page as an independent file. They can then be found and viewed from the file manager. The save path for each captured page can be specified if the browser is configured to ask the saving path for each downloaded file.
+This mimics the native browser saving functionality and saves each captured page as an independent file, which can then be found and viewed from the file manager. The save path for each captured page can be specified if the browser is configured to ask the saving path for each downloaded file.
 
 * Set `Save captured data to:` to `File`.
 
@@ -13,7 +13,7 @@ This mimics the native browser saving functionality and saves each captured page
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`.
 
 ### 2. Directory approach
-This approach is to store every web page under the specified directory. They can then be found and viewed from the file manager like the previous approach. This approach supports saving captured page as a folder, and can be configured to generate sub directories.
+This approach is to store every web page under the specified directory, and can then be found and viewed from the file manager. This approach supports saving the captured page as a folder, and can be configured to generate sub-directories. However, due to the security restriction of the browser, only a sub-directory of `<default download folder>` can be specified as the target.
 
 * Set `Save captured data to:` to `Scrapbook folder`.
 
@@ -24,7 +24,7 @@ This approach is to store every web page under the specified directory. They can
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`, or `%create-Y%/%create-m%/%title%` if organizing files by time is desired.
 
 ### 3. Browser sidebar approach
-This approach requires setting up a backend server. Captured files will be directly saved to the backend server for a browser with WebScrapBook extension to access via the sidebar (`toolbar button > Open scrapbook`).
+This approach requires setting up a backend server. Captured files will be directly saved to the backend server and can be accessed through the sidebar (`toolbar button > Open scrapbook`) for a browser with WebScrapBook extension installed.
 
 * Install [Python](https://www.python.org/) and [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
 
@@ -103,8 +103,6 @@ To capture images, audio, or other resource files attached using links in a web 
 Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook capture linked web pages that match the rules together when capturing a web page, and rebuild the interlinkings and generate a resource map. An in-depth captured item will be marked as a "site" type.
 
 > For example, for a web page at `http://example.com/foo` has a hyperlink targeting `http://example.com/bar`, use the filter `http://example.com/bar` to additionally capture that page, or use the filter `/^http://example\.com//` to additionally capture the linked web pages under the same domain.
-
-> Hint: As a quick way to include certain links in a page for an in-depth capture, select these links in the page and invoke `batch capture selected links`, and copy the URLs from the prompted dialog to the `included URLs for capturing linked pages`.
 
 > Hint: `depth to capture linked pages` can also be set to `0` to generate a resource map while capturing only the current page. A "merge-capture" mentioned later can be performed to add other web pages to the item.
 
