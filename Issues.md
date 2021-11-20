@@ -2,7 +2,7 @@
 
 ## All browsers
 * Due to a security restriction, a page in the extension store and several related sites of the browser cannot be captured. (Consider capturing with another browser)
-* Current content of an embedded page via `<object>` element cannot be captured (automatically fallback to capture source).
+* Current content of an embedded page via `<object>` or `<embed>` element cannot be captured (automatically fallback to capture source).
 * Current content of a frame page using `data:` protocol cannot be captured (automatically fallback to capture source). See related issue reports for [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) and [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831).
 * Due to a [security restriction](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image), a canvas drawn based on cross-site data cannot be captured.
 * The image representation of a canvas drawn using certain advanced techniques may not be captured after a clearance of the buffer.

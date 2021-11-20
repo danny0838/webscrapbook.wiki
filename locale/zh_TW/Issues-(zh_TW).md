@@ -2,7 +2,7 @@
 
 ## 所有瀏覽器
 * 基於安全限制，無法擷取擴充套件商店及部分相關網站中的頁面。（可考慮換不同瀏覽器擷取）
-* 無法擷取以 `<object>` 元素嵌入的網頁的目前內容（會自動退行為擷取原貌）。
+* 無法擷取以 `<object>` 或 `<embed>` 元素嵌入網頁的目前內容（會自動退行為擷取原貌）。
 * 無法擷取 `data:` 協定的框架頁的目前內容（會自動退行為擷取原貌）。詳見 [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) 及 [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) 的相關問題回報。
 * 基於[安全限制](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image)，無法擷取基於跨網站資料繪製的畫布（canvas）內容。
 * 一些以較複雜技術繪製的畫布在緩衝區清除後可能無法正確擷取其影像內容。
