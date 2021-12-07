@@ -17,7 +17,7 @@
 ## Installation
 WebScrapBook is available for Chromium-based browsers ([Google Chrome](https://chrome.google.com/webstore/detail/web-scrapbook/oegnpmiddfljlloiklpkeelagaeejfai), [Edge](https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc), Opera, Vivaldi, Brave, etc.), and Firefox-based browsers ([Firefox for Desktop or Android](https://addons.mozilla.org/firefox/addon/webscrapbook), Tor Browser, etc.). Just go to the app store of the corresponding browser and install this extension.
 
-Known mobile browser that supports installation of the extension:
+Known mobile browsers that support installation of the extension:
 * Android: Firefox for Android, Kiwi Browser
 * iOS: none
 
