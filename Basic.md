@@ -19,6 +19,8 @@ This approach is to store every web page under the specified directory, and can 
 
 * Set `Save captured data as:` to the desired saving format. `Folder` supports the most features and `Single HTML` is more convenient. [Additional configuration](./View#open-directly-with-the-browser) is required to open archive files directly from the file manager if set to `HTZ package` or `MAFF package`.
 
+  > For Google Chrome or some Chromium-based browsers with this options set to `Folder`, it's recommended to uncheck the `Ask where to save each file before downloading` browser option (located at `chrome://settings/downloads`), or every file to be saved will trigger a prompt. (see [Known issues](https://github.com/danny0838/webscrapbook/wiki/Issues#chromium-based-browsers) for details)
+
 * Optionally set `Scrapbook folder:` to put the captured pages under another directory under `<default download folder>`.
 
 * Optionally set `Filename to save:` to a desired default filename for the captured page, such as `%title%`, or `%create-Y%/%create-m%/%title%` if organizing files by time is desired.

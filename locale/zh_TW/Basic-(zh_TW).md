@@ -19,6 +19,8 @@
 
 * 把 `儲存擷取資料為:` 設定為想要的存檔類型。一般選 `資料夾` 功能最完整，`單一 HTML 檔案` 較方便；若設定為 `HTZ 封存檔` 或 `MAFF 封存檔`，需要[做一些設定](./View-(zh_TW)#%E7%9B%B4%E6%8E%A5%E4%BB%A5%E7%80%8F%E8%A6%BD%E5%99%A8%E9%96%8B%E5%95%9F)以便從檔案管理器直接開啟封存檔。
 
+  > Google Chrome 或一些 Chromium 系瀏覽器選擇 `資料夾` 時，宜取消勾選 `下載每個檔案前先詢問儲存位置` 瀏覽器設定（位於 `chrome://settings/downloads`），否則每個待儲存檔案都會跳出確認視窗。（詳見 [已知問題](https://github.com/danny0838/webscrapbook/wiki/Issues-(zh_TW)#chromium-%E7%B3%BB%E7%80%8F%E8%A6%BD%E5%99%A8)）
+
 * 可調整 `剪貼簿資料夾:` 把下載的網頁放到 `<預設下載資料夾>` 下的其他子目錄。
 
 * 可調整 `儲存檔名:` 設定擷取檔案的預設檔名，一般常用 `%title%`；若想用擷取時間分組，也可以設定成像 `%create-Y%/%create-m%/%title%`。
