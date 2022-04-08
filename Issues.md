@@ -20,7 +20,7 @@
 
 ## Chromium-based browsers
 * When capturing as single HTML, links or redirections to a resource file (which can exist when capturing a file or capturing linked files) will be blocked by the browser due to security restriction. (Can be workaround via opening in a new tab or manually pasting the link in the address bar)
-* Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix. Some derived browsers like Microsoft Edge has dealt with it, however.
+* Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix.
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * Capture selection does not work when an element in a shadow DOM is selected.
 * An archive page in a frame cannot be viewed by the archive page viewer. See [this issue](https://bugs.chromium.org/p/chromium/issues/detail?id=761341) for details.
