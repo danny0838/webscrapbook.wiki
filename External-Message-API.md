@@ -25,7 +25,7 @@ The `args` should be a array of object which hold a integer `tabId` property.
 
 [tab id]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab#id
 
-Then, webscrapbook will open a capture window,
+While capturing, webscrapbook will open a capture window,
 and capture every tab specified in args in sequence in that capture window.
 
 ### Example
