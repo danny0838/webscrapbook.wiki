@@ -1,22 +1,21 @@
 # External Message API
-Webscrapbook allow other addons to trigger
+Webscrapbook allow other extensions to trigger
 capturing with [send message].
 Two type of messages are allowed:
 `{cmd: "invokeCapture"}` and `{cmd: "invokeCaptureEx"}`
 (defined in [onMessageExternal event]).
 Both of them require arguments in `args` property.
 To send message to webscrapbook,
-an addon should call `browser.runtime.sendMessage`
-with the webscrapbook's **addon id** as the first argument.
+an extension should call `browser.runtime.sendMessage`
+with webscrapbook's **extension id** as the first argument.
 
 [send message]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage
 
 [onMessageExternal event]: https://github.com/danny0838/webscrapbook/blob/f261d5bdc68996d5250f01f8a5c1cd4c4b0aeec4/src/core/background.js#L965-L982
 
-
 ## Extension Id
 Extension id can be found in `about:debugging#/runtime/this-firefox` (firefox) or `chrome://extensions` in developer mode (chromium).
-Firefox allow author to specify addon's id in its [manifest],
+Firefox allow author to specify extension id in its [manifest],
 so webscrapbook's id should always be `webscrapbook@danny0838.addons.mozilla.org` 
 (defined in [webscrapbook's manifest]).
 Chromium will always generate a random id while installation.
@@ -24,7 +23,7 @@ Chromium will always generate a random id while installation.
 [manifest]: https://developer.mozilla.org/zh-TW/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings 
 [webscrapbook's manifest]: https://github.com/danny0838/webscrapbook/blob/master/src/manifest-firefox.json#L11
 
-Addons can look up other addons' id
+Extensions can look up other extensions' id
 from WebExtensions [management.getAll] api.
 This requires a management permission in manifest.
 Note webscrapbook's ExtensionInfo is localized,
@@ -54,7 +53,7 @@ and capture every tab specified in args in sequence in that capture window.
 
 ### Example
 This example will capture the current focused tab.
-Note the `browser.tabs` api will not work in content page.
+Note the `browser.tabs` api will not work in [content script].
 
 ```js
 const tabs = await browser.tabs.query({active: true, currentWindow: true});
@@ -64,6 +63,8 @@ await browser.runtime.sendMessage("webscrapbook@danny0838.addons.mozilla.org", {
   args: [{tabId: tabId}]
 });
 ```
+
+[content script]: 
 
 ## Invoke Capture EX
 To be continue...
