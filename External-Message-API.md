@@ -1,22 +1,22 @@
 # External Message API
-WebExtensions allow addons [send message] to other addons,
-so addons can expose API and cooperate with other.
-To do so, addon should call `browser.runtime.sendMessage`
-with the other addon's **id** as the first argument.
-The message from other extensions are handled in the
-[browser.runtime.onMessageExternal] event.
-Webscrapbook allow two type of messages:
-`{cmd: "invokeCapture"}` and `{cmd: "invokeCaptureEx"}`.
+Webscrapbook allow other addons to trigger
+capturing with [send message].
+Two type of messages are allowed:
+`{cmd: "invokeCapture"}` and `{cmd: "invokeCaptureEx"}`
+(defined in [onMessageExternal event]).
 Both of them require arguments in `args` property.
+To send message to webscrapbook,
+an addon should call `browser.runtime.sendMessage`
+with the webscrapbook's **addon id** as the first argument.
 
 [send message]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage
 
-[browser.runtime.onMessageExternal]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessageExternal 
+[onMessageExternal event]: https://github.com/danny0838/webscrapbook/blob/f261d5bdc68996d5250f01f8a5c1cd4c4b0aeec4/src/core/background.js#L965-L982
 
 
 ## Extension Id
 Extension id can be found in `about:debugging#/runtime/this-firefox` (firefox) or `chrome://extensions` in developer mode (chromium).
-Firefox allow specify a id in addon's [manifest],
+Firefox allow author to specify addon's id in its [manifest],
 so webscrapbook's id should always be `webscrapbook@danny0838.addons.mozilla.org` 
 (defined in [webscrapbook's manifest]).
 Chromium will always generate a random id while installation.
