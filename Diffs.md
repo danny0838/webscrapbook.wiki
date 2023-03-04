@@ -38,7 +38,7 @@ Here's a quick review of key differences of WebScrapBook (0.87.0) and it's prede
   * Combine wizard
 
 ## Compatibility
-Data structure of ScrapBook X is different from WebScrapBook and cannot be used interchangably. An automatic conversion is available using the conversion tool of PyWebScrapBook.
+Data structure of ScrapBook X is different from WebScrapBook and cannot be used interchangeably. An automatic conversion is available using the conversion tool of PyWebScrapBook.
 
 Install Python and [PyWebScrapBook](https://pypi.org/project/webscrapbook/), and then run the command in CLI to convert the data into WebScrapBook-compliant format:
 
