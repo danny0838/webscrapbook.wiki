@@ -12,13 +12,13 @@
 * A blob that is revoked after loaded by a script cannot be captured.
 * A font that is dynamically loaded by a script cannot be captured.
 * Closed shadow DOMs in a web page cannot be captured.
-* Internal stylesheets of another extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
+* Internal stylesheets of another browser extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
 * Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (Can be workaround via a symbolic link)
 * Associated resources of the content erased by the page editor cannot be captured.
 * Content of the frame cannot be reliably recovered after it or its parent element has be removed from DOM using the undo or revert erase functionality of the editor.
 * Due to a security restriction, scripts cannot be run in a web page opened by the archive page viewer.
 
-## Chromium-based browsers
+## Google Chrome (or most Chromium-based browsers)
 * When capturing as single HTML, links or redirections to a resource file (which can exist when capturing a file or capturing linked files) will be blocked by the browser due to security restriction. (Can be workaround via opening in a new tab or manually pasting the link in the address bar)
 * Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix.
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
@@ -26,7 +26,7 @@
 * Capture selection does not work when an element in a shadow DOM is selected.
 * An archive page in a frame cannot be viewed by the archive page viewer. See [this issue](https://bugs.chromium.org/p/chromium/issues/detail?id=761341) for details.
 
-## Firefox
+## Firefox (or most Firefox-based browsers)
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details.
 * Constructable stylesheets cannot be captured. See [this](https://bugzilla.mozilla.org/show_bug.cgi?id=1766909) and [this](https://bugzilla.mozilla.org/show_bug.cgi?id=1770592) issues for details.
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
@@ -34,3 +34,6 @@
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
 * Geolocation cannot be obtained in the sidebar. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144) for details. (Open a window using the `manage` command to workaround)
 * The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
+
+### Firefox for Android
+* A capture that involves an automatically opened new tab cannot work flawlessly for a private tab, as the browser extension cannot open a private tab. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178) for details.

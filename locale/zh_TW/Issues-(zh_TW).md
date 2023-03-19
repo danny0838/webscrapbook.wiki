@@ -18,7 +18,7 @@
 * 網頁編輯器的還原及還原擦除功能無法在框架頁或其外層元素被移除後可靠地還原框架頁内容。
 * 基於安全限制，封存頁面檢視器開啟的封存頁面無法執行任何腳本。
 
-## Chromium 系瀏覽器
+## Google Chrome（或多數 Chromium 系瀏覽器）
 * 儲存擷取資料為單一 HTML 時，前往資源檔案的超連結或重導向（可能因擷取檔案或擷取超連結設定產生）會被瀏覽器基於安全限制封鎖。（可用右鍵另開新分頁或複製連結於網址列貼上繞過）
 * 瀏覽器設定勾選 `下載每個檔案前先詢問儲存位置` 時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。[此問題](https://bugs.chromium.org/p/chromium/issues/detail?id=417112)於 2014 年即有人提出，開發者認為這是合理行為而未打算修正。
 * 儲存擷取資料至剪貼簿資料夾時，瀏覽器可能把某些檔案（如 `*.js`、`*.exe`）視為不安全而攔截，必須個別確認允許才能下載。
@@ -26,7 +26,7 @@
 * 選取影子物件中的元素時，擷取選取範圍無法運作。
 * 封存頁面檢視器無法檢視框架頁中的網頁封存檔。詳見[此問題回報](https://bugs.chromium.org/p/chromium/issues/detail?id=761341)。
 
-## Firefox
+## Firefox（或多數 Firefox 系瀏覽器）
 * 無法擷取沙盒化框架頁（`<iframe sandbox="...">`）的內容（會自動退行為擷取原貌）。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641)。
 * 無法擷取網頁中的可構造樣式表。詳見[這個](https://bugzilla.mozilla.org/show_bug.cgi?id=1766909)和[這個](https://bugzilla.mozilla.org/show_bug.cgi?id=1770592)問題回報。
 * 無法擷取以 `file:` 協定開啟的網頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236)。
@@ -34,3 +34,6 @@
 * 選取影子物件中的元素時，擷取選取範圍會擴大至最外層的影子宿主元素。
 * 無法在側欄取得地理位置。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144)。（可用 `整理` 開啟新視窗操作）
 * 搜尋頁面的剪貼簿切換欄位在 Windows 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
+
+### Firefox for Android
+* 需要自動開新分頁的擷取無法在隱私分頁正常運作，因為擴充套件無法建立隱私分頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178)。
