@@ -21,7 +21,11 @@ The browser has a built-in blacklist to restrict extensions from accessing the e
 
 Since WebScrapBook cannot access the built-in blacklist, it can only show a general error message when it fails to access the content, such as "the extensions gallery cannot be scripted", "missing host permission for the tab", or more generally, "network request failed".
 
-Some browsers allow disabling the restriction, but it's not recommended to do so due to a security concern. You can simply use another browser if you really need to capture such pages.
+To workaround the problem, the easiest way is to use another browser. Alternatively, some browsers allow custom configuration to remove the restriction (at your own risk):
+
+* **Firefox**: open `about:config` and modify the following entries:
+  * `extensions.webextensions.restrictedDomains`: remove related domains. ([source](https://bugzilla.mozilla.org/show_bug.cgi?id=1445663#ch-3))
+  * `privacy.resistFingerprinting.block_mozAddonManager`: set to `true`. ([source](https://bugzilla.mozilla.org/show_bug.cgi?id=1310082#c24))
 
 
 ## Why do images disappear when a web page captured by Google Chrome is opened with another browser?

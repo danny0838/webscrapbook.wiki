@@ -21,7 +21,11 @@
 
 由於網頁剪貼簿無法取得此內部黑名單，無法存取時只能比照一般情況顯示預設錯誤訊息，例如「The extensions gallery cannot be scripted.」、「Missing host permission for the tab」、或者更一般性的「Network request failed.」。
 
-有些瀏覽器允許停用這個內部限制，但因有安全風險，不建議這麼做。如有擷取相關網頁的需求，可改用不同瀏覽器擷取。
+要繞過這個限制，最簡單的方法是使用不同的瀏覽器。有些瀏覽器也允許調整設定以移除限制（風險自負）：
+
+* **Firefox**：開啟 `about:config` 並修改以下設定值：
+  * `extensions.webextensions.restrictedDomains`: 移除相關網域。（[資料來源](https://bugzilla.mozilla.org/show_bug.cgi?id=1445663#ch-3)）
+  * `privacy.resistFingerprinting.block_mozAddonManager`: 設為 `true`。（[資料來源](https://bugzilla.mozilla.org/show_bug.cgi?id=1310082#c24)）
 
 
 ## 為什麼 Google Chrome 擷取的頁面用其他瀏覽器開啟就看不到圖片？
