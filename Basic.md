@@ -176,6 +176,14 @@ Check `enable auto-capture` in the options and set an adequate JSON config to ge
 [{"taskInfo": {"parentId": "20200101020304567"}}]
 ```
 
+#### Put the auto-captured web page item as the first item under its parent
+
+* `save captured data to` set to `backend server`.
+
+```JSON
+[{"taskInfo": {"index": 0}}]
+```
+
 #### Add an `#autocapture` hashtag in the comment for the auto-captured web page item
 
 * `save captured data to` set to `backend server`.
