@@ -48,7 +48,7 @@ Install Python and [PyWebScrapBook](https://pypi.org/project/webscrapbook/), and
   >
   >     wsb convert migrate /path/to/webscrapbook [/path/to/output]
   >
-  > This tool supports in-plcae conversion by omitting the output path. Though it's recommended to output to another path or manage with a version control tool to prevent a potential error.
+  > This tool supports in-place conversion by omitting the output path. Though it's recommended to output to another path or manage with a version control tool to prevent a potential error.
 
 Backporting WebScrapBook to ScrapBook X is also available:
 
