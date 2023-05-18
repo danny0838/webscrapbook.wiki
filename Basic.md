@@ -88,7 +88,7 @@ This approach requires setting up a backend server. Captured files will be direc
 * When clicking or dragging a toolbar button command like `capture tab`, hold `Shift` to toggle between capturing tab or source, hold `Alt` to capture as bookmark, or hold `Ctrl` to open a dialog for customization.
 
 ### Batch capture
-A batch capture can be invoked to capture multiple web pages on by one through the following ways:
+A batch capture can be invoked to capture multiple web pages one by one through the following ways:
 
 * Hold Ctrl or Shift to select multiple tabs and invoke a batch capture through the `capture tab` (or alike) from the toolbar button.
 
