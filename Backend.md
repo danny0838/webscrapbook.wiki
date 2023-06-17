@@ -104,6 +104,8 @@ And run `C:\Users\MyUserName\ScrapBooks\.wsb\serve.py` to start the backend serv
 
 Items can be transfered between scrapbooks. Just select items to transfer and use the `Copy to...` command to copy them to another scrapbook. Or open a manage window using the `Manage` command, and select items to transfer and drag them into the other window.
 
+Alternatively, items can be exported into an archive file, and then imported into another scrapbook.
+
 ## Host behind a reverse proxy
 When the server is run behined a reverse proxy, it may require information through `X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Prefix` headers set by the reverse proxy to work correctly.
 
