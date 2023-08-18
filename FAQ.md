@@ -49,9 +49,9 @@ In some cases the captured scripts are impossible to work, for example, we canno
 
 ## Some web pages load images only after the screen is scrolled down. Is there a way to capture the complete page without scrolling the screen?
 
-As the dererred loading technique differs among sites, there's no single way to work for all. `Capture helper` can be used for some simple pattern.
+As the deferred loading technique differs among sites, there's no simple way that works universally. `Capture helper` can be used for some simple cases.
 
-For example, some web pages set image source URL at `data-src` (or `data-srcset`) attribute, and sets to `src` (or `srcset`) after a scrolling is detected. A capture helper can be configured this way to automatically rewrite `src` to the value of `data-src`:
+For example, most web pages record the real image source URL at the `data-src` (or `data-srcset`) attribute, and set the `src` (or `srcset`) attribute to that value when scrolling is detected. A capture helper can be configured this way to automatically rewrite the `src` (or `srcset`) attributes:
 
     [
       {
