@@ -61,7 +61,7 @@ This approach requires setting up a backend server. Captured files will be direc
 
 * Open a web page and wait until it's completely loaded and ready for a capture.
 
-  > NOTE: A web page may load resources dynamically using scripts, and thus it may be required to wait for a while, to scroll down the screen, or to perform some operations to ensure that wanted contents and resources are loaded.
+  > NOTE: A web page may load resources dynamically using scripts, and thus it may be required to wait for a while, to scroll down the screen, or to perform some interactive operations to ensure that wanted contents and resources are loaded.
 
 * Click the `toolbar button` (also called `browser action button`), and select `capture tab` from the dropdown list. A capture dialog will prompt and the capture will start. Data will be saved after the capture succeeded using the previously configured way (see above section for details).
 
@@ -104,7 +104,7 @@ Go to `capture - capture links`, set `depth to capture linked pages` to a positi
 
 > Hint: `depth to capture linked pages` can also be set to `0` to generate a resource map while capturing only the current page. A "merge-capture" mentioned later can be performed to add other web pages to the item.
 
-NOTE: It's recommended to set `Save captured data as` to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also permitted, it may cause a capture failure due to memory exhaust or a poor performance when annotating a page in a large archive file if there are too many pages are captured.
+NOTE: It's recommended to set `Save captured data as` to `folder` when performing an in-depth capture. Although `HTZ package` and `MAFF package` are also permitted, it may cause a capture failure due to memory exhaust or a poor performance when annotating a page in a large archive file if there are too many pages captured, and merge-capture is not available.
 
 ### Re-capture
 
