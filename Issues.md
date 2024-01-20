@@ -1,14 +1,14 @@
 # Known Issues
 
 ## All browsers
-* Due to a security restriction, a page in the extension store and several related sites of the browser cannot be captured. (Consider capturing with another browser)
+* Due to a security restriction, a page in the extension store and several related sites of the browser cannot be captured. (see [this question](./FAQ#why-an-error-always-occur-when-capturing-a-page-in-chrome-web-store-or-firefox-add-ons) for details)
 * Current content of an embedded page via `<object>` or `<embed>` element cannot be captured (automatically fallback to capture source).
 * Current content of a frame page using `data:` protocol cannot be captured (automatically fallback to capture source). See related issue reports for [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) and [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831).
 * Due to a [security restriction](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image), a canvas drawn based on cross-site data cannot be captured.
 * The image representation of a canvas drawn using certain advanced techniques may not be captured after a clearance of the buffer.
 * A streamed video (usually presented as a `<video>` with `blob:` protocol) cannot be captured.
 * `save used` for fonts or style images may fail to capture some referenced fonts or style images when the web page indirectly references some fonts or CSS animinations using CSS variables. See [this issue](https://github.com/danny0838/webscrapbook/issues/145) for details.
-* The captured scripts may not work as in the original web site even if scripts are configured to be saved due to a change of the environment.
+* The captured scripts may not work as in the original web site even if scripts are configured to be saved due to a change of the environment. (see [this question](./FAQ#i-checked-scripts-in-the-capture-options-but-the-saved-scripts-dont-work) for details)
 * A blob that is revoked after loaded by a script cannot be captured.
 * A font that is dynamically loaded by a script cannot be captured.
 * Closed shadow DOMs in a web page cannot be captured.
