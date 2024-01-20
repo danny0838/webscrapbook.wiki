@@ -16,10 +16,10 @@ Due to the limitation of browser extensions, an assistant tool is required to op
 
 ### Using PyWebScrapBook
 
-**PyWebScrapBook**, available on Windows, Mac OS, Linux, etc., supports viewing an archive file with the provided `wsbview` application.
+**PyWebScrapBook**, available on Windows, Mac OS, Linux, etc., supports viewing an archive file with the provided `wsb` application.
 
-1. Install [Python](https://www.python.org/) and [PyWebScrapBook](https://pypi.org/project/webscrapbook/) on the platform.
-1. Run `which wsbview` (or `where wsbview` on Windows) from the command line interface to find the path of `wsbview`.
+1. Install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) on the platform.
+1. Run `which wsb` (or `where wsb` on Windows) from the command line interface to find the path of `wsb`.
 1. Set default application of MAFF/HTZ file to the application at that path.
 
 ### Alternative ways and tools

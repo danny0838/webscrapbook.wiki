@@ -16,11 +16,11 @@ HTZ 封存網頁的入口一律為 `index.html`。MAFF 則是每個封存頁面�
 
 ### 使用 PyWebScrapBook
 
-**PyWebScrapBook** 可安裝在 Windows、Mac OS、Linux 等平台上，其附帶的 `wsbview` 應用程式可以直接把封存檔開啟於瀏覽器中。
+**PyWebScrapBook** 可安裝在 Windows、Mac OS、Linux 等平台上，其附帶的 `wsb` 應用程式可以直接把封存檔開啟於瀏覽器中。
 
-1. 安裝 [Python](https://www.python.org/) 及 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)。
-1. 在命令列執行 `which wsbview`（Windows 則用 `where wsbview`）找到 `wsbview` 的路徑。
-1. 把封存檔的預設開啟程式設定為上述路徑下的 `wsbview`。
+1. 安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)。
+1. 在命令列執行 `which wsb`（Windows 則用 `where wsb`）找到 `wsb` 執行檔的路徑。
+1. 把封存檔的預設開啟程式設定為該執行檔。
 
 ### 其他方法與工具
 
