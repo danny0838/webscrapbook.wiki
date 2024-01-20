@@ -79,10 +79,6 @@
 
   <a href="./images/doc/capture-tabs-dnd.png"><img src="./images/doc/capture-tabs-dnd.png" alt="用拖放方式擷取分頁" width="500"></a>
 
-* 同理，可拖放網址欄圖標，以擷取該頁面原貌。
-
-  <a href="./images/doc/capture-address-dnd.png"><img src="./images/doc/capture-address-dnd.png" alt="用拖放方式擷取頁面原貌" width="500"></a>
-
 * 同理，可拖放網頁中的超連結、圖片等物件以進行擷取。
 
 * 點擊或拖放 `擷取分頁` 等工具列按鈕時可按住 `Shift` 切換擷取分頁或原貌，按住 `Alt` 擷取為書籤，或按住 `Ctrl` 開啟擷取設定視窗。

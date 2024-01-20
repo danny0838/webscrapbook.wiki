@@ -79,10 +79,6 @@ This approach requires setting up a backend server. Captured files will be direc
 
   <a href="./images/doc/capture-tabs-dnd.png"><img src="./images/doc/capture-tabs-dnd.png" alt="Capture tabs through dragging and dropping" width="500"></a>
 
-* Similarly, a capture (source) with positioning can be invoked through a dragging the address bar icon.
-
-  <a href="./images/doc/capture-address-dnd.png"><img src="./images/doc/capture-address-dnd.png" alt="Capture page source through dragging and dropping" width="500"></a>
-
 * Similarly, a capture with positioning can be invoked through dragging a link, image, etc., in a page.
 
 * When clicking or dragging a toolbar button command like `capture tab`, hold `Shift` to toggle between capturing tab or source, hold `Alt` to capture as bookmark, or hold `Ctrl` to open a dialog for customization.
