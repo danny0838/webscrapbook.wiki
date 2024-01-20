@@ -21,8 +21,6 @@
 * Android：Firefox for Android、Kiwi Browser
 * iOS：無
 
-> **Firefox for Android**: 79 以後的版本大幅更動了瀏覽器架構，需要[較複雜的方式](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/)才能安裝本套件，且部分功能無法運作。目前可考慮下載舊版（如 68 版）使用。
-
 ### 從原始碼安裝
 對於支援的瀏覽器，可以從原始碼安裝本套件。
 

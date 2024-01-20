@@ -21,8 +21,6 @@ Known mobile browsers that support installation of the extension:
 * Android: Firefox for Android, Kiwi Browser
 * iOS: none
 
-> **Firefox for Android**: The extension framework has changed largely since version 79 onwards. [More complicated steps](https://blog.mozilla.org/addons/2020/09/29/expanded-extension-support-in-firefox-for-android-nightly/) are required to install this extension, and some features can't work corretly. Consider using an older version (such as 68) for now.
-
 ### Installation from source code
 You can also install this extension from source code, as long as the browser supports.
 
