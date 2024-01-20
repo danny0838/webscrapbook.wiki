@@ -169,12 +169,10 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
   * `data-scrapbook-elem="title-src"`: 儲存頁面時，主頁面中具有此屬性的元素的文字內容會覆寫至此資料項目的標題及其他 `data-scrapbook-elem="title-src"` 元素的文字內容。
   * `data-scrapbook-elem="custom"`: WebScrapBook 編輯器會把具有此屬性的元素視為剪貼簿註記，可用移除註記功能移除。
   * `data-scrapbook-elem="custom-wrapper"`: WebScrapBook 編輯器會把具有此屬性的元素視為包覆式剪貼簿註記，可用移除註記功能拆包（移除元素但保留所有子元素）。
-  * `data-scrapbook-elem="custom-css"`: 標示此元素為自訂樣式表，擷取或編輯時不會改動（例如擷取時不改寫或移除樣式，編輯時不會被透過 CSS 選擇器擦除）。
-  * `data-scrapbook-elem="custom-script"`: 標示此元素為自訂腳本，擷取或編輯時不會改動（例如擷取時不改寫或移除樣式，編輯時不會被透過 CSS 選擇器擦除）。
+  * `data-scrapbook-elem="custom-css"`: 標示此元素為自訂樣式表，編輯時不會改動（例如不會被透過 CSS 選擇器擦除）。
+  * `data-scrapbook-elem="custom-script"`: 標示此元素為自訂腳本，編輯時不會改動（例如不會被透過 CSS 選擇器擦除）。
   * `data-scrapbook-elem="custom-script-safe"`: 同 `custom-script`，並標示為不會影響頁面儲存的安全腳本，編輯器不會在存檔時警告文件中有腳本。
 * `data-scrapbook-id`: 用於將多個特殊元素視為同一群組的辨識碼，例如用移除剪貼簿註記元素時，會一併移除其他具有相同辨識碼的元素。
-
-為向下相容，WebScrapBook 也能辨識傳統 ScrapBook X 使用的特殊屬性（如 `data-sb-*`）和傳統 ScrapBook 使用的 class 屬性（如 `class="linemarker-marked-line"`），但編輯頁面時不會建立這些屬性。
 
 此外，也使用以下特殊 HTML 註解：
 
