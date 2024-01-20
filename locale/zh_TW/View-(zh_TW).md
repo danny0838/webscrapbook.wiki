@@ -37,7 +37,7 @@ HTZ 封存網頁的入口一律為 `index.html`。MAFF 則是每個封存頁面�
    * MAFF: [用 Firefox 開啟 MAFF](./files/OpenMaffInFirefox.cmd)、[用 Firefox 隱私視窗開啟 MAFF](./files/OpenMaffInFirefoxPrivate.cmd)
 1. 可安裝 [7-Zip](http://www.developershome.com/7-zip/) 以強化對 MAFF 的支援。
    * 安裝 7-Zip 後可開啟主頁為 `index.html` 的內部頁面；未安裝則只能開啟內部主目錄，須手動進入子目錄瀏覽。
-   * 程式會自動尋找預設安裝路徑下的 7-Zip 執行檔，如果不是安裝在預設路徑則須將其主目錄加到 PATH 環境變數才正常調用。
+   * 程式會自動尋找預設安裝路徑下的 7-Zip 執行檔，如果不是安裝在預設路徑則須將其主目錄加到 PATH 環境變數才能正常調用。
 1. 在 HTZ 或 MAFF 檔案上右擊，把預設開啟程式指定為下載的指令檔。
 
 #### Firefox 於 Linux 桌面版:
