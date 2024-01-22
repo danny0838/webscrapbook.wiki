@@ -28,7 +28,7 @@
 ### 3. 瀏覽器側欄型
 此法須安裝後端伺服器，擷取的檔案會直接儲存到後端伺服器，安裝網頁剪貼簿擴充套件的瀏覽器可連線至後端伺服器並透過側欄（`工具列按鈕 > 開啟剪貼簿`）檢視及管理剪貼簿。
 
-* 安裝 [Python](https://www.python.org/) 及 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)。
+* 安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)。
 
 * 按[指示](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook)設定後端伺服器。
 

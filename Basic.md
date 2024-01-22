@@ -28,7 +28,7 @@ This approach is to store every web page under the specified directory, and can 
 ### 3. Browser sidebar approach
 This approach requires setting up a backend server. Captured files will be directly saved to the backend server and can be accessed through the sidebar (`toolbar button > Open scrapbook`) for a browser with WebScrapBook extension installed.
 
-* Install [Python](https://www.python.org/) and [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
+* Install [PyWebScrapBook package](https://pypi.org/project/webscrapbook/).
 
 * Follow the [instruction](https://github.com/danny0838/PyWebScrapBook#host-a-scrapbook) to set up the backend server.
 
