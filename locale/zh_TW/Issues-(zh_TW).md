@@ -28,7 +28,6 @@
 
 ## Firefox（或多數 Firefox 系瀏覽器）
 * 無法擷取沙盒化框架頁（`<iframe sandbox="...">`）的內容（會自動退行為擷取原貌）。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641)。
-* 無法擷取網頁中的可構造樣式表。詳見[這個](https://bugzilla.mozilla.org/show_bug.cgi?id=1766909)和[這個](https://bugzilla.mozilla.org/show_bug.cgi?id=1770592)問題回報。
 * 無法擷取以 `file:` 協定開啟的網頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236)。
 * 封存頁面檢視器無法檢視以 `file:` 協定開啟的網頁封存檔。
 * 選取影子物件中的元素時，擷取選取範圍會擴大至最外層的影子宿主元素。

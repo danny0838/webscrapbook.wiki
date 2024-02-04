@@ -28,7 +28,6 @@
 
 ## Firefox (or most Firefox-based browsers)
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details.
-* Constructable stylesheets cannot be captured. See [this](https://bugzilla.mozilla.org/show_bug.cgi?id=1766909) and [this](https://bugzilla.mozilla.org/show_bug.cgi?id=1770592) issues for details.
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
