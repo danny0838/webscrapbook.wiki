@@ -2,6 +2,7 @@
 
 ## 所有瀏覽器
 * 基於安全限制，無法擷取擴充套件商店及部分相關網站中的頁面。（詳見[此問題](./FAQ-(zh_TW)#為什麼擷取-chrome-線上應用程式商店或-firefox-附加元件站的頁面總是發生錯誤)）
+* 如果文件 `<base>` 元素的 `href` 特性值在資源載入後更動，則無法擷取該資源的實際內容。
 * 無法擷取以 `<object>` 或 `<embed>` 元素嵌入網頁的目前內容（會自動退行為擷取原貌）。
 * 無法擷取 `data:` 協定的框架頁的目前內容（會自動退行為擷取原貌）。詳見 [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) 及 [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) 的相關問題回報。
 * 基於[安全限制](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image)，無法擷取基於跨網站資料繪製的畫布（canvas）內容。
