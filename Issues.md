@@ -25,14 +25,12 @@
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
 * Capture selection does not work when an element in a shadow DOM is selected.
-* An archive page in a frame cannot be viewed by the archive page viewer. See [this issue](https://bugs.chromium.org/p/chromium/issues/detail?id=761341) for details.
 
 ## Firefox (or most Firefox-based browsers)
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details.
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
-* Geolocation cannot be obtained in the sidebar. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1705144) for details. (Open a window using the `manage` command to workaround)
 * The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
 
 ### Firefox for Android
