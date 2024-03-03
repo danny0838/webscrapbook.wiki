@@ -140,7 +140,7 @@ In Linux, use the command instead:
 
 ### 3. Use backend server
 
-Simply setup a backend server at the desired directory, and you'll be able to save captured data there. See [introduction page](./Intro#3-browser-sidebar-approach) for setup details.
+Simply setup a backend server at the desired directory, and you'll be able to save captured data there. See [basic page](./Basic#3-browser-sidebar-approach) for setup details.
 
 
 ## Why the web page captured by WebScrapBook is larger in size than the one captured by another tool?

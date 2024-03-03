@@ -14,7 +14,7 @@
 * A font that is dynamically loaded by a script cannot be captured.
 * Closed shadow DOMs in a web page cannot be captured.
 * Internal stylesheets of another browser extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
-* Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (Can be workaround via a symbolic link)
+* Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (see [this question](./FAQ#is-there-a-way-to-specify-a-folder-outside-the-default-download-folder-to-save-captured-data-to) for details)
 * Associated resources of the content erased by the page editor cannot be captured.
 * Content of the frame cannot be reliably recovered after it or its parent element has be removed from DOM using the undo or revert erase functionality of the editor.
 * Due to a security restriction, scripts cannot be run in a web page opened by the archive page viewer.
@@ -27,11 +27,16 @@
 * Capture selection does not work when an element in a shadow DOM is selected.
 
 ## Firefox (or most Firefox-based browsers)
+* Capturing a page in a non-default container may cause an unexpected error or inconsistency, as all capture processes are bound to the session of the default container.
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details.
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
-* A page opened with `file:` protocol cannot be viewed with the archive page viewer.
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
+* A page opened with `file:` protocol cannot be viewed with the archive page viewer.
 * The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
+
+### Kiwi Browser (or Chromium-based browsers on Android)
+* A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
 
 ### Firefox for Android
 * A capture that involves an automatically opened new tab cannot work flawlessly for a private tab, as the browser extension cannot open a private tab. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178) for details.
+* For Firefox for Android > 68, the download always halts when `Save captured data to:` is `Scrapbook folder`, since the browser doesn't support [`downloads.download`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/download#browser_compatibility) API.
