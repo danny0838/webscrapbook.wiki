@@ -3,13 +3,15 @@ Webscrapbook allow other extensions to trigger
 capturing with [send message].
 Two type of messages are allowed:
 `{cmd: "invokeCapture"}` and `{cmd: "invokeCaptureEx"}`
-(defined in [onMessageExternal event]).
+(defined in [onMessageExternal event] and [scrapbook.invokeCapture]).
 Both of them require arguments in `args` property.
 To send message to webscrapbook,
 an extension should call `browser.runtime.sendMessage`
 with webscrapbook's **extension id** as the first argument.
 
 [send message]: https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage
+
+[scrapbook.invokeCapture]: https://github.com/danny0838/webscrapbook/blob/f261d5bdc68996d5250f01f8a5c1cd4c4b0aeec4/src/core/extension.js#L246
 
 [onMessageExternal event]: https://github.com/danny0838/webscrapbook/blob/f261d5bdc68996d5250f01f8a5c1cd4c4b0aeec4/src/core/background.js#L965-L982
 
