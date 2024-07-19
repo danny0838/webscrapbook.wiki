@@ -21,14 +21,14 @@
 
 ## Google Chrome (or most Chromium-based browsers)
 * When capturing as single HTML, links or redirections to a resource file (which can exist when capturing a file or capturing linked files) will be blocked by the browser due to security restriction. (Can be workaround via opening in a new tab or manually pasting the link in the address bar)
-* Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix.
+* Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix. (not for Microsoft Edge)
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
 * Capture selection does not work when an element in a shadow DOM is selected.
 
 ## Firefox (or most Firefox-based browsers)
 * Capturing a page in a non-default container may cause an unexpected error or inconsistency, as all capture processes are bound to the session of the default container.
-* The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details.
+* The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details. (for Firefox < 128)
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * When performing a capture selection with selecting an element in a shadow DOM, the captured range will be expanded to the outermost shadow host element.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
@@ -39,4 +39,4 @@
 
 ### Firefox for Android
 * A capture that involves an automatically opened new tab cannot work flawlessly for a private tab, as the browser extension cannot open a private tab. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178) for details.
-* For Firefox for Android > 68, the download always halts when `Save captured data to:` is `Scrapbook folder`, since the browser doesn't support [`downloads.download`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/download#browser_compatibility) API.
+* A download always fails when `Save captured data to:` is `Scrapbook folder`, since the browser doesn't support [`downloads`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads#browser_compatibility) API. (for Firefox for Android ≥ 79)
