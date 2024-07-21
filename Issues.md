@@ -1,23 +1,23 @@
 # Known Issues
 
 ## All browsers
-* Due to a security restriction, a page in the extension store and several related sites of the browser cannot be captured. (see [this question](./FAQ#why-an-error-always-occur-when-capturing-a-page-in-chrome-web-store-or-firefox-add-ons) for details)
+* A page in the extension store and some browser vendor related sites cannot be captured, due to a security restriction. (see [this question](./FAQ#why-an-error-always-occur-when-capturing-a-page-in-chrome-web-store-or-firefox-add-ons) for details)
 * The actual content of a resource cannot be captured if the `href` attribute of the `<base>` element of the owner document has been changed after the resource had been loaded.
 * The current content of an embedded page via `<object>` or `<embed>` element cannot be captured (automatically fallback to capture source).
 * The current content of a frame page using `data:` protocol cannot be captured (automatically fallback to capture source). See related issue reports for [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) and [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831).
-* Due to a [security restriction](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image), a canvas drawn based on cross-site data cannot be captured.
-* The image representation of a canvas drawn using certain advanced techniques may not be captured after a clearance of the buffer.
+* The image representation of a canvas drawn based on cross-site data cannot be captured, due to a [security restriction](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image).
+* The image representation of a canvas drawn using certain advanced techniques cannot be completely captured if the buffer has been cleared.
 * A streamed video (usually presented as a `<video>` with `blob:` protocol) cannot be captured.
 * `save used` for fonts or style images may fail to capture some referenced fonts or style images when the web page indirectly references some fonts or CSS animinations using CSS variables. See [this issue](https://github.com/danny0838/webscrapbook/issues/145) for details.
 * The captured scripts may not work as in the original web site even if scripts are configured to be saved due to a change of the environment. (see [this question](./FAQ#i-checked-scripts-in-the-capture-options-but-the-saved-scripts-dont-work) for details)
 * A blob that is revoked after loaded by a script cannot be captured.
 * A font that is dynamically loaded by a script cannot be captured.
-* Closed shadow DOMs in a web page cannot be captured.
-* Internal stylesheets of another browser extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
+* A closed shadow DOM in a web page cannot be captured.
+* A stylesheet injected by another browser extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
 * Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (see [this question](./FAQ#is-there-a-way-to-specify-a-folder-outside-the-default-download-folder-to-save-captured-data-to) for details)
-* Associated resources of the content erased by the page editor cannot be captured.
-* Content of the frame cannot be reliably recovered after it or its parent element has be removed from DOM using the undo or revert erase functionality of the editor.
-* Due to a security restriction, scripts cannot be run in a web page opened by the archive page viewer.
+* The resources referenced by the content erased by the page editor cannot be captured.
+* The content of a frame cannot be reliably recovered after it or its parent element has been removed from DOM using the undo or revert erase functionality of the editor.
+* Scripts cannot run in a web page opened by the archive page viewer, due to a security restriction.
 
 ## Google Chrome (or most Chromium-based browsers)
 * When capturing as single HTML, links or redirections to a resource file (which can exist when capturing a file or capturing linked files) will be blocked by the browser due to security restriction. (Can be workaround via opening in a new tab or manually pasting the link in the address bar)
