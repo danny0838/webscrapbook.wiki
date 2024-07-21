@@ -158,6 +158,8 @@ Following attributes record certain information not representable by standard HT
 * `data-scrapbook-textarea-value`: value of the textarea element in the original page.
 * `data-scrapbook-canvas`: image data of the canvas element in the original page.
 * `data-scrapbook-shadowdom`: shadow DOM content of the element in the original page.
+* `data-scrapbook-adoptedstylesheet-<index>`: constructable stylesheets in the original page.
+* `data-scrapbook-adoptedstylesheets`: constructable stylesheets used by the element related DOM in the original page.
 
 ## Special attributes for page editor and saver
 
