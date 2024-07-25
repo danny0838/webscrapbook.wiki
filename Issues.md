@@ -12,11 +12,11 @@
 * The captured scripts may not work as in the original web site even if scripts are configured to be saved due to a change of the environment. (see [this question](./FAQ#i-checked-scripts-in-the-capture-options-but-the-saved-scripts-dont-work) for details)
 * A blob that is revoked after loaded by a script cannot be captured.
 * A font that is dynamically loaded by a script cannot be captured.
-* A closed shadow DOM in a web page cannot be captured.
 * A stylesheet injected by another browser extension cannot be captured. This could cause an issue like ads hidden by an ad-blocker extension be still visible in the captured page.
 * Only a path under the default downloading folder can be specified as the folder to save scrapbook data. (see [this question](./FAQ#is-there-a-way-to-specify-a-folder-outside-the-default-download-folder-to-save-captured-data-to) for details)
 * The resources referenced by the content erased by the page editor cannot be captured.
 * The content of a frame cannot be reliably recovered after it or its parent element has been removed from DOM using the undo or revert erase functionality of the editor.
+* Annotation tools do not work inside a shadow DOM.
 * Scripts cannot run in a web page opened by the archive page viewer, due to a security restriction.
 
 ## Google Chrome (or most Chromium-based browsers)
@@ -24,7 +24,7 @@
 * Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix. (not for Microsoft Edge)
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
-* Capture selection does not work when an element in a shadow DOM is selected.
+* Capture selection does not work when the selected element is in a shadow DOM.
 
 ## Firefox (or most Firefox-based browsers)
 * Capturing a page in a non-default container may cause an unexpected error or inconsistency, as all capture processes are bound to the session of the default container.
