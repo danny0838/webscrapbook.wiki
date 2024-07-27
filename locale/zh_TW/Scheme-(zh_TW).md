@@ -143,23 +143,23 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 
 以下屬性記錄 WebScrapBook 擷取的頁面在改寫前的狀態（有設定相關選項時）：
 
-* `data-scrapbook-orig-null-node-<time>`: 此元素在原始頁面不存在。
-* `data-scrapbook-orig-null-attr-<attr>-<time>`: 此元素在原始頁面無 `<attr>` 屬性。
-* `data-scrapbook-orig-attr-<attr>-<time>`: 此元素在原始頁面的 `<attr>` 屬性值。
-* `data-scrapbook-orig-textContent-<time>`: 此元素在原始頁面的文字內容。
+* `data-scrapbook-orig-null-node-<time>`: 原始頁面中此元素不存在。
+* `data-scrapbook-orig-null-attr-<attr>-<time>`: 原始頁面中此元素無 `<attr>` 屬性。
+* `data-scrapbook-orig-attr-<attr>-<time>`: 原始頁面中此元素的 `<attr>` 屬性值。
+* `data-scrapbook-orig-textContent-<time>`: 原始頁面中此元素的文字內容。
 
 以下屬性記錄一些原始頁面無法以標準 HTML 表達的資訊：
 
-* `data-scrapbook-css-disabled`: 此樣式表元素在原始頁面為停用狀態。
-* `data-scrapbook-input-checked`: 此 INPUT 元素在原始頁面的勾選狀態。
-* `data-scrapbook-input-indeterminate`: 此 INPUT 元素在原始頁面為不確定狀態。
-* `data-scrapbook-input-value`: 此 INPUT 元素在原始頁面的值。
-* `data-scrapbook-option-selected`: 此 OPTION 元素在原始頁面的選取狀態。
-* `data-scrapbook-textarea-value`: 此 TEXTAREA 元素在原始頁面的值。
-* `data-scrapbook-canvas`: 此畫布元素在原始頁面的像素內容。
-* `data-scrapbook-shadowdom`: 此元素在原始頁面的影子物件（shadow DOM）內容。
-* `data-scrapbook-adoptedstylesheet-<index>`: 原始頁面的可構造樣式表內容。
-* `data-scrapbook-adoptedstylesheets`: 此元素相關 DOM 在原始頁面使用的可構造樣式表。
+* `data-scrapbook-css-disabled`: 原始頁面中此樣式表元素為停用狀態。
+* `data-scrapbook-input-checked`: 原始頁面中此 INPUT 元素的勾選狀態。
+* `data-scrapbook-input-indeterminate`: 原始頁面中此 INPUT 元素為不確定狀態。
+* `data-scrapbook-input-value`: 原始頁面中此 INPUT 元素的值。
+* `data-scrapbook-option-selected`: 原始頁面中此 OPTION 元素的選取狀態。
+* `data-scrapbook-textarea-value`: 原始頁面中此 TEXTAREA 元素的值。
+* `data-scrapbook-canvas`: 原始頁面中此畫布元素的像素內容。
+* `data-scrapbook-shadowdom`: 原始頁面中此元素的影子物件（shadow DOM）內容。
+* `data-scrapbook-adoptedstylesheet-<index>`: 原始頁面中第 `<index>` 個建構式樣式表內容。
+* `data-scrapbook-adoptedstylesheets`: 原始頁面中此元素相關 DOM 使用的建構式樣式表。
 
 ## 頁面編輯及儲存使用的特殊屬性
 
