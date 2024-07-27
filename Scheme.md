@@ -158,6 +158,11 @@ Following attributes record certain information not representable by standard HT
 * `data-scrapbook-textarea-value`: value of the textarea element in the original page.
 * `data-scrapbook-canvas`: image data of the canvas element in the original page.
 * `data-scrapbook-shadowdom`: shadow DOM content of the element in the original page.
+* `data-scrapbook-shadowdom-mode`: `mode` property of the shadow DOM of the element in the original page.
+* `data-scrapbook-shadowdom-clonable`: `clonable` property of the shadow DOM of the element in the original page.
+* `data-scrapbook-shadowdom-delegates-focus`: `delegatesFocus` property of the shadow DOM of the element in the original page.
+* `data-scrapbook-shadowdom-serializable`: `serializable` property of the shadow DOM of the element in the original page.
+* `data-scrapbook-shadowdom-slot-assignment`: `slotAssignment` property of the shadow DOM of the element in the original page.
 * `data-scrapbook-adoptedstylesheet-<index>`: the `<index>`th constructed stylesheets in the original page.
 * `data-scrapbook-adoptedstylesheets`: constructed stylesheets used by the element related DOM in the original page.
 

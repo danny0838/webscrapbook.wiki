@@ -158,6 +158,11 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 * `data-scrapbook-textarea-value`: 原始頁面中此 TEXTAREA 元素的值。
 * `data-scrapbook-canvas`: 原始頁面中此畫布元素的像素內容。
 * `data-scrapbook-shadowdom`: 原始頁面中此元素的影子物件（shadow DOM）內容。
+* `data-scrapbook-shadowdom-mode`: 原始頁面中此元素的影子物件 `mode` 屬性。
+* `data-scrapbook-shadowdom-clonable`: 原始頁面中此元素的影子物件 `clonable` 屬性。
+* `data-scrapbook-shadowdom-delegates-focus`: 原始頁面中此元素的影子物件 `delegatesFocus` 屬性。
+* `data-scrapbook-shadowdom-serializable`: 原始頁面中此元素的影子物件 `serializable` 屬性。
+* `data-scrapbook-shadowdom-slot-assignment`: 原始頁面中此元素的影子物件 `slotAssignment` 屬性。
 * `data-scrapbook-adoptedstylesheet-<index>`: 原始頁面中第 `<index>` 個建構式樣式表內容。
 * `data-scrapbook-adoptedstylesheets`: 原始頁面中此元素相關 DOM 使用的建構式樣式表。
 
