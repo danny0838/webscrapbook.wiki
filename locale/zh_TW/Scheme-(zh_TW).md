@@ -129,11 +129,15 @@ WebScrapBook 使用三種索引檔，分別記錄剪貼簿項目的元資料、�
 
 傳統 ScrapBook 的資料項目使用 `<ID>/index.dat` 記錄元資料。而對於 WebScrapBook，項目的元資料直接記錄於項目的索引檔的根元素（`*/index.html`，或 `*.htz` 或 `*.maff` 中的 `index.html`，或單一 HTML 檔案本身）：
 
+* `data-scrapbook-id`: 項目的 ID。通常可省略，由套件自動管理。
 * `data-scrapbook-type`: 項目類型。一般頁面可省略此項，其他類型的項目則不可省，常見如 `file` 或 `note`。
 * `data-scrapbook-source`: 項目的原始網址。
 * `data-scrapbook-create`: 項目的建立時間。
+* `data-scrapbook-modify`: 項目的修改時間。通常可省略，會直接取用檔案的最後修改時間。
 * `data-scrapbook-title`: 項目的標題。通常可省略，會直接取用網頁標題。
 * `data-scrapbook-icon`: 項目的最愛圖示網址。通常可省略，會直接取用網頁的最愛圖示。
+* `data-scrapbook-charset`: 項目的文字編碼。通常用於純文字檔案。
+* `data-scrapbook-comment`: 項目的評註。
 
 WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異動時也只更新這些檔案。因此前述項目檔案中的元資料只是記錄擷取時的狀態，或供索引器匯入新項目時用。這和傳統 ScrapBook 不同，後者在異動時會更新 `scrapbook.rdf` 及資料檔案中的 `index.dat`。
 

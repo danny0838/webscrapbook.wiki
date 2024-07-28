@@ -129,11 +129,15 @@ Additional entries for static site files:
 
 Legacy ScrapBook uses `<ID>/index.dat` for an item. In WebScrapBook, item metadata are recorded directly in the root element of its index file (`*/index.html`, or `index.html` inside `*.htz` or `*.maff`, or the single HTML file):
 
+* `data-scrapbook-id`: ID of the item. This can be omitted and be automatically managed by the extension.
 * `data-scrapbook-type`: type of the item. This can be omitted for a regular page item, but required for other types such as "file" or "note".
 * `data-scrapbook-source`: source URL of the item.
-* `data-scrapbook-create`: create date of the item.
+* `data-scrapbook-create`: create datetime of the item.
+* `data-scrapbook-modify`: modify datetime of the item. This can be omitted and the modified time of the file will be used as fallback.
 * `data-scrapbook-title`: title of the item. This can be omitted and the first `title` element in the page will be used as fallback.
 * `data-scrapbook-icon`: favicon URL of the item. This can be omitted and the favicon defined in the page will be used as fallback.
+* `data-scrapbook-charset`: charset of the item. This is usually used by text files.
+* `data-scrapbook-comment`: comment of the item.
 
 WebScrapBook stores all item metadata in tree index files (see above `tree` section), and updates them when a scrapbook item is modified. Above attributes are not mandatory and only represents the initial status when the item is created, and can be useful when importing an item to another scrapbook as WebScrapBook site indexer will recognize them. Note that this behavior differs from legacy ScrapBook, which updates the `index.dat` besides `scrapbook.rdf` whenever an item is modified.
 
