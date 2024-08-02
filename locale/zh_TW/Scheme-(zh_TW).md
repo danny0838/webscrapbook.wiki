@@ -145,7 +145,7 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 
 ## 剪貼簿頁面使用的特殊屬性
 
-以下屬性記錄 WebScrapBook 擷取的頁面在改寫前的狀態（有設定相關選項時）：
+以下屬性記錄 WebScrapBook 於時間點 `<time>` 擷取的頁面改寫前的狀態（有設定相關選項時）：
 
 * `data-scrapbook-orig-null-node-<time>`: 原始頁面中此元素不存在。
 * `data-scrapbook-orig-null-attr-<attr>-<time>`: 原始頁面中此元素無 `<attr>` 屬性。
@@ -169,6 +169,14 @@ WebScrapBook 主要把元資料記錄在 `tree` 資料夾下的索引檔，異�
 * `data-scrapbook-shadowdom-slot-assignment`: 原始頁面中此元素的影子物件 `slotAssignment` 屬性。
 * `data-scrapbook-adoptedstylesheet-<index>`: 原始頁面中第 `<index>` 個建構式樣式表內容。
 * `data-scrapbook-adoptedstylesheets`: 原始頁面中此元素相關 DOM 使用的建構式樣式表。
+* `data-scrapbook-slot-assigned`: 原始頁面中此 SLOT 元素人工指派目標節點的索引值。
+* `data-scrapbook-slot-index`: 原始頁面中此元素作為 SLOT 元素人工指派目標的索引值。
+
+此外，也使用以下特殊 HTML 註解：
+
+* `<!--scrapbook-capture-selected-->`...`<!--/scrapbook-capture-selected-->`: WebScrapBook 擷取選取範圍時的選取範圍。
+* `<!--scrapbook-capture-selected-splitter-->`...`<!--/scrapbook-capture-selected-splitter-->`: WebScrapBook 擷取選取範圍時若在同一個類文字節點中選取了多個範圍，此註解標示不同選取範圍之間的分隔。
+* `<!--scrapbook-slot-index=<index>-->`...`<!--scrapbook-slot-index-->`: 原始頁面中此文字節點作為 SLOT 元素人工指派目標的索引值。
 
 ## 頁面編輯及儲存使用的特殊屬性
 

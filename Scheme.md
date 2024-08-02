@@ -145,7 +145,7 @@ For a resourced item, the index file can contain a meta refresh pointing to the 
 
 ## Special attributes for a scrapbook page
 
-Below attributes record the original status of a captured page before rewritten by WebScrapBook, if related capture options are specified:
+Below attributes record the original status of a web page captured at `<time>` before rewritten by WebScrapBook, if related capture options are specified:
 
 * `data-scrapbook-orig-null-node-<time>`: the element does not exist in the original page.
 * `data-scrapbook-orig-null-attr-<attr>-<time>`: the element does not have the attribute `<attr>` in the original page.
@@ -169,6 +169,14 @@ Following attributes record certain information not representable by standard HT
 * `data-scrapbook-shadowdom-slot-assignment`: `slotAssignment` property of the shadow DOM of the element in the original page.
 * `data-scrapbook-adoptedstylesheet-<index>`: the `<index>`th constructed stylesheets in the original page.
 * `data-scrapbook-adoptedstylesheets`: constructed stylesheets used by the element related DOM in the original page.
+* `data-scrapbook-slot-assigned`: indexes of nodes manually assigned to the SLOT element in the original page.
+* `data-scrapbook-slot-index`: index of this element, which is manually assigned to a SLOT element, in the original page.
+
+And, similarly, special comments:
+
+* `<!--scrapbook-capture-selected-->`...`<!--/scrapbook-capture-selected-->`: the selected range(s) when "Capture selection" is performed by WebScrapBook.
+* `<!--scrapbook-capture-selected-splitter-->`...`<!--/scrapbook-capture-selected-splitter-->`: the splitter between different selected ranges in a same text-like node when "Capture selection" is performed by WebScrapBook.
+* `<!--scrapbook-slot-index=<index>-->`...`<!--scrapbook-slot-index-->`: index of this text node, which is manually assigned to a SLOT element, in the original page.
 
 ## Special attributes for page editor and saver
 
