@@ -100,7 +100,7 @@ To capture images, audio, or other resource files attached using links in a web 
 
 Go to `capture - capture links`, set `depth to capture linked pages` to a positive integer and configure the filter rules in the `included URLs for capturing linked pages`, to get WebScrapBook capture linked web pages that match the rules together when capturing a web page, and rebuild the interlinkings and generate a resource map. An in-depth captured item will be marked as a "site" type.
 
-> For example, for a web page at `http://example.com/foo` has a hyperlink targeting `http://example.com/bar`, use the filter `http://example.com/bar` to additionally capture that page, or use the filter `/^http://example\.com//` to additionally capture the linked web pages under the same domain.
+> For example, for a web page at `http://example.com/foo` having a hyperlink targeting `http://example.com/bar`, use the filter `http://example.com/bar` to additionally capture that page, or use the filter `/^http://example\.com//` to additionally capture the linked web pages under the same domain.
 
 > Hint: `depth to capture linked pages` can also be set to `0` to generate a resource map while capturing only the current page. A "merge-capture" mentioned later can be performed to add other web pages to the item.
 
@@ -114,13 +114,15 @@ A re-capture replaces the content of the original item, updates its item type, i
 
 ### Merge-capture
 
-If the backend server is configured, this can be performed to capture a web page and merge into a previously captured item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
+If the backend server is configured, this can be performed to capture a web page and merge it into a previously captured item. To do this, in the `capture tab as...` dialog, set `capture type` to `merge-capture` and select a suitable `target item`.
 
-The target item for a merge-capture requires a resources map (`index.json`), which is generated only for a site, i.e. when `depth to capture linked pages` has been set to 0 or more. Additionally, its captured data should have been saved as folder.
+The target item for a merge-capture requires a resource map (`index.json`), which is generated only for a site, i.e. when `depth to capture linked pages` has been set to 0 or more. Additionally, its captured data should have been saved as folder.
 
-A merge-capture determines whether a resource page or file is identical via the resources map. A resource page or file will not be downloaded again if it has been determined as identical, even if it has actually been changed on the server. It's generally not recommended to perform a merge-capture too long after the original item has been captured, to prevent a potential inconsistency of the common unsed resources and an inaccuracy to represent the original looking of those pages.
+Except for the main page, a merge-capture determines whether a resource (page or file) already exists via the resource map. An existing resource will not be downloaded again, even if it has changed on the original site. It's generally not recommended to perform a merge-capture too long after the original capture to avoid an inconsistency (e.g. a new version page referencing an old version resource).
 
-To re-capture a component page, edit the resources map file, delete its entry from the map, and perform a merge capture for the page.
+To update resources, edit the resource map file and delete their entries from the `files` property, and perform a merge-capture for the referencing page.
+
+A merge-capture may miss redirects. For example, a merge-capture on the page `http://example.com/redirected` cannot rewrite a hyperlink `http://example.com/link` that redirects to it in the already captured page `http://example.com/main`. To fix this issue, edit the resource map and add `["http://example.com/link", "http://example.com/redirected"]` to the `redirects` property, and perform a merge-capture on `http://example.com/main` (or another page) to trigger link rebuilding.
 
 ### Auto-capture
 
