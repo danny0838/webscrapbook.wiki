@@ -124,6 +124,40 @@ To update resources, edit the resource map file and delete their entries from th
 
 A merge-capture may miss redirects. For example, a merge-capture on the page `http://example.com/redirected` cannot rewrite a hyperlink `http://example.com/link` that redirects to it in the already captured page `http://example.com/main`. To fix this issue, edit the resource map and add `["http://example.com/link", "http://example.com/redirected"]` to the `redirects` property, and perform a merge-capture on `http://example.com/main` (or another page) to trigger link rebuilding.
 
+### Capture helpers
+
+Capture helpers allow customization for specific sites. Check `enable capture helpers` in the options and set an adequate JSON config to get it work. Below are some usage examples:
+
+#### Capture deferred loading images (which record true URLs with `data-*`)
+
+```JSON
+[
+  {
+    "name": "DeferredImageFixer",
+    "description": "Save deferred images defined by data-*",
+    "commands": [
+      ["attr", {"css": "img[data-src]"}, "src", ["get_attr", null, "data-src"]],
+      ["attr", {"css": "img[data-srcset]"}, "srcset", ["get_attr", null, "data-srcset"]]
+    ]
+  }
+]
+```
+
+#### Default not to capture images for a specific site
+
+```JSON
+[
+  {
+    "description": "Don't capture images on this site",
+    "pattern": "/^https?://example\\.com//i",
+    "options": {
+      "capture.image": "blank",
+      "capture.imageBackground": "blank"
+    }
+  }
+]
+```
+
 ### Auto-capture
 
 Check `enable auto-capture` in the options and set an adequate JSON config to get it work. Below are some usage examples:

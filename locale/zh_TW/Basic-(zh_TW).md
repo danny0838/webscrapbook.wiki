@@ -124,6 +124,40 @@
 
 合併擷取無法捕捉所有重導向，例如合併擷取頁面 `http://example.com/redirected` 時，不會改寫已擷取頁面 `http://example.com/main` 中重導向至該頁面的超連結 `http://example.com/link`。若要修正此問題，可編輯資源表，於 `redirects` 屬性加入 `["http://example.com/link", "http://example.com/redirected"]`，再合併擷取 `http://example.com/main`（或其他頁面）以觸發重建超連結。
 
+### 擷取助手
+
+擷取助手可針對特定網站做內容的客製化，到網頁剪貼簿選項勾選 `啟用擷取助手` 並參考說明填好 JSON 設定即可生效。以下是一些應用方式：
+
+#### 擷取延遲載入的圖片（以 `data-*` 屬性記錄真實圖片連結者）
+
+```JSON
+[
+  {
+    "name": "DeferredImageFixer",
+    "description": "Save deferred images defined by data-*",
+    "commands": [
+      ["attr", {"css": "img[data-src]"}, "src", ["get_attr", null, "data-src"]],
+      ["attr", {"css": "img[data-srcset]"}, "srcset", ["get_attr", null, "data-srcset"]]
+    ]
+  }
+]
+```
+
+#### 特定網站預設不擷取圖片
+
+```JSON
+[
+  {
+    "description": "Don't capture images on this site",
+    "pattern": "/^https?://example\\.com//i",
+    "options": {
+      "capture.image": "blank",
+      "capture.imageBackground": "blank"
+    }
+  }
+]
+```
+
 ### 自動擷取
 
 到網頁剪貼簿選項勾選 `啟用自動擷取` 並參考說明填好 JSON 設定即可生效。以下是一些應用方式：
