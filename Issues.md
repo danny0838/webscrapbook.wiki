@@ -28,7 +28,6 @@
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
 
 ## Firefox (or most Firefox-based browsers)
-* Capturing a page in a non-default [container](https://support.mozilla.org/kb/how-use-firefox-containers) may cause an unexpected error or inconsistency, as all capture processes are bound to the session of the default container.
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details. (for Firefox < 128)
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
@@ -38,5 +37,5 @@
 * A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
 
 ### Firefox for Android
-* A capture that involves an automatically opened new tab cannot work flawlessly for a private tab, as the browser extension cannot open a private tab. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178) for details.
+* Capturing a private tab may cause an unexpected error or inconsistency, as the browser extension cannot open a private tab. (for Firefox for Android < 79)
 * A download always fails when `Save captured data to:` is `Scrapbook folder`, since the browser doesn't support [`downloads`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads#browser_compatibility) API. (for Firefox for Android ≥ 79)
