@@ -59,6 +59,8 @@ index = tree/map.html
 no_tree = false
 ```
 
+> This will make the backup directory (whose default path is `.wsb/backup`) inaccessible from the web interface of the backend server. If it's not desired, configure `app.backup_dir` to a path under `app.root`, such as `public/backup`.
+
 ## Host multiple scrapbooks under the backend server
 For example, to host `C:\Users\MyUserName\ScrapBooks` as the root directory of the backend server, with three scrapbooks, using the following directory structure:
 

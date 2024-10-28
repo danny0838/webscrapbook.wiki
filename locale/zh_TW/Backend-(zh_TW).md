@@ -59,6 +59,8 @@ index = tree/map.html
 no_tree = false
 ```
 
+> 此設定會導致備份目錄（預設路徑為 `.wsb/backup`）無法透過後端伺服器的網頁介面存取。若不希望如此，可把 `app.backup_dir` 設定為 `app.root` 以下的路徑，例如 `public/backup`。
+
 ## 架設多個剪貼簿
 例如想把後端伺服器架設在 `C:\Users\MyUserName\ScrapBooks`，其下設三個剪貼簿。目錄結構如下：
 
