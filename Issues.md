@@ -28,6 +28,7 @@
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
 
 ## Firefox (or most Firefox-based browsers)
+* Capturing a page in a non-default [container](https://support.mozilla.org/kb/how-use-firefox-containers) is disallowed due to a compatibility concern. See [this issue](https://github.com/danny0838/webscrapbook/issues/399) for details.
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details. (for Firefox < 128)
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
