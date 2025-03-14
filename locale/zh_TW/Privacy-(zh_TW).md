@@ -13,6 +13,11 @@
 * **webNavigation**：用於存取框架頁內容以便如實擷取。
 * **storage**：用於儲存設定值或快取擷取頁面或檢視封存網頁的中繼資料。
 * **unlimitedStorage**：允許儲存無限資料，以便儲存需要較多空間的快取資料。
-* **downloads**：用於把擷取的頁面或匯出的選項儲存至本地硬碟。
-* **webRequest**、**webRequestBlocking**：用於辨識造訪封存頁面的請求及重導向至封存頁面檢視器。
+* **downloads**：用於把擷取的頁面儲存至本地硬碟。
+* **webRequest**、**webRequestBlocking**：用於改寫擷取網路請求的參照網址以模擬一般瀏覽行為，以及將造訪封存頁面的請求重導向至封存頁面檢視器。
 * **contextMenus**：提供右鍵選單與各種快捷功能。
+* **system.display**：取得作業系統的螢幕座標，以妥善控制側欄視窗的位置。
+
+## 注意事項
+
+* 安裝網頁剪貼簿後，一些套件中的資源檔案（詳見 `manifest.json` 中的 `web_accessible_resources`）可由網站存取，網站可能藉此偵測使用者是否安裝了本套件，尤其是 Chromium 系瀏覽器。

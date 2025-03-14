@@ -13,6 +13,11 @@ The backend server can be any application that implements a conforming API, whic
 * **webNavigation**: To access frames in a web page for a faithful capture.
 * **storage**: To store customization configs or to cache intermediate data of a capturing web page or a viewing archive file.
 * **unlimitedStorage**: Allow unlimited storage to store a cache that is large in size.
-* **downloads**: To save a captured web page or to export options to the local device.
-* **webRequest**, **webRequestBlocking**: To identify a request to an archive file and to redirect it to the viewer.
+* **downloads**: To save a captured web page to the local device.
+* **webRequest**, **webRequestBlocking**: To rewrite the referrer of fetching requests to simulate a normal browsing behavior, and to redirect a request to an archive file to the viewer.
 * **contextMenus**: To show a context menu for certain shortcut features.
+* **system.display**: To retrieve screen axes to appropriately position the sidebar window.
+
+## Caveats
+
+* When WebScrapBook is installed, some resources can be fetched by websites (see `web_accessible_resources` in `manifest.json` for details), and a website may be able to detect whether the user has installed WebScrapBook because of this, especially for Chromium-based browsers.
