@@ -27,15 +27,15 @@
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
 
+### Kiwi Browser (or Chromium-based browsers on Android)
+* A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
+
 ## Firefox (or most Firefox-based browsers)
 * Capturing a page in a non-default [container](https://support.mozilla.org/kb/how-use-firefox-containers) is disallowed due to a compatibility and securiry concern. See [this issue](https://github.com/danny0838/webscrapbook/issues/399) for details.
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details. (for Firefox < 128)
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
 * The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
-
-### Kiwi Browser (or Chromium-based browsers on Android)
-* A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
 
 ### Firefox for Android
 * Capturing a private tab is disallowed due to a compatibility and securiry concern, as the browser extension cannot open a private tab. See [this issue](https://github.com/danny0838/webscrapbook/issues/399) for details.
