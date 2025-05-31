@@ -16,6 +16,7 @@ The backend server can be any application that implements a conforming API, whic
 * **downloads**: To save a captured webpage with its associated resources as a folder.
 * **webRequest**, **webRequestBlocking**: To rewrite the referrer of a fetching request to simulate normal browsing behavior, and to redirect a request pointing to an archive file to the viewer.
 * **contextMenus**: To display a context menu for shortcut features.
+* **sidePanel**: To display the sidebar for management of capture the web resources.
 * **system.display**: To retrieve the dimensions of all display devices for proper sidebar window placement.
 
 ## Caveats
