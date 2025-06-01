@@ -26,6 +26,7 @@
 * Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix. (not for Microsoft Edge)
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
 * When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
+* The sidebar cannot be opened through keyboard shortcuts. (for MV3 beta; sidebar is not supported in MV2) (see [this issue](https://issues.chromium.org/issues/40929586) for details)
 
 ### Kiwi Browser (or Chromium-based browsers on Android)
 * A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
