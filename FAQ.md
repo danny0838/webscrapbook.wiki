@@ -64,6 +64,19 @@ For example, most web pages record the real image source URL at the `data-src` (
     ]
 
 
+## Why is only the visible screen area content saved when capturing a web app page?
+
+Some web apps use techniques to hide or unload off-screen content to improve performance. Because these techniques vary across sites, there's no universal way to capture such content automatically.
+
+* **If the off-screen content is hidden (but still present in the page)**:
+  A `Capture helper` can sometimes be configured to unhide these elements during a capture, depending on the page's structure.
+
+* **If the off-screen content is unloaded (i.e., removed from the DOM)**:
+  A custom user script is needed to intercept and modify the web app's behavior. In some cases, a content blocker may also be required to prevent the original scripts from interfering.
+
+Please note that WebScrapBook is primarily designed for capturing web pages, not complex, dynamic web apps such as social media platforms. For extracting full content from such apps, a specialized scraping tool is generally more appropriate.
+
+
 ## How to capture a local web page (with file: protocol)?
 
 For Chromium-based browsers, checking "Allow access to file URLs" option for WebScrapBook does the trick. On the other hand, Firefox does not allow extensions to access a file URL due to a security concern.
