@@ -36,7 +36,7 @@
 * The content of a sandboxed frame (`<iframe sandbox="...">`) cannot be captured (will fallback to capture source content). See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641) for details. (for Firefox < 128)
 * A page opened with `file:` protocol cannot be captured. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236) for details.
 * A page opened with `file:` protocol cannot be viewed with the archive page viewer.
-* The switch of scrapbooks in the search page may be rendered badly in Windows. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
+* The switch of scrapbooks in the search page may be rendered badly in Windows 10. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
 
 ### Firefox for Android
 * Capturing a private tab is disallowed due to a compatibility and securiry concern, as the browser extension cannot open a private tab. See [this issue](https://github.com/danny0838/webscrapbook/issues/399) for details.

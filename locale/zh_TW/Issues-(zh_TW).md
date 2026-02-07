@@ -37,7 +37,7 @@
 * 無法擷取沙盒化框架頁（`<iframe sandbox="...">`）的內容（會自動退行為擷取原貌）。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641)。（對於 Firefox < 128）
 * 無法擷取以 `file:` 協定開啟的網頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236)。
 * 封存頁面檢視器無法檢視以 `file:` 協定開啟的網頁封存檔。
-* 搜尋頁面的剪貼簿切換欄位在 Windows 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
+* 搜尋頁面的剪貼簿切換欄位在 Windows 10 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
 
 ### Firefox for Android
 * 基於相容性與安全性考量，目前不支援擷取隱私分頁，因為擴充套件無法建立隱私分頁。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/399)。
