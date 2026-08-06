@@ -26,8 +26,11 @@ You can also install this extension from source code, as long as the browser sup
 
 #### Generate an installation package from the source code
 1. Download the latest source code from this repository and unpack.
-2. Run `build/pack.cmd` (on Windows) or `build/pack.sh` (on POSIX/Linux).
-3. There will be `dist/WebScrapBook.zip` (for Chromium) and `dist/WebScrapBook.xpi` (for Firefox) generated for installation.
+2. Install [Node.js](https://nodejs.org).
+3. Run `npm run pack`.
+4. There will be `dist/webscrapbook.zip` (for Chromium) and `dist/webscrapbook.xpi` (for Firefox) generated for installation.
+
+> Alternatively, run `npm run pack:chromium2` or `npm run pack:firefox3` to pack for Chromium MV2 or Firefox MV3.
 
 #### Install in a Chromium-based browser
 1. Make sure the browser supports installation from a package.

@@ -26,8 +26,11 @@
 
 #### 從原始碼產生安裝檔
 1. 從本版本庫下載最新版本的原始碼打包，並解壓縮。
-2. 進入解壓縮的主目錄，執行 `build/pack.cmd` (Windows) 或 `build/pack.sh` (POSIX/Linux)。
-3. 執行後會產生安裝檔 `dist/WebScrapBook.zip`（用於 Chromium）和 `dist/WebScrapBook.xpi`（用於 Firefox），可用於安裝。
+2. 安裝 [Node.js](https://nodejs.org)。
+3. 進入解壓縮的主目錄，執行 `npm run pack`。
+4. 執行後會產生安裝檔 `dist/webscrapbook.zip`（用於 Chromium）和 `dist/webscrapbook.xpi`（用於 Firefox），可用於安裝。
+
+> 亦可執行 `npm run pack:chromium2` 或 `npm run pack:firefox3` 以產生 Chromium MV2 或 Firefox MV3 的安裝檔。
 
 #### 在 Chromium 系瀏覽器安裝
 1. 確認瀏覽器支援從安裝包安裝
