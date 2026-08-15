@@ -27,7 +27,7 @@
 * 儲存擷取資料至剪貼簿資料夾時，瀏覽器可能把某些檔案（如 `*.js`、`*.exe`）視為不安全而攔截，必須個別確認允許才能下載。
 * 儲存擷取資料至剪貼簿資料夾時，部分字元可能被瀏覽器強制替換（如 `%` 會被強制替換為 `_`）。
 * 選取影子物件中的元素時，擷取選取範圍無法運作。
-* 無法用鍵盤快速鍵開啟側欄。（對於 MV3 版本；MV2 不支援側欄）（詳見[此問題](https://issues.chromium.org/issues/40929586)）
+* 無法用鍵盤快速鍵開啟側欄。詳見[此問題回報](https://issues.chromium.org/issues/40929586)。
 
 ### Kiwi Browser（或 Android 上的 Chromium 系瀏覽器）
 * 在 `儲存擷取資料至:` 設定為 `剪貼簿資料夾` 且 `儲存擷取資料為:` 設定為 `資料夾` 時會發生下載錯誤，因為瀏覽器不支援在預設下載目錄下建立子資料夾。
@@ -40,5 +40,5 @@
 * 搜尋頁面的剪貼簿切換欄位在 Windows 10 系統下可能發生顯示異常。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929)。
 
 ### Firefox for Android
-* 基於相容性與安全性考量，目前不支援擷取隱私分頁，因為擴充套件無法建立隱私分頁。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/399)。
+* 無法正常擷取隱私分頁，因為擴充套件無法建立隱私分頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178)。
 * 在 `儲存擷取資料至:` 設定為 `剪貼簿資料夾` 時無法完成下載，因為瀏覽器不支援 [`downloads`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads#browser_compatibility) API。（對於 Firefox for Android ≥ 79）

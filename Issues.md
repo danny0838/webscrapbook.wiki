@@ -25,8 +25,8 @@
 * When capturing as single HTML, links or redirections to a resource file (which can exist when capturing a file or capturing linked files) will be blocked by the browser due to security restriction. (Can be workaround via opening in a new tab or manually pasting the link in the address bar)
 * Checking `Ask where to save each file before downloading` browser setting causes every pending saved file be prompted for confirmation. [This issue](https://bugs.chromium.org/p/chromium/issues/detail?id=417112) has been raised in 2014, but regarded as a normal behavior by the developers and not yet considered a subject to fix. (not for Microsoft Edge)
 * When saving to the scrapbook folder, downloading of certain files (such as `*.js` or `*.exe`) may be considered unsafe and blocked by the browser, and a confirmation for each file is required for them to be downloaded.
-* When saving to the scrapbook folder, certain chars may be forcefully replaced by the browser (e.g. `%` be replaced with `_`).
-* The sidebar cannot be opened through keyboard shortcuts. (for MV3 beta; sidebar is not supported in MV2) (see [this issue](https://issues.chromium.org/issues/40929586) for details)
+* When saving to the scrapbook folder, certain chars may be forcibly replaced by the browser (e.g. `%` be replaced with `_`).
+* The sidebar cannot be opened through keyboard shortcuts. See [this issue](https://issues.chromium.org/issues/40929586) for details.
 
 ### Kiwi Browser (or Chromium-based browsers on Android)
 * A downloading error always happens when `Save captured data to:` is `Scrapbook folder` and `Save captured data as:` is `Folder`, since the browser doesn't support creating a sub-folder under the default download folder.
@@ -39,5 +39,5 @@
 * The switch of scrapbooks in the search page may be rendered badly in Windows 10. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1667929) for details.
 
 ### Firefox for Android
-* Capturing a private tab is disallowed due to a compatibility and securiry concern, as the browser extension cannot open a private tab. See [this issue](https://github.com/danny0838/webscrapbook/issues/399) for details.
+* A private tab cannot be normally captured, as the browser extension cannot open a private tab. See [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1372178) for details.
 * A download always fails when `Save captured data to:` is `Scrapbook folder`, since the browser doesn't support [`downloads`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads#browser_compatibility) API. (for Firefox for Android ≥ 79)
