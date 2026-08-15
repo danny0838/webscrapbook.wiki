@@ -165,6 +165,74 @@ For example, setting `images`, `audios`, and `videos` to "save current", `rewrit
 Also consider about the data format, a ZIP-based archive format usually results in smaller size than other ones. Check [the related topic](#how-to-choose-the-save-format-for-the-captured-web-page) for more details.
 
 
+## How to prevent Firefox to forcibly enable the `Use Container Tabs` feature when using WebScrapBook?
+
+Some features of WebScrapBook are container-related, and associated permissions cannot be made optional (see [this issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1386673)). As a result, Firefox will forcibly enable the `Use Container Tabs` feature when WebScrapBook is enabled.
+
+Before the issue is resolved, here are some workarounds to use WebScrapBook without the container feature:
+
+1. **Use autoconfig to lock the related preferences**
+
+   1. In the directory of the Firefox executable (for Windows; see [official doc](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) for others), create `defaults/pref/autoconfig.js` with the following contents:
+      ```js
+      pref("general.config.filename", "firefox.cfg");
+      pref("general.config.obscure_value", 0);
+      ```
+   2. In the directory of the Firefox executable, create `firefox.cfg` (as specified in the previous step) with the following contents:
+      ```js
+      // The first line must be a comment
+      lockPref("privacy.userContext.enabled", false);
+      // lockPref("privacy.userContext.ui.enabled", false);  // optional, to hide related options from about:preferences
+      ```
+   3. Restart Firefox.
+   4. The corresponding preferences will show as locked in `about:config`.
+
+2. **Use enterprise policies to lock the related preferences** (supported since [Firefox 126 or ESR 115.11](https://firefox-admin-docs.mozilla.org/reference/policies/preferences/))
+
+   1. In the directory of the Firefox executable (for Windows; see [official doc](https://firefox-admin-docs.mozilla.org/guides/policies-configuration/) for others), create `distribution/policies.json` with the following contents:
+      ```json
+      {
+        "policies": {
+          "Preferences": {
+            "privacy.userContext.enabled": {
+              "Value": false,
+              "Status": "locked",
+              "Type": "boolean"
+            }
+          }
+        }
+      }
+      ```
+   2. Restart Firefox.
+   3. The corresponding policies will show in `about:policies` and show as locked in `about:config`.
+
+3. **Use custom CSS to hide container-related commands**
+
+   If you simply don't want to see container-related commands, you can hide them using custom CSS:
+
+   1. Open `about:config` and set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
+   2. Open the profile directory (which can be done by visiting `about:support` and clicking `Open Folder` next to `Profile Folder`). Create `chrome/userChrome.css` with the following contents:
+      ```css
+      #context-openlinkinusercontext-menu {
+          display: none !important;
+      }
+
+      #context-openlinkincontainertab {
+          display: none !important;
+      }
+
+      #context_reopenInContainer {
+          display: none !important;
+      }
+
+      #placesContext_open\:newcontainertab {
+          display: none !important;
+      }
+      ```
+   3. Restart Firefox.
+   4. Commands like "Open Link in New Container Tab" will no longer show in the context menus for tabs, webpages, bookmarks, etc.
+
+
 ## Is there a way to import web pages saved/captured using other tools into a scrapbook?
 
 Yes. Put related web page files under a folder, install [PyWebScrapBook](https://pypi.org/project/webscrapbook/) and then run the command in CLI:

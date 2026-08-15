@@ -165,6 +165,74 @@ Chromium 系瀏覽器在網頁剪貼簿的擴充套件設定頁面勾選「允�
 此外，也可以考慮選擇不同的儲存格式，例如 ZIP 壓縮的封存格式比其他格式更節省空間（詳見[相關章節](#如何選擇擷取網頁的儲存格式)）。
 
 
+## 如何避免 Firefox 在啟用網頁剪貼簿時強制啟用 `使用容器分頁` 功能？
+
+網頁剪貼簿的部分功能和 Firefox 容器分頁有關，且相關權限無法設為選用（詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1386673)），因此只要啟用網頁剪貼簿，Firefox 就會強制啟用容器分頁功能。
+
+在上述問題解決以前，若要使用網頁剪貼簿又不想使用容器分頁功能，可使用以下繞道做法：
+
+1. **使用自動配置檔鎖住相關偏好設定**
+
+   1. 在 Firefox 執行檔所在目錄（對於 Windows；其它請見[官方說明](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig)）建立 `defaults/pref/autoconfig.js`，並寫入以下內容：
+      ```js
+      pref("general.config.filename", "firefox.cfg");
+      pref("general.config.obscure_value", 0);
+      ```
+   2. 在 Firefox 執行檔所在目錄建立 `firefox.cfg` 檔案（對應前一步驟），並寫入以下內容：
+      ```js
+      // 第一行必須是註解
+      lockPref("privacy.userContext.enabled", false);
+      // lockPref("privacy.userContext.ui.enabled", false);  // 可選，在 about:preferences 隱藏相關選項
+      ```
+   3. 重新啟動 Firefox。
+   4. 若設定成功，可在 `about:config` 看到相關設定值已鎖定。
+
+2. **使用企業政策鎖住相關偏好設定**（[Firefox 126 或 ESR 115.11](https://firefox-admin-docs.mozilla.org/reference/policies/preferences/) 以上）
+
+   1. 在 Firefox 執行檔所在目錄（對於 Windows；其它請見[官方說明](https://firefox-admin-docs.mozilla.org/guides/policies-configuration/)）建立 `distribution/policies.json`，並寫入以下內容：
+      ```json
+      {
+        "policies": {
+          "Preferences": {
+            "privacy.userContext.enabled": {
+              "Value": false,
+              "Status": "locked",
+              "Type": "boolean"
+            }
+          }
+        }
+      }
+      ```
+    2. 重新啟動 Firefox。
+    3. 若設定成功，可在 `about:policies` 看到已啟用相關政策及在 `about:config` 看到相關設定值已鎖定。
+
+3. **使用自訂樣式表隱藏容器分頁相關命令**
+
+   若只是不想看到容器分頁相關命令，也可以用自訂樣式表隱藏：
+
+   1. 開啟 `about:config` 將設定值 `toolkit.legacyUserProfileCustomizations.stylesheets` 設定為 `true`。
+   2. 開啟設定檔目錄（可從 `about:support` 點選 `設定檔目錄` 列的 `開啟資料夾`），建立 `chrome/userChrome.css` 並寫入以下內容：
+      ```css
+      #context-openlinkinusercontext-menu {
+          display: none !important;
+      }
+
+      #context-openlinkincontainertab {
+          display: none !important;
+      }
+
+      #context_reopenInContainer {
+          display: none !important;
+      }
+
+      #placesContext_open\:newcontainertab {
+          display: none !important;
+      }
+      ```
+    3. 重新啟動 Firefox。
+    4. 若設定成功，在分頁、網頁、書籤等右鍵選單將不會看到「用新容器分頁開啟」之類的命令。
+
+
 ## 是否可以把其他工具儲存的網頁匯入剪貼簿？
 
 可以，先把要匯入的網頁整理在一個資料夾下，安裝 [PyWebScrapBook](https://pypi.org/project/webscrapbook/)，然後在命令列執行以下命令：

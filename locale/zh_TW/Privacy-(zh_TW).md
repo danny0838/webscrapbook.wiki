@@ -19,6 +19,7 @@
 * **contextMenus**：用於顯示右鍵選單，以提供各種快捷功能。
 * **sidePanel**: 用於顯示側欄，以管理擷取的網頁。（對於 Chromium MV3）
 * **system.display**：用於取得所有顯示裝置的尺寸，以妥善控制側欄視窗的位置。（對於 Chromium）
+* **contextualIdentities**、**cookies**：用於取得容器分頁資訊或切換分頁容器。（對於 Firefox）
 
 ## 注意事項
 

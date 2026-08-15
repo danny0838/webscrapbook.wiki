@@ -19,6 +19,7 @@ The backend server can be any application that implements a conforming API, whic
 * **contextMenus**: To display a context menu for shortcut features.
 * **sidePanel**: To display the sidebar for management of the captured web resources. (for Chromium MV3)
 * **system.display**: To retrieve the dimensions of all display devices for proper sidebar window placement. (for Chromium)
+* **contextualIdentities**, **cookies**: To retrieve information about containers or to switch the container of a tab. (for Firefox)
 
 ## Caveats
 

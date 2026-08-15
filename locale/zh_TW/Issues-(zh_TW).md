@@ -33,7 +33,6 @@
 * 在 `儲存擷取資料至:` 設定為 `剪貼簿資料夾` 且 `儲存擷取資料為:` 設定為 `資料夾` 時會發生下載錯誤，因為瀏覽器不支援在預設下載目錄下建立子資料夾。
 
 ## Firefox（或多數 Firefox 系瀏覽器）
-* 基於相容性與安全性考量，目前不支援擷取非預設[容器](https://support.mozilla.org/kb/how-use-firefox-containers)的頁面。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/399)。
 * 無法擷取沙盒化框架頁（`<iframe sandbox="...">`）的內容（會自動退行為擷取原貌）。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1411641)。（對於 Firefox < 128）
 * 無法擷取以 `file:` 協定開啟的網頁。詳見[此問題回報](https://bugzilla.mozilla.org/show_bug.cgi?id=1246236)。
 * 封存頁面檢視器無法檢視以 `file:` 協定開啟的網頁封存檔。
