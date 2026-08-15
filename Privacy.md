@@ -8,17 +8,17 @@ The backend server can be any application that implements a conforming API, whic
 
 ## Permissions Requested and Their Use
 
-* **Access any web page** (`http://*`, `https://*`, `file:///*`): To capture web resources and communicate with the backend server.
+* **Access any web page** (`http://*`, `https://*`, `file:///*`): To capture web resources and communicate with the custom backend server.
 * **tabs**: To read the content of the tabs specified for capture by the user.
-* **scripting**: To read the content of the tabs specified for capture by the user, or to edit the web page content.
+* **scripting**: To read the content of the tabs specified for capture by the user, or to edit the web page content. (for MV3)
 * **webNavigation**: To access the frames in a webpage for a faithful capture.
 * **storage**: To store customization settings and cache intermediate data of the captured webpages or the viewed archive files.
 * **unlimitedStorage**: To allow caching large intermediate data.
 * **downloads**: To save a captured webpage with its associated resources as a folder.
 * **webRequest**, **webRequestBlocking**: To rewrite the referrer of a fetching request to simulate normal browsing behavior, and to redirect a request pointing to an archive file to the viewer.
 * **contextMenus**: To display a context menu for shortcut features.
-* **sidePanel**: To display the sidebar for management of the captured web resources.
-* **system.display**: To retrieve the dimensions of all display devices for proper sidebar window placement.
+* **sidePanel**: To display the sidebar for management of the captured web resources. (for Chromium MV3)
+* **system.display**: To retrieve the dimensions of all display devices for proper sidebar window placement. (for Chromium)
 
 ## Caveats
 
