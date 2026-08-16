@@ -65,7 +65,7 @@ const tabs = await browser.tabs.query({active: true, currentWindow: true});
 const tabId = tabs[0].id;
 await browser.runtime.sendMessage(extensionId, {
   cmd: "invokeCapture",
-  args: [{tabId: tabId}]
+  args: [[{tabId: tabId} /* ..., {tabId: id2} */ ]]
 });
 ```
 
