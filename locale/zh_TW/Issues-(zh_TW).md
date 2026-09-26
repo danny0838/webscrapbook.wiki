@@ -5,7 +5,7 @@
 * 如果網頁含有無效的 HTML（通常是因腳本產生所致），擷取的頁面開啟後可能會發生變形。詳見[此問題](https://github.com/danny0838/webscrapbook/issues/285)。
 * 如果文件 `<base>` 元素的 `href` 特性值在資源載入後更動，則無法擷取該資源的實際內容。
 * 無法擷取以 `<object>` 或 `<embed>` 元素嵌入網頁的目前內容（會自動退行為擷取原貌）。
-* 無法擷取 `data:` 協定的框架頁的目前內容（會自動退行為擷取原貌）。詳見 [Chromium](https://bugs.chromium.org/p/chromium/issues/detail?id=55084) 及 [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) 的相關問題回報。
+* 無法擷取 `data:` 協定的框架頁的目前內容（會自動退行為擷取原貌）。詳見 [Chromium](https://issues.chromium.org/issues/40443085) 及 [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) 的相關問題回報。
 * 無法擷取基於跨網站資料繪製的畫布（canvas）的影像內容，基於[安全限制](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_enabled_image)。
 * 一些以較複雜技術繪製的畫布在緩衝區清除後無法完整擷取其影像內容。
 * 無法擷取串流視訊的內容（通常是網址開頭為 `blob:` 的 `<video>` 元素）。
@@ -23,7 +23,7 @@
 
 ## Google Chrome（或多數 Chromium 系瀏覽器）
 * 儲存擷取資料為單一 HTML 時，前往資源檔案的超連結或重導向（可能因擷取檔案或擷取超連結設定產生）會被瀏覽器基於安全限制封鎖。（可用右鍵另開新分頁或複製連結於網址列貼上繞過）
-* 瀏覽器設定勾選 `下載每個檔案前先詢問儲存位置` 時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。[此問題](https://bugs.chromium.org/p/chromium/issues/detail?id=417112)於 2014 年即有人提出，開發者認為這是合理行為而未打算修正。（不適用 Microsoft Edge）
+* 瀏覽器設定勾選 `下載每個檔案前先詢問儲存位置` 時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。[此問題](https://issues.chromium.org/issues/41133685)於 2014 年即有人提出，開發者認為這是合理行為而未打算修正。（不適用 Microsoft Edge）
 * 儲存擷取資料至剪貼簿資料夾時，瀏覽器可能把某些檔案（如 `*.js`、`*.exe`）視為不安全而攔截，必須個別確認允許才能下載。
 * 儲存擷取資料至剪貼簿資料夾時，部分字元可能被瀏覽器強制替換（如 `%` 會被強制替換為 `_`）。
 * 選取影子物件中的元素時，擷取選取範圍無法運作。
