@@ -24,7 +24,7 @@
 ## Google Chrome（或多數 Chromium 系瀏覽器）
 * 儲存擷取資料為單一 HTML 時，前往資源檔案的超連結或重導向（可能因擷取檔案或擷取超連結設定產生）會被瀏覽器基於安全限制封鎖。（可用右鍵另開新分頁或複製連結於網址列貼上繞過）
 * 儲存擷取資料至剪貼簿資料夾時，若瀏覽器設定勾選 `下載每個檔案前先詢問儲存位置` 時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。[此問題](https://issues.chromium.org/issues/41133685)於 2014 年即有人提出，開發者認為這是合理行為而未打算修正。（不適用 Microsoft Edge）
-* 儲存擷取資料至剪貼簿資料夾並擷取無痕視窗的頁面時，每個待儲存的檔案都會跳出確認儲存路徑的視窗。詳見[此問題](https://issues.chromium.org/issues/40938281)。（對於 Google Chrome ≥ 118）
+* 儲存擷取資料至剪貼簿資料夾並擷取無痕視窗的頁面時，每個待儲存的檔案都會跳出確認儲存路徑的視窗，除非設定 [`PromptForDownloadLocation`](https://chromeenterprise.google/intl/en_us/policies/#PromptForDownloadLocation) 企業政策。詳見[此問題](https://issues.chromium.org/issues/40938281)。（對於 Google Chrome ≥ 118）
 * 儲存擷取資料至剪貼簿資料夾時，瀏覽器可能把某些檔案（如 `*.js`、`*.exe`）視為不安全而攔截，必須個別確認允許才能下載。
 * 儲存擷取資料至剪貼簿資料夾時，部分字元可能被瀏覽器強制替換（如 `%` 會被強制替換為 `_`）。
 * 選取影子物件中的元素時，擷取選取範圍無法運作。
