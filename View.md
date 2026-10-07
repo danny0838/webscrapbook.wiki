@@ -47,9 +47,12 @@ Due to the limitation of browser extensions, an assistant tool is required to op
    * MAFF: [script](./files/firefox-maff.sh)、[launcher](./files/firefox-maff.desktop)
 2. Move the script file to `~/.local/bin/` or `/usr/local/bin/`, and add executable permission.
 3. Move the launcher file to `~/.local/share/applications/` or `/usr/share/applications/`, and add executable permission.
-4. Set the launcher of HTZ or MAFF file to "Firefox HTZ" or "Firefox MAFF". To do that you can use "Open File With" context menu item of your Desktop Environment (KDE, XFCE, GNOME, MATE etc). Just choose a `launcher` as a program that you want to use to open a file.
+4. Set the launcher of HTZ or MAFF file to "Firefox HTZ" or "Firefox MAFF".
+   > You can do this through the "Open File With" context menu item of your Desktop Environment (KDE, XFCE, GNOME, MATE, etc.).
 
-> **NOTE**: For MAFF, currently this only supports opening internal pages which starts with `index.html`. On some operation systems (Ubuntu, Debian etc) you **may need to reboot** to let the operation system find a `script` and a `launcher` to use them through the "Open File With" context menu or the terminal.
+   > On some operation systems (Ubuntu, Debian, etc.) you may need to **reboot** to let the launcher show in the "Open File With" context menu.
+
+> **NOTE**: For MAFF, currently this only supports opening internal pages which starts with `index.html`. 
 
 > **You can perform steps 1-3 by one command**
 > ```bash
