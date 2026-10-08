@@ -24,24 +24,11 @@ if defined ZIPCMD (
     set "S=%%S"
     setlocal EnableDelayedExpansion
     set "S=!S:~53!"
-    :: replace "\" with "/"
-    set "S=!S:\=/!"
-    :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
-    set "U=jar:file:///!F!^!/!S!"
-    :: replace "%" with "%25" ("%%" escapes "%")
-    set "U=!U:%%=%%25!"
-    :: replace "#" with "%23" ("%%" escapes "%")
-    set "U=!U:#=%%23!"
-    start !CMD! "!U!"
+    call :launch_file
   )
 ) else (
-  :: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
-  set "U=jar:file:///!F!^!/"
-  :: replace "%" with "%25" ("%%" escapes "%")
-  set "U=!U:%%=%%25!"
-  :: replace "#" with "%23" ("%%" escapes "%")
-  set "U=!U:#=%%23!"
-  start !CMD! "!U!"
+  set "S="
+  call :launch_file
 )
 endlocal
 shift
@@ -51,4 +38,16 @@ exit /b
 :check_app
 where %1 >nul 2>&1 || if not exist %1 exit /b
 set "ZIPCMD=%1 l -ba -i!*\index.html"
+exit /b
+
+:launch_file
+:: replace "\" with "/"
+if defined S set "S=!S:\=/!"
+:: "^!" escapes "!" in double quotes (normally "^^!" escapes "!")
+set "U=jar:file:///!F!^!/!S!"
+:: replace "%" with "%25" ("%%" escapes "%")
+set "U=!U:%%=%%25!"
+:: replace "#" with "%23" ("%%" escapes "%")
+set "U=!U:#=%%23!"
+start !CMD! "!U!"
 exit /b
